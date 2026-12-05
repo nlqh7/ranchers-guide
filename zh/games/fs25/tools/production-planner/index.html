@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261025-setup1">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261122-polish1">
 </head>
 <body>
   <header class="site-header">
@@ -131,7 +131,7 @@
             <p class="fp-src-note">填写存档数值，或载入参考示例。单产、收获次数和运行月数只用于估算面积；运行月数不改变月产能。各建筑分别设置规则。<a href="/zh/games/fs25/#shared-capacity">查看共享产能说明</a>。</p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fp-results-title">
+<section class="calc-panel fp-results" id="fp-result-panel" data-plan-state="empty" aria-labelledby="fp-results-title">
             <div class="fp-results-head">
               <h3 id="fp-results-title">你的计划</h3>
               <span class="fp-boundary">按当前输入计算</span>
@@ -201,7 +201,7 @@
             <p class="fp-src-note">不预填菜籽单产；缺少单产仍可计算原料和设施。独立配方保持本配方原产能，选两条配方不代表产能翻倍。</p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fo-results-title">
+<section class="calc-panel fp-results" id="fo-result-panel" data-plan-state="empty" aria-labelledby="fo-results-title">
             <h3 id="fo-results-title">菜籽油计划</h3>
             <div id="fo-results" aria-live="polite"><p class="fp-empty">先填写目标，再填写设施参数或载入油坊参考值。</p></div>
             <div class="fp-actions"><button class="btn btn-outline" id="fo-copy" type="button" disabled>复制计划</button></div>
@@ -243,7 +243,7 @@
             <p><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=621594547" rel="noopener noreferrer">核对原始温室数据</a></p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fg-results-title"><h3 id="fg-results-title">供水与温室计划</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">填写目标与设施参数，或载入对应型号的参考值。</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>复制计划</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="手动复制计划文本"></textarea></section>
+<section class="calc-panel fp-results" id="fg-result-panel" data-plan-state="empty" aria-labelledby="fg-results-title"><h3 id="fg-results-title">供水与温室计划</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">填写目标与设施参数，或载入对应型号的参考值。</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>复制计划</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="手动复制计划文本"></textarea></section>
 
         </div>
       </form>
@@ -262,6 +262,6 @@
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
   <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
-  <script src="/assets/js/fs25-planner.js?v=20261025-basis1" defer></script>
+  <script src="/assets/js/fs25-planner.js?v=20261122-polish1" defer></script>
 </body>
 </html>

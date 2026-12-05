@@ -21,7 +21,7 @@ const chineseKnowledgeBase = fs.readFileSync(path.join(root, "zh", "database.htm
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const sourceIds = new Set(Object.keys(data.sources));
 for (const [prefix, page] of [['', en], ['zh/', zh]]) {
-  for (const id of ['charcoal', 'zirconite']) {
+  for (const id of ['stone', 'wood-log', 'hay', 'charcoal', 'zirconite']) {
     const section = page.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
     assert.ok(section, `${prefix}${id}: retained material answer must exist`);
     const answer = section.indexOf('standalone-material-answer');
@@ -31,6 +31,8 @@ for (const [prefix, page] of [['', en], ['zh/', zh]]) {
     assert.ok(answer >= 0 && entryLink > answer && entryLink < uses,
       `${prefix}${id}: compact answer and standalone link must precede recipe references`);
     assert.equal(evidence, -1, `${prefix}${id}: directory must not duplicate the standalone source ledger`);
+    const legacy = section.indexOf('<details class="material-legacy-reference">');
+    assert.ok(legacy > entryLink && legacy < uses, `${prefix}${id}: optional legacy recipes belong after the independent entry link and start collapsed`);
   }
 }
 const required = ["stone", "wood-log", "hay", "charcoal", "zirconite"];

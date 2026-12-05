@@ -14,6 +14,8 @@ for (const prefix of ['', 'zh/']) {
     assert.ok(fs.existsSync(path.join(root, prefix, route, 'index.html')), 'game hub is a real page');
   }
   assert.ok(html.includes('name="game"') && html.includes('value="fs25"') && html.includes('value="ranchers"'), 'search offers explicit game choices');
+  assert.ok(html.includes('data-game-select') && html.includes('/assets/js/game-select.js?'), 'the themed selector enhances the real native form control');
+  assert.equal((html.match(/class="portal-game-cover"/g) || []).length, 2, 'both supported games expose their own cover');
 }
 for (const prefix of ['', 'zh/']) {
   const home = read(`${prefix}index.html`);
@@ -48,6 +50,7 @@ for (const prefix of ['', 'zh/']) {
   for (const match of main.matchAll(/href="(\/[^"]*)"/g)) routeFile(match[1]);
 }
 for (const game of catalog.games) {
+  assert.ok(game.cover?.image && fs.existsSync(path.join(root, game.cover.image.replace(/^\//, ''))), 'game cover is a real local asset');
   assert.ok(game.tasks.length > 0, 'no placeholder game cards');
   for (const route of [game.hubRoute, game.zhHubRoute, ...game.tasks.flatMap(task => [task.route, task.zhRoute])]) routeFile(route);
 }

@@ -15,7 +15,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="assets/css/style.css?v=20261003-r15">
-  <link rel="stylesheet" href="/assets/css/search-game-scope.css?v=20261022-touch1">
+  <link rel="stylesheet" href="/assets/css/search-game-scope.css?v=20261122-polish1">
+  <link rel="stylesheet" href="/assets/css/game-select.css?v=20261122-polish1">
 </head>
 <body>
   <header class="site-header">
@@ -40,7 +41,7 @@
       <div class="container search-shell">
         <span class="kicker">Site Search</span>
         <h1>Search the Guide</h1>
-        <div class="search-game-scope"><label for="search-game">Game</label><select id="search-game" data-search-game><option value="all">All games</option><option value="ranchers">The Ranchers</option><option value="fs25">Farming Simulator 25</option></select></div>
+        <div class="search-game-scope"><label for="search-game">Game</label><select data-game-select id="search-game" data-search-game><option value="all">All games</option><option value="ranchers">The Ranchers</option><option value="fs25">Farming Simulator 25</option></select></div>
 
         <form class="site-search-form" data-search-form role="search">
           <label for="site-search">Search guides, data and tools</label>
@@ -91,5 +92,6 @@
   <script src="assets/js/search-core.js?v=20261023-answer-priority1" defer></script>
   <script src="assets/js/search-game-scope.js?v=20261024-portal1" defer></script>
   <script src="assets/js/search.js?v=20261025-basis1" defer></script>
+  <script src="/assets/js/game-select.js?v=20261122-polish1" defer></script>
 </body>
 </html>

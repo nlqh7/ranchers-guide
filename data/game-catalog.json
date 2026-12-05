@@ -10,6 +10,7 @@
       "hubRoute": "/games/the-ranchers/",
       "zhHubRoute": "/zh/games/the-ranchers/",
       "searchScope": "ranchers",
+      "cover": { "image": "/assets/img/og-cover.jpg", "sourceUrl": "https://store.steampowered.com/app/1501310/The_Ranchers/" },
       "summary": "Guides, map, database and planning tools for The Ranchers.",
       "zhSummary": "《牧场主》的攻略、地图、资料库和规划工具。",
       "tasks": [
@@ -26,6 +27,7 @@
       "hubRoute": "/games/fs25/",
       "zhHubRoute": "/zh/games/fs25/",
       "searchScope": "fs25",
+      "cover": { "image": "/assets/img/fs25-steam-header.jpg", "sourceUrl": "https://store.steampowered.com/app/2300320/Farming_Simulator_25/", "originalUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/c2a205133d23cd24faf3c152d972a1d0177661b8/header.jpg?t=1793106374" },
       "summary": "Bread, canola oil and greenhouse water planning for Farming Simulator 25.",
       "zhSummary": "面向《模拟农场25》的面包、菜籽油与温室供水规划工具。",
       "tasks": [

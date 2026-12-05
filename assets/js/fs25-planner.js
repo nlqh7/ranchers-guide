@@ -413,6 +413,7 @@
     var r = readForm(false);
     saveBtn.disabled = !saveable(r);
     copyBtn.disabled = !(planShown && planComplete && staleEl.hidden);
+    el("fp-result-panel").setAttribute("data-plan-state", !planShown ? "empty" : !staleEl.hidden ? "stale" : planComplete ? "ready" : "needs-input");
   }
 
   function generate() {
@@ -753,7 +754,11 @@
     var transportOverflow = green && plan && values.tanker != null && !invalid.length && trips === null;
     return { values: values, invalid: invalid, coreInvalid: coreInvalid, plan: plan, areaReady: areaReady, trips: trips, delivery: delivery, transportOverflow: transportOverflow };
   }
-  function actions() { var r = read(false); el("save").disabled = !r.plan || r.invalid.length > 0 || r.transportOverflow; }
+  function actions() {
+    var r = read(false);
+    el("save").disabled = !r.plan || r.invalid.length > 0 || r.transportOverflow;
+    el("result-panel").setAttribute("data-plan-state", !displayed ? "empty" : el("copy").disabled ? "needs-input" : "ready");
+  }
   function edit() {
     planText = "";
     el("copy").disabled = true;

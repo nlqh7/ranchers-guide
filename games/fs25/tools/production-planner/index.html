@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261025-setup1">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261122-polish1">
 </head>
 <body>
   <header class="site-header">
@@ -55,11 +55,11 @@
               <legend>Facilities you already own <span class="fp-tag">optional</span></legend>
               <div class="fp-existing-grid">
                 <div class="calc-field">
-                  <label for="fp-have-bakery">Bakeries owned (whole number)</label>
+                  <label for="fp-have-bakery">Bakeries owned</label>
                   <input id="fp-have-bakery" type="number" min="0" step="1" inputmode="numeric">
                 </div>
                 <div class="calc-field">
-                  <label for="fp-have-mill">Grain Mills owned (whole number)</label>
+                  <label for="fp-have-mill">Grain Mills owned</label>
                   <input id="fp-have-mill" type="number" min="0" step="1" inputmode="numeric">
                 </div>
               </div>
@@ -134,7 +134,7 @@
             <p class="fp-src-note">Use your save's values or load the reference example. Yield, harvests and run months are only needed for field area; run months do not change monthly capacity. Set each building's rule separately. <a href="/games/fs25/#shared-capacity">Check shared capacity</a>.</p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fp-results-title">
+<section class="calc-panel fp-results" id="fp-result-panel" data-plan-state="empty" aria-labelledby="fp-results-title">
             <div class="fp-results-head">
               <h3 id="fp-results-title">Your plan</h3>
               <span class="fp-boundary">Calculated from current inputs</span>
@@ -204,7 +204,7 @@
             <p class="fp-src-note">No assumed crop yield. Without your yield, materials and facilities still calculate. Independent recipes keep the selected recipe’s capacity; selecting two recipes never doubles it.</p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fo-results-title">
+<section class="calc-panel fp-results" id="fo-result-panel" data-plan-state="empty" aria-labelledby="fo-results-title">
             <h3 id="fo-results-title">Your oil plan</h3>
             <div id="fo-results" aria-live="polite"><p class="fp-empty">Enter a target, then enter your facility values or load the Oil Mill reference.</p></div>
             <div class="fp-actions"><button class="btn btn-outline" id="fo-copy" type="button" disabled>Copy plan</button></div>
@@ -246,7 +246,7 @@
             <p><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=621594547" rel="noopener noreferrer">Check the original greenhouse data</a></p>
           </details>
 </div>
-<section class="calc-panel fp-results" aria-labelledby="fg-results-title"><h3 id="fg-results-title">Water & greenhouse plan</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">Enter your target and facility values, or load a reference size.</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>Copy plan</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="Plan text for manual copy"></textarea></section>
+<section class="calc-panel fp-results" id="fg-result-panel" data-plan-state="empty" aria-labelledby="fg-results-title"><h3 id="fg-results-title">Water & greenhouse plan</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">Enter your target and facility values, or load a reference size.</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>Copy plan</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="Plan text for manual copy"></textarea></section>
 
         </div>
       </form>
@@ -265,6 +265,6 @@
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
   <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
-  <script src="/assets/js/fs25-planner.js?v=20261025-basis1" defer></script>
+  <script src="/assets/js/fs25-planner.js?v=20261122-polish1" defer></script>
 </body>
 </html>

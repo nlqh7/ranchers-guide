@@ -1,0 +1,8 @@
+.database-page .material-profile { margin-top: 20px; padding-top: 18px; }
+.database-page .material-profile h2 { margin-top: 0; font-size: 1.3rem; }
+.material-profile > .database-back { display: none; }
+.material-profile > .standalone-material-answer { margin-top: 8px; }
+.material-legacy-reference { margin-top: 6px; }
+.material-legacy-reference > summary { font-size: .85rem; color: var(--brown-500); }
+.material-profile > .standalone-material-link { margin: 4px 0; }
+.material-profile > .standalone-material-link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

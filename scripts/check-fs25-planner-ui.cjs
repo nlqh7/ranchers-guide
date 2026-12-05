@@ -12,7 +12,7 @@ assert.ok(/prefers-reduced-motion:\s*reduce/.test(disclosureCss), 'indicator mot
 assert.ok(/section\.calc-panel\[data-search-entry\]\s*\{[^}]*margin-top:\s*24px/.test(disclosureCss), 'answer cards must not touch disclosure groups');
 assert.ok(/section\.calc-panel\[data-search-entry\] > h2\s*\{[^}]*margin:\s*0 0/.test(disclosureCss), 'answer card heading does not inherit excessive global margin');
 for (const file of ['games/fs25/index.html','games/fs25/tools/production-planner/index.html','zh/games/fs25/index.html','zh/games/fs25/tools/production-planner/index.html']) {
-  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261025-setup1'), `${file} invalidates the previous disclosure styles`);
+  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261122-polish1'), `${file} invalidates the previous disclosure styles`);
 }
 for (const locale of ['', 'zh/']) {
   const html=fs.readFileSync(path.join(root,locale,'games/fs25/tools/production-planner/index.html'),'utf8');
@@ -85,6 +85,8 @@ function boot(lang = 'en', initial = {}, hash = '') {
 
 for (const lang of ['en', 'zh-CN']) {
   const p = boot(lang);
+  assert.ok(p.els['fp-result-panel'], 'The result panel exposes its empty/ready state');
+  assert.equal(p.els['fp-result-panel'].getAttribute('data-plan-state'), 'empty', 'Cold start must not claim a calculated plan');
   assert.equal(p.els['fp-ratio-bakery'].value, '', 'references never load automatically');
   p.set('fp-target', 5400);
   p.generate();

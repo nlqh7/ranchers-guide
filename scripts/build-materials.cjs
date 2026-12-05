@@ -137,15 +137,15 @@ function render(locale) {
       ? (material.facts.find(fact => fact.text.includes('Reliable repeatable')) || material.facts[0])
       : null;
     const directoryAnswer = isStandalone
-      ? `<p class="database-browse-note standalone-material-answer"><strong>${zh ? '简答：' : 'Quick answer: '}</strong>${esc(zh ? material.zhWhenNeeded : material.whenNeeded)}</p><p class="database-browse-note standalone-material-evidence"><strong>${zh ? '关键证据：' : 'Key evidence: '}</strong>${esc(zh ? compactFact.zhText : compactFact.text)} ${badge(compactFact, locale)}</p><p class="database-browse-note standalone-material-link"><a class="btn btn-outline btn-compact" href="${standaloneEntry}">${zh ? '打开独立材料词条，查看完整来源与用途' : 'Open the standalone entry for full sources and uses'} →</a></p>${materialReference(material.id, zh)}`
+      ? `<p class="database-browse-note standalone-material-answer"><strong>${zh ? '简答：' : 'Quick answer: '}</strong>${esc(zh ? material.zhWhenNeeded : material.whenNeeded)}</p><p class="standalone-material-link"><a href="${standaloneEntry}">${zh ? '查看获取方式与用途' : 'How to get it & what it is used for'} →</a></p><details class="material-legacy-reference"><summary>${zh ? '配方与历史参考' : 'Recipes & historical references'}</summary><p class="database-browse-note standalone-material-evidence"><strong>${zh ? '关键证据：' : 'Key evidence: '}</strong>${esc(zh ? compactFact.zhText : compactFact.text)} ${badge(compactFact, locale)}</p>${materialReference(material.id, zh)}`
       : `<h3>${zh ? '获取途径与观测' : 'Sources & observations'}</h3><ul class="evidence-list">${facts}</ul>${materialReference(material.id, zh)}`;
     return `      <section class="evidence-ledger material-profile" id="${material.id}" data-search-entry${isStandalone ? ' data-search-suppress="standalone"' : ''} data-search-title="${esc(zh ? material.zhSearchTitle : material.searchTitle)}" data-search-aliases="${esc(searchAliases)}" data-search-status="${zh?'游戏配置与观测':'Game configuration & observations'}" data-search-tags="${esc(`${material.searchTitle} ${material.zhSearchTitle} ${material.name} ${material.zhName} ${native?.name || ''} ${native?.zhName || ''} ${zh ? material.zhSearchTags : material.searchTags}`)}">
         <h2>${esc(native ? (zh ? `${native.zhName} ${native.name}` : native.name) : (zh ? material.zhName : material.name))}</h2>
-        <p class="lead">${esc(zh ? material.zhSummary : material.summary)}</p>
+        ${isStandalone ? '' : `<p class="lead">${esc(zh ? material.zhSummary : material.summary)}</p>`}
         ${isStandalone ? '' : relatedLinks}
         ${directoryAnswer}
         ${buildUse ? `<details class="resource-details"><summary>${zh?'历史建筑配方':'Historical building recipes'}</summary>${buildUse}</details>` : ''}
-        ${isStandalone ? relatedLinks : ''}
+        ${isStandalone ? `${relatedLinks}</details>` : ''}
       </section>`;
   }).join("\n\n");
   const toc = data.materials.map((material) => `<li><a href="#${material.id}">${esc(zh ? material.zhName : material.name)}</a></li>`).join("");
@@ -160,7 +160,7 @@ function render(locale) {
   <title>${l.title}</title><meta name="description" content="${l.description}">
   <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${alternateEn}"><link rel="alternate" hreflang="zh-CN" href="${alternateZh}"><link rel="alternate" hreflang="x-default" href="${alternateEn}">
   <meta property="og:type" content="website"><meta property="og:site_name" content="The Ranchers Guide"><meta property="og:title" content="${l.title}"><meta property="og:description" content="${l.description}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://theranchersguide.com/assets/img/guide-barn.webp">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15"><link rel="stylesheet" href="/assets/css/resource-reference.css?v=20260913-use1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4804883741146501" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15"><link rel="stylesheet" href="/assets/css/materials-directory.css?v=20261122-polish1"><link rel="stylesheet" href="/assets/css/resource-reference.css?v=20260913-use1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4804883741146501" crossorigin="anonymous"></script>
 </head><body>
   <header class="site-header"><nav class="nav-inner" aria-label="${zh ? "主导航" : "Main navigation"}"><a class="logo" href="${prefix}/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a><button class="nav-toggle" aria-expanded="false" aria-label="${zh ? "展开导航" : "Toggle navigation"}">☰</button><ul class="nav-links">${nav}</ul></nav></header>
   <main><article class="article" style="max-width:980px"><nav class="breadcrumb" aria-label="${zh ? "面包屑" : "Breadcrumb"}"><a href="${prefix}/">${zh ? "首页" : "Home"}</a> / <a href="${prefix}/database">${zh ? "知识库" : "Database"}</a> / ${l.breadcrumb}</nav>

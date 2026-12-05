@@ -8,13 +8,19 @@
 .portal-breadcrumb { color: var(--color-text-muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; }
 .portal-breadcrumb a { min-height: 44px; display: inline-flex; align-items: center; }
 .portal-intro { max-width: 760px; margin: 24px 0; }
-.portal-intro h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.12; margin: 8px 0 16px; }
+.portal-intro h1 { font-size: clamp(2rem, 3.5vw, 2.6rem); line-height: 1.12; margin: 8px 0 12px; }
 .portal-section { padding: 36px 0; scroll-margin-top: 100px; }
 .portal-section-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
 .portal-section-head h2 { margin: 4px 0 0; }
 .portal-section-head > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .portal-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .portal-game-card { min-width: 0; display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--color-border); border-top: 4px solid var(--color-action); border-radius: var(--radius); background: var(--color-canvas); }
+.portal-game-cover { display: block; margin: -28px -28px 22px; background: var(--cream-200); border-bottom: 1px solid var(--color-border); border-radius: 14px 14px 0 0; overflow: hidden; }
+.portal-game-cover img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: contain; }
+.portal-game-card { transition: border-color 160ms ease, box-shadow 160ms ease; }
+.portal-game-card:hover { border-color: var(--green-700); box-shadow: var(--shadow); }
+@media(max-width:760px) { .portal-game-cover { margin: -22px -22px 18px; } }
+@media(prefers-reduced-motion:reduce) { .portal-game-card { transition: none; } }
 .portal-game-heading h3 { font-size: 1.65rem; line-height: 1.25; margin: 4px 0 12px; }
 .portal-game-heading h3 a { color: var(--color-text); min-height: 44px; display: inline-flex; align-items: center; }
 .portal-game-heading p:last-child { color: var(--color-text-muted); margin-bottom: 16px; }

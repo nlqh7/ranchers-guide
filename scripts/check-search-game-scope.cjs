@@ -34,7 +34,7 @@ assert.match(entityButtonStyles, /min-height:\s*44px/, 'entity answer filters ne
 assert.match(entityButtonStyles, /min-width:\s*44px/, 'short filter labels also need a 44px-wide touch target');
 for (const prefix of ['', 'zh/']) {
   const page = fs.readFileSync(path.join(root, prefix, 'search.html'), 'utf8');
-  assert.match(page, /search-game-scope\.css\?v=20261022-touch1/, `${prefix || 'en/'} loads the updated filter touch-target stylesheet`);
+  assert.match(page, /search-game-scope\.css\?v=20261122-polish1/, `${prefix || 'en/'} loads the updated filter touch-target stylesheet`);
 }
 const assertCache = require('./search-cache-contract.cjs');
 assert.doesNotThrow(() => assertCache('var CACHE_KEY = IS_ZH ? "ranchers-search-index-zh-v49" : "ranchers-search-index-v63";'));

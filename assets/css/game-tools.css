@@ -27,6 +27,12 @@
   .gt-page.section { padding-top: 28px; padding-bottom: 40px; }
 }
 .gt-boundary-hint { margin: 10px 0 0; }
+.gt-tool.gt-page { padding-top: 28px; }
+.gt-tool > h1 { margin: 10px 0 12px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.gt-tool > .lead { margin: 0 0 8px; }
+.gt-tool .fp-product-picker { margin: 16px 0; }
+.gt-tool .fp-target { padding: 20px; box-shadow: none; border-width: 1px; }
+.gt-tool .fp-target > h3 { margin: 0 0 14px; }
 
 /* ---------- Game hub identity ---------- */
 .gt-game-id {
@@ -140,6 +146,10 @@
 .fp-card { background: var(--cream-100); border: 1px solid var(--cream-300); border-radius: 12px; padding: 16px; text-align: center; }
 .fp-num { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--green-700); overflow-wrap: anywhere; }
 .fp-label { font-size: 0.85rem; color: var(--brown-500); }
+#fp-results .fp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fp-results .fp-card { text-align: left; }
+#fp-results .fp-card:nth-child(3) { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; }
+#fp-results .fp-card:nth-child(3) .fp-num { flex: 0 0 auto; }
 .fp-card-blocked { background: #fdf3e3; }
 .fp-blocked { color: #b3402e; font-weight: 700; font-size: 0.85rem; margin: 6px 0 0; }
 .fp-gap { background: #fdf3e3; border-left: 4px solid var(--accent, #c8862a); border-radius: 8px; padding: 10px 14px; }
@@ -191,6 +201,18 @@
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   margin-top: 10px;
 }
+.fp-existing-grid > div { display: grid; grid-template-rows: 1fr auto; align-content: start; }
+.fp-existing-grid label { align-self: end; }
+.fp-existing-grid input { width: 100%; }
+.fp-results[data-plan-state="empty"] { background: transparent; border: 1px dashed var(--cream-300); box-shadow: none; padding: 22px; }
+.fp-results:not([data-plan-state="ready"]) .fp-boundary,
+.fp-results button[disabled][id$="-copy"] { display: none; }
+.fp-results[data-plan-state="empty"] .fp-actions { display: none; }
+.fp-results[data-plan-state="empty"] h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.fp-results[data-plan-state="empty"] .fp-empty { margin: 0; max-width: 38ch; }
+.fp-results[data-plan-state="ready"] { animation: fp-result-arrive 160ms ease-out; }
+@keyframes fp-result-arrive { from { opacity: .65; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fp-results[data-plan-state="ready"] { animation: none; } }
 .fp-stats {
   list-style: none;
   margin: 8px 0 0;
