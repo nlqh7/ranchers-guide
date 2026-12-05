@@ -181,7 +181,7 @@ const outputs = [
 let drifted = false;
 for (const [file, html] of outputs) {
   if (checkOnly) {
-    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== html) drifted = true;
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") !== html.replace(/\r\n/g, "\n")) drifted = true;
   } else {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html, "utf8");
