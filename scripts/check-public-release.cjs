@@ -16,8 +16,8 @@ function inspectPublicRelease(root, profile = 'ranchers') {
   const files = [];
   if (!['ranchers', 'fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile)) failures.push(`Unknown release profile: ${profile}`);
   const breadProfile = ['fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile);
-  const allowedFiles = new Set(breadProfile ? FS25_PUBLIC_FILES : []);
-  const allowedReferences = new Set(breadProfile ? FS25_PUBLIC_FILES.concat(FS25_PUBLIC_ROUTES.map(route => route.slice(1))) : []);
+  const allowedFiles = new Set(breadProfile ? FS25_PUBLIC_FILES.concat('assets/img/fs25-steam-header.jpg') : []);
+  const allowedReferences = new Set(breadProfile ? [...allowedFiles, ...FS25_PUBLIC_ROUTES.map(route => route.slice(1))] : []);
   function walk(directory, prefix = '') {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       if (entry.name === '.git') continue;

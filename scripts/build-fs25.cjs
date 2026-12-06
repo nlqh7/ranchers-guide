@@ -227,7 +227,7 @@ function oilMarkup(zh) {
             <div class="fp-actions"><button class="btn" type="submit">${t('Generate plan', '生成计划')}</button><button class="btn btn-outline" id="fo-reference" type="button">${t('Load Oil Mill reference', '载入油坊参考值')}</button><button class="btn btn-outline" id="fo-save" type="button" disabled>${t('Save settings', '保存设置')}</button></div>
             <p id="fo-status" class="fp-status" role="status"></p>
           </section>
-          <section class="calc-panel fp-results" aria-labelledby="fo-results-title">
+          <section class="calc-panel fp-results" id="fo-result-panel" data-plan-state="empty" aria-labelledby="fo-results-title">
             <h3 id="fo-results-title">${t('Your oil plan', '菜籽油计划')}</h3>
             <div id="fo-results" aria-live="polite"><p class="fp-empty">${t('Enter a target, then enter your facility values or load the Oil Mill reference.', '先填写目标，再填写设施参数或载入油坊参考值。')}</p></div>
             <div class="fp-actions"><button class="btn btn-outline" id="fo-copy" type="button" disabled>${t('Copy plan', '复制计划')}</button></div>
@@ -275,7 +275,7 @@ function greenhouseMarkup(zh) {
             <div class="fp-actions"><button class="btn" type="submit">${t('Generate plan', '生成计划')}</button><button id="fg-reference" class="btn btn-outline" type="button">${t('Load greenhouse reference', '载入温室参考值')}</button><button id="fg-save" class="btn btn-outline" type="button" disabled>${t('Save settings', '保存设置')}</button></div>
             <p id="fg-status" class="fp-status" role="status"></p>
           </section>
-          <section class="calc-panel fp-results" aria-labelledby="fg-results-title"><h3 id="fg-results-title">${t('Water & greenhouse plan', '供水与温室计划')}</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">${t('Enter your target and facility values, or load a reference size.', '填写目标与设施参数，或载入对应型号的参考值。')}</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>${t('Copy plan', '复制计划')}</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="${t('Plan text for manual copy', '手动复制计划文本')}"></textarea></section>
+          <section class="calc-panel fp-results" id="fg-result-panel" data-plan-state="empty" aria-labelledby="fg-results-title"><h3 id="fg-results-title">${t('Water & greenhouse plan', '供水与温室计划')}</h3><div id="fg-results" aria-live="polite"><p class="fp-empty">${t('Enter your target and facility values, or load a reference size.', '填写目标与设施参数，或载入对应型号的参考值。')}</p></div><div class="fp-actions"><button id="fg-copy" class="btn btn-outline" type="button" disabled>${t('Copy plan', '复制计划')}</button></div><p id="fg-copy-status" class="fp-status" role="status"></p><textarea id="fg-manual" class="fp-copy-manual" hidden readonly aria-label="${t('Plan text for manual copy', '手动复制计划文本')}"></textarea></section>
           <details id="fg-parameters" class="calc-panel fp-advanced"><summary>${t('Greenhouse recipe & capacity', '温室配比与产能')}</summary>
             <p class="fp-src-note">${t('Historical author sheet v1.4.3, Greenhouses tab, rows 6 / 15 / 24. Size changes output per cycle; these are not hydroponic or modded facilities. Replace the values if your save differs.', '历史原作者表 v1.4.3，Greenhouses 第6／15／24行。型号改变每轮产出；不包括水培或模组温室，存档数值不同时可修改。')}</p>
             <div class="fp-grid">${field('stock', t('Water already available for this production month (L, optional)', '本生产月可用存水（L，可不填）'))}${field('ratio', t('Water per 1 L lettuce (L)', '每 1 L 生菜需水（L）'))}${field('capacity', t('Lettuce output per production month (L)', '每生产运行月的生菜产量（L）'))}
@@ -315,7 +315,7 @@ function orderSetupBeforeResults(html) {
 }
 for (const locale of ['', 'zh/']) {
   const file = path.join(root, locale, 'games/fs25/tools/production-planner/index.html');
-  const current = fs.readFileSync(file, 'utf8');
+  const current = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const selector = `<!-- FS25-PRODUCT:START --><div class="calc-field fp-product-picker"><label for="fp-product">${locale ? '选择目标产品' : 'Choose your target product'}</label><select id="fp-product"><option value="bread">${locale ? '面包：小麦 → 面粉 → 面包' : 'Bread: wheat → flour → bread'}</option><option value="canola-oil">${locale ? '菜籽油：菜籽 → 油' : 'Canola oil: canola → oil'}</option><option value="greenhouse-lettuce">${locale ? '温室生菜：水 → 生菜' : 'Greenhouse lettuce: water → lettuce'}</option></select></div><!-- FS25-PRODUCT:END -->`;
   let next = /<!-- FS25-PRODUCT:START -->/.test(current)
     ? current.replace(/<!-- FS25-PRODUCT:START -->[\s\S]*?<!-- FS25-PRODUCT:END -->/, selector)
