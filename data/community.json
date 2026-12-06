@@ -1,6 +1,7 @@
 {
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-06",
   "build": "0.8.10.842",
+  "releaseCheck": {"checkedAt":"2026-12-06","version":"0.8.10.871","releasedAt":"2026-09-16","url":"https://steamcommunity.com/app/1501310/announcements/","newsId":"1844115010489002","plannedUpdate":"winter-no-month"},
   "externalResources": [
     {
       "id": "official-wiki",
@@ -70,6 +71,128 @@
   ],
   "sources": [
     {
+      "id": "car-theft-tutorial-status",
+      "topic": "general",
+      "status": "official",
+      "platform": "Steam Discussions",
+      "title": "Are car theft and crime already available?",
+      "titleZh": "偷车和犯罪系统已经有了吗？",
+      "summary": "On November 20, a moderator confirmed that stealing cars and the crime system are already in the game.",
+      "summaryZh": "11月20日，版主确认游戏中已有偷车与犯罪系统。",
+      "why": "Check the opening-tutorial restrictions before assuming the systems are missing.",
+      "whyZh": "先核对开局教学阶段的限制，再判断是不是系统缺失。",
+      "risk": "This does not confirm vehicle resale or a specific unlock objective.",
+      "riskZh": "这条答复没有确认偷来车辆的出售方式或具体解锁目标。",
+      "relatedEntity": "Crime and tutorial",
+      "relatedEntityZh": "犯罪与开局教学",
+      "sourceLabel": "November 20 moderator reply",
+      "sourceLabelZh": "11月20日版主答复",
+      "date": "2026-12-06",
+      "build": "Not stated",
+      "buildZh": "答复未注明",
+      "relatedRoute": "/guides/police-wanted-levels",
+      "relatedLabel": "Crime and police guide",
+      "relatedLabelZh": "犯罪与警察指南",
+      "url": "https://steamcommunity.com/app/1501310/discussions/0/571555456253697892/#c571555456253706608",
+      "answer": {
+        "title": "No police during the opening tutorial? Check your progress",
+        "titleZh": "开局教学还没警察？先检查任务进度",
+        "statusLabel": "Moderator answer + released patch",
+        "statusLabelZh": "版主答复与已发布补丁",
+        "summary": "The November 20 moderator answer confirms car theft and crime exist. The September 8 patch notes separately say police chases, vehicle damage and criminal activities are temporarily disabled during the early tutorial. Progress through the current opening objective before treating their absence as a bug.",
+        "summaryZh": "11月20日版主确认已有偷车与犯罪系统。9月8日补丁另说明，开局教学期间会暂时禁用警察追逐、车辆损伤和犯罪活动。先推进当前开局目标，再判断缺少这些反应是不是故障。",
+        "unresolved": "For consequences and fines, open the police guide; the reply does not establish that stolen cars can be sold.",
+        "unresolvedZh": "追逐后果与罚款见警察指南；这条答复不能证明偷来的车可以出售。",
+        "reviewedAt": "2026-12-06",
+        "searchTags": "car theft crime police tutorial disabled 偷车 犯罪 警察 开局 教学",
+        "links": [
+          {
+            "route": "/guides/police-wanted-levels",
+            "label": "Police and fines",
+            "labelZh": "警察与罚款"
+          },
+          {
+            "route": "/guides/beginners-guide",
+            "label": "Opening quest route",
+            "labelZh": "开局任务路线"
+          }
+        ],
+        "sourceLinks": [
+          {
+            "url": "https://steamcommunity.com/games/1501310/announcements/detail/1842846814456746",
+            "label": "September 8 patch notes",
+            "labelZh": "9月8日补丁说明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recent-player-experiences-december",
+      "topic": "general",
+      "status": "reported",
+      "platform": "Steam Reviews",
+      "title": "Recent player experiences: building, polish and communication",
+      "titleZh": "近期玩家体验：建造、基础打磨与更新沟通",
+      "summary": "Three dated reviews show different priorities: creative building, rough interactions, bugs and clearer progress communication.",
+      "summaryZh": "三条具名评测关注自由建造、交互打磨、故障与更新沟通。",
+      "why": "Choose whether the present game meets your needs rather than buying for planned features.",
+      "whyZh": "按现有玩法是否满足需求来判断，不把规划功能当成当前内容。",
+      "risk": "A three-review selection is not an overall satisfaction score or a verified bug list.",
+      "riskZh": "这是三条评测选读，不是总体满意度或已复现故障清单。",
+      "relatedEntity": "Early Access player experience",
+      "relatedEntityZh": "抢先体验玩家感受",
+      "sourceLabel": "Reviews dated November 30, December 2 and December 4",
+      "sourceLabelZh": "11月30日、12月2日、12月4日评测",
+      "date": "2026-12-06",
+      "build": "Not stated in the selected reviews",
+      "buildZh": "所选评测未注明",
+      "relatedRoute": "/guides/review",
+      "relatedLabel": "Early Access review",
+      "relatedLabelZh": "抢先体验评测",
+      "url": "https://steamcommunity.com/profiles/76561199036437309/recommended/1501310/",
+      "answer": {
+        "title": "Three recent reviews: creative freedom, with rough edges",
+        "titleZh": "三条近期评测：喜欢自由建造，也希望先打磨基础",
+        "statusLabel": "Three player opinions",
+        "statusLabelZh": "三条玩家观点",
+        "summary": "The December 4 and December 2 reviewers describe enjoyment in the game and customising their farm, while asking for more polish; the December 2 account also describes awkward equipment and interaction behaviour. The November 30 reviewer is negative about bugs, missing features and development communication.",
+        "summaryZh": "12月4日与12月2日的玩家肯定游戏体验和农场自定义，同时希望继续打磨基础；12月2日评测也描述了装备收起和交互不顺的问题。11月30日的玩家则对故障、缺失功能和开发沟通持负面评价。",
+        "unresolved": "If shared progression or a planned mechanic is essential to you, check its released status first. For a current obstacle, use the matching troubleshooting page.",
+        "unresolvedZh": "如果共享进度或某项规划功能是刚需，先查是否已实际开放；已经遇到具体卡关，则按症状查排障页。",
+        "reviewedAt": "2026-12-06",
+        "searchTags": "December recent reviews player feedback building polish communication 玩家反馈 十二月 评测 建造 更新沟通",
+        "links": [
+          {
+            "route": "/guides/review",
+            "label": "Check the current game fit",
+            "labelZh": "判断当前版本是否适合"
+          },
+          {
+            "route": "/problems",
+            "label": "Find a troubleshooting answer",
+            "labelZh": "按症状查问题"
+          }
+        ],
+        "sourceLinks": [
+          {
+            "url": "https://steamcommunity.com/profiles/76561199036437309/recommended/1501310/",
+            "label": "December 4 review",
+            "labelZh": "12月4日评测"
+          },
+          {
+            "url": "https://steamcommunity.com/id/wazcool/recommended/1501310/",
+            "label": "December 2 review",
+            "labelZh": "12月2日评测"
+          },
+          {
+            "url": "https://steamcommunity.com/profiles/76561198833939615/recommended/1501310/",
+            "label": "November 30 review",
+            "labelZh": "11月30日评测"
+          }
+        ]
+      }
+    },
+    {
       "id": "winter-update-status",
       "topic": "general",
       "status": "official",
@@ -98,13 +221,13 @@
         "titleZh": "下一次大更新：计划冬季，月份未定",
         "statusLabel": "Moderator's development update",
         "statusLabelZh": "版主开发进度答复",
-        "summary": "In the November discussion, Jennoula says the next major content update is planned for winter and gives no specific month. The latest release announcement checked on November 22 is still 0.8.10.871 from September 16.",
-        "summaryZh": "11 月的讨论中，Jennoula 表示下一次主要内容更新计划在冬季，暂不公布具体月份。11 月 22 日核对的最新发布公告仍为 9 月 16 日的 0.8.10.871。",
+        "summary": "The November 20 moderator reply plans the next major content update for winter, without a month. The official news API and announcement list rechecked December 6 still list the September 16 camera update, 0.8.10.871, as the latest release announcement.",
+        "summaryZh": "11月20日版主答复称下一次主要内容更新计划在冬季，未公布具体月份。12月6日重新核对官方新闻 API 与公告列表，最新发布公告仍是9月16日的镜头更新 0.8.10.871。",
         "unresolved": "Follow the official release notes for the actual date and included features.",
         "unresolvedZh": "实际日期和新增功能以官方发布公告为准。",
-        "historyNote": "Reviewed November 22, 2026. The thread started November 20; the moderator's reply describes a plan and states no game build. The release number comes from the separate official news feed.",
-        "historyNoteZh": "2026 年 11 月 22 日复核，原帖发于 11 月 20 日。版主答复为开发计划，未注明游戏版本；已发布版本号另据官方新闻核对。",
-        "reviewedAt": "2026-11-22",
+        "historyNote": "Reviewed November 22, 2026. The thread started November 20; the moderator's reply describes a plan and states no game build. The release number comes from the separate official news feed. Rechecked December 6 against the official news API; no newer release announcement was returned.",
+        "historyNoteZh": "2026 年 11 月 22 日复核，原帖发于 11 月 20 日。版主答复为开发计划，未注明游戏版本；已发布版本号另据官方新闻核对。 12月6日重新核对官方新闻 API，未返回更新的发布公告。",
+        "reviewedAt": "2026-12-06",
         "searchTags": "next update winter release date roadmap still being updated 下一次更新 冬季 更新日期 还在开发",
         "links": [
           {
@@ -185,16 +308,16 @@
       "platform": "Steam Discussions",
       "title": "Sinking into the ground after leaving a car",
       "titleZh": "下车后陷入地下",
-      "summary": "A player reported falling below the grass when leaving a car. The moderator requested screenshots of the map location.",
-      "summaryZh": "玩家报告下车时陷入草地下方，版主要求提供发生位置的地图截图。",
+      "summary": "After screenshots were added, the moderator acknowledged a recurring terrain spot on November 27 and advised avoiding it when leaving a vehicle.",
+      "summaryZh": "玩家补上截图后，版主于11月27日确认其中一处陷地点再次出现，建议暂时不要在那里下车。",
       "why": "The exit action and location can help narrow a terrain or vehicle interaction problem.",
       "whyZh": "下车动作和具体位置可以帮助排查地形或车辆交互问题。",
-      "risk": "One player report does not establish a general cause or a recovery method.",
-      "riskZh": "现有记录为单名玩家报告，尚无确认的恢复办法。",
+      "risk": "The reply addresses the pictured spots, not every terrain issue; the game build was not stated.",
+      "riskZh": "答复针对截图中的位置，未注明游戏版本；不能据此断定所有陷地问题的原因。",
       "relatedEntity": "Vehicle exit and terrain",
       "relatedEntityZh": "下车与地形",
-      "sourceLabel": "November 18–19 player report and moderator response",
-      "sourceLabelZh": "11月18–19日玩家报告及版主回复",
+      "sourceLabel": "November 27 moderator follow-up, rechecked December 6",
+      "sourceLabelZh": "11月27日版主跟进，12月6日复核",
       "build": "Not stated",
       "buildZh": "原帖未注明",
       "date": "2026-11-22",
@@ -203,17 +326,17 @@
       "relatedLabelZh": "整理可复现报告",
       "url": "https://steamcommunity.com/app/1501310/discussions/3/571555179974960124/",
       "answer": {
-        "title": "Fell through the ground after getting out? Record the car and location",
-        "titleZh": "下车后掉进地下？记录车型、动作和地图位置",
-        "statusLabel": "Player report — investigating",
-        "statusLabelZh": "玩家报告 · 待排查",
-        "summary": "On November 18, a player said the problem happened while getting out of a car, near their ranch gate and near the motel grass by three green bins. The moderator asked for location screenshots; the player reported posting one on November 19.",
-        "summaryZh": "11 月 18 日，玩家补充问题发生在下车时，提到自家门外及旅馆附近三只绿垃圾桶旁的草地。版主要求位置截图，玩家在 11 月 19 日回复已上传。",
-        "unresolved": "Include your game version, car model, map screenshot and the exit action in a report. If the car is also stuck, check the existing vehicle-recovery guide.",
-        "unresolvedZh": "报告中附上游戏版本、车型、地图截图和下车动作。车辆也卡住时，可继续查看车辆找回指南。",
-        "historyNote": "Reviewed November 22. This is one player's report with no named build. The location descriptions have not been converted into map pins. No recovery method has been independently reproduced.",
-        "historyNoteZh": "11 月 22 日复核。原帖为一名玩家报告，未注明版本；位置描述尚未核对为地图坐标，恢复方法尚未复现。",
-        "reviewedAt": "2026-11-22",
+        "title": "Sinking after leaving a car: avoid the reported spot",
+        "titleZh": "下车陷地：暂避已报告的位置",
+        "statusLabel": "Moderator follow-up",
+        "statusLabelZh": "版主跟进",
+        "summary": "On November 27, Jennoula acknowledged one screenshot location as an issue that had been fixed before but appeared to recur. The moderator advised avoiding that spot when leaving the vehicle; the second pictured location would also be investigated.",
+        "summaryZh": "11月27日，Jennoula 确认截图中的一处位置此前修过、但似乎再次出现陷地问题，建议暂时避开该点下车；另一张截图的位置也将调查。",
+        "unresolved": "Use a different stopping point and attach a map screenshot if it happens elsewhere. Starting a new game is not an established fix: the original player reported recurrence after doing so.",
+        "unresolvedZh": "换个位置停车下车；其他地点也遇到时，附地图截图反馈。不要把重开存档当成已确认修复：原玩家11月25日表示新开游戏后仍遇到。",
+        "historyNote": "Reviewed November 22. This is one player's report with no named build. The location descriptions have not been converted into map pins. No recovery method has been independently reproduced. December 6 follow-up: November 25 #5 reports recurrence in a new game; November 27 #8/#9 supplies screenshots and #10 contains the moderator advice. No exact map pins or universal recovery method were inferred.",
+        "historyNoteZh": "11 月 22 日复核。原帖为一名玩家报告，未注明版本；位置描述尚未核对为地图坐标，恢复方法尚未复现。 12月6日跟进：11月25日 #5 报告新开游戏后复发；11月27日 #8/#9 提供截图，#10 为版主建议。没有据此新增精确坐标或通用恢复方法。",
+        "reviewedAt": "2026-12-06",
         "searchTags": "sinking fell through ground exit car terrain stuck 下车 陷地 掉进地下 卡地形",
         "links": [
           {
@@ -225,6 +348,18 @@
             "route": "/problems/vehicle-recovery",
             "label": "Find or recover the car",
             "labelZh": "车辆找回与恢复"
+          }
+        ],
+        "sourceLinks": [
+          {
+            "url": "https://steamcommunity.com/app/1501310/discussions/3/571555179974960124/#c571555813716626633",
+            "label": "November 27 moderator reply",
+            "labelZh": "11月27日版主答复"
+          },
+          {
+            "url": "https://steamcommunity.com/app/1501310/discussions/3/571555179974960124/#c571555813716509210",
+            "label": "New-save recurrence report",
+            "labelZh": "新存档仍复发的报告"
           }
         ]
       }

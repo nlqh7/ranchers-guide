@@ -26,6 +26,12 @@ function externalLink(url, label) {
   return `<a class="btn btn-outline btn-compact" href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
 }
 
+function releaseCheck(zh) {
+  const r = data.releaseCheck;
+  if (!r) return '';
+  return `<p class="community-release-check"><strong>${zh ? '版本动态' : 'Release status'}</strong> · ${escapeHtml(r.checkedAt)}${zh ? '：最近正式公告仍为' : ': Latest release announcement remains'} <strong>${escapeHtml(r.version)}</strong>${zh ? '（' : ' ('}${escapeHtml(r.releasedAt)}${zh ? '）。冬季大更新尚未公布具体月份。' : '). The planned winter content update has no announced month.'} <a href="${escapeHtml(r.url)}" rel="noopener noreferrer">${zh ? '官方公告' : 'Official announcements'}</a> · <a href="${zh ? '/zh' : ''}/community#sinking-after-exiting-car">${zh ? '下车陷地跟进' : 'Terrain-report follow-up'}</a></p>`;
+}
+
 function routeFor(route, zh) {
   if (!zh || !route) return route;
   if (route === "/guides/release-time-checklist#roadmap") return "/zh/updates#roadmap-reading";
@@ -200,7 +206,7 @@ function renderPage(zh) {
   <header class="site-header"><nav class="nav-inner" aria-label="Main navigation"><a class="logo" href="${zh ? "/zh/" : "/"}"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a><button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button><ul class="nav-links"><li><a href="${zh ? "/zh/guides/beginners-guide" : "/guides/beginners-guide"}">${zh ? "攻略" : "Guides"}</a></li><li><a href="${zh ? "/zh/database" : "/database"}">${zh ? "知识库" : "Database"}</a></li><li><a href="${zh ? "/zh/map" : "/map"}">${zh ? "地图" : "Map"}</a></li><li><a href="${zh ? "/zh/problems" : "/problems"}">${zh ? "问题" : "Problems"}</a></li><li><a href="${zh ? "/zh/search" : "/search"}">${zh ? "搜索" : "Search"}</a></li><li><a class="nav-cta active" href="${route}" aria-current="page">${zh ? "社区" : "Community"}</a></li></ul></nav></header>
   <main>
     <section class="knowledge-hero"><div class="container knowledge-hero-inner"><div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="${zh ? "/zh/" : "/"}">${labels.home}</a> / ${labels.community}</nav><span class="kicker">${zh ? "玩家问题与已有答案" : "Player questions and answers"}</span><h1>${labels.community}</h1><p class="lead">${labels.intro}</p><p class="button-stack"><a class="btn" href="#radar">${zh ? "查看社区信号" : "Browse community signals"}</a><a class="btn btn-outline" href="#ask">${zh ? "报告一个问题" : "Report a problem"}</a></p></div><dl class="coverage-summary"><div><dt>${zh ? "跟踪记录" : "Tracked records"}</dt><dd>${data.sources.length}</dd></div><div><dt>${zh ? "官方答复" : "Official replies"}</dt><dd>${official.length}</dd></div><div><dt>${zh ? "玩家报告" : "Reported leads"}</dt><dd>${reported.length}</dd></div><div><dt>${zh ? "最后收录" : "Collection date"}</dt><dd>${escapeHtml(data.updatedAt)}</dd></div></dl></div></section>
-    <section class="section" id="radar"><div class="container"><div class="section-head"><span class="kicker">${zh ? "状态分层" : "Status lanes"}</span><h2>${labels.answered}</h2><p>${zh ? "确认、待核验和玩家报告分开显示；历史资料只在来源台标出，不混进当前答案。" : "Confirmed answers, open investigations and player reports stay separate; historical material is marked in the reference desk."}</p><div class="community-status-legend" aria-label="${zh ? "社区信号状态" : "Community signal statuses"}"><span class="evidence-badge evidence-official">${zh ? "已确认" : "Confirmed"}</span><span class="evidence-badge evidence-corroborated">${zh ? "待核验" : "Investigating"}</span><span class="evidence-badge evidence-lead">${zh ? "玩家报告" : "Reported"}</span><span class="evidence-badge evidence-historical">${zh ? "历史资料" : "Historical"}</span></div></div><div class="community-radar-toolbar"><label class="community-search-label">${labels.search}<input type="search" data-community-query placeholder="${labels.search}"></label><label>${labels.filter}<select data-community-filter><option value="all">${labels.all}</option>${filterOptions}</select></label><span class="community-result-count"><strong data-community-count>${data.sources.length}</strong> ${labels.count}</span></div><div class="community-radar-grid">${data.sources.map((entry) => renderCard(entry, zh)).join("\n")}</div><p class="community-empty" data-community-empty hidden>${labels.empty}</p></div></section>
+    <section class="section" id="radar"><div class="container"><div class="section-head"><span class="kicker">${zh ? "状态分层" : "Status lanes"}</span><h2>${labels.answered}</h2><p>${zh ? "确认、待核验和玩家报告分开显示；历史资料只在来源台标出，不混进当前答案。" : "Confirmed answers, open investigations and player reports stay separate; historical material is marked in the reference desk."}</p><div class="community-status-legend" aria-label="${zh ? "社区信号状态" : "Community signal statuses"}"><span class="evidence-badge evidence-official">${zh ? "已确认" : "Confirmed"}</span><span class="evidence-badge evidence-corroborated">${zh ? "待核验" : "Investigating"}</span><span class="evidence-badge evidence-lead">${zh ? "玩家报告" : "Reported"}</span><span class="evidence-badge evidence-historical">${zh ? "历史资料" : "Historical"}</span></div></div>${releaseCheck(zh)}<div class="community-radar-toolbar"><label class="community-search-label">${labels.search}<input type="search" data-community-query placeholder="${labels.search}"></label><label>${labels.filter}<select data-community-filter><option value="all">${labels.all}</option>${filterOptions}</select></label><span class="community-result-count"><strong data-community-count>${data.sources.length}</strong> ${labels.count}</span></div><div class="community-radar-grid">${data.sources.map((entry) => renderCard(entry, zh)).join("\n")}</div><p class="community-empty" data-community-empty hidden>${labels.empty}</p></div></section>
     ${renderQuestionBuilder(zh)}
     <section class="section alt" id="reference-desk"><div class="container"><div class="section-head"><span class="kicker">${zh ? "外部资料" : "External sources"}</span><h2>${zh ? "资料台：知道该去哪里查" : "Reference desk: know where to look next"}</h2><p>${zh ? "这些入口不是本站原创事实库，而是经过分类的原始来源和研究线索。打开前先看状态标签，避免把旧资料或单条玩家经验当成当前结论。" : "These links are not copied into the guide. They are classified source entries and research leads; check the status before treating anything as a current fact."}</p></div><div class="community-reference-grid">${data.externalResources.map((resource) => renderExternalResourceCard(resource, zh)).join("\n")}</div></div></section>
     <section class="section"><div class="container community-sources-layout"><div><div class="section-head"><span class="kicker">${labels.external}</span><h2>${zh ? "在原平台继续交流" : "Continue in the original community"}</h2><p>${zh ? "从这里进入 Steam、Reddit、YouTube 和 Wiki，继续查看讨论、分享截图或补充自己的实测。" : "Use these links to continue discussions, share screenshots or add your own testing on Steam, Reddit, YouTube and the Wiki."}</p></div><div class="external-source-list">${external.map(([url, label]) => externalLink(url, label)).join("")}</div></div><aside class="source-panel"><h2>${labels.policy}</h2><p>${labels.policyText}</p><p><a href="/contribute">${zh ? "提交可复现报告" : "Submit a reproducible report"}</a> · <a href="${counterpart}">${zh ? "English" : "中文"}</a></p></aside></div></section>
@@ -217,11 +223,24 @@ const outputs = [
 for (const [relative, content] of outputs) {
   const target = path.join(root, relative);
   if (process.argv.includes("--check")) {
-    if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== content) throw new Error(`${relative} is missing or out of sync; run node scripts/build-community.cjs`);
+    if (!fs.existsSync(target) || fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") !== content.replace(/\r\n/g, "\n")) throw new Error(`${relative} is missing or out of sync; run node scripts/build-community.cjs`);
     console.log(`PASS: ${relative} is in sync.`);
   } else {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, content, "utf8");
     console.log(`Wrote ${relative}.`);
   }
+}
+
+// Keep this small current-status strip in sync on the existing update pages.
+for (const zh of [false, true]) {
+  const file = path.join(root, zh ? 'zh/updates.html' : 'updates.html');
+  const before = fs.readFileSync(file, 'utf8');
+  const marker = /<!-- COMMUNITY-STATUS:START -->[\s\S]*?<!-- COMMUNITY-STATUS:END -->/;
+  if (!marker.test(before)) throw new Error('Missing release-status boundary: ' + file);
+  const section = `<section class="section" id="latest-release-check" data-search-entry data-search-title="${zh ? '最新版本与玩家反馈' : 'Latest release and player feedback'}"><div class="container">${releaseCheck(zh)}<p><a href="${zh ? '/zh' : ''}/community#recent-player-experiences-december">${zh ? '阅读近期玩家反馈' : 'Read recent player experiences'} →</a></p></div></section>`;
+  const after = before.replace(marker, '<!-- COMMUNITY-STATUS:START -->' + section + '<!-- COMMUNITY-STATUS:END -->');
+  if (process.argv.includes('--check')) {
+    if (after !== before) throw new Error('Release status strip out of sync: ' + file);
+  } else fs.writeFileSync(file, after);
 }

@@ -7,6 +7,13 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 const data = JSON.parse(read("data/community.json"));
 const english = read("community.html");
 const chinese = read("zh/community.html");
+assert.equal(data.releaseCheck.version, JSON.parse(read('data/updates.json')).meta.currentBuild, 'The status strip must use the reviewed released version');
+const terrainFollowup = data.sources.find(entry => entry.id === 'sinking-after-exiting-car');
+assert.equal(terrainFollowup.date, '2026-11-22', 'A later reply must not overwrite the original collection date');
+assert.ok(terrainFollowup.answer.sourceLinks.some(source => source.url.endsWith('#c571555813716626633')), 'Terrain advice must link directly to the moderator follow-up');
+const reviewSelection = data.sources.find(entry => entry.id === 'recent-player-experiences-december');
+assert.equal(reviewSelection.status, 'reported', 'Review sentiment is not a verified gameplay rule');
+assert.equal(reviewSelection.answer.sourceLinks.length, 3, 'Each selected review needs its own original source');
 const materialQuestion = data.sources.find(entry => entry.id === "coal-zirconite");
 const mergedMaterialQuestion = data.sources.find(entry => entry.id === "coal-zerkonite-question");
 const cropQuestion=data.sources.find(entry=>entry.id==='crop-square');
