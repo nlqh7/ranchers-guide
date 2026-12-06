@@ -1,3 +1,10 @@
+.community-release-check,
+#radar,
+#ask,
+#reference-desk {
+  scroll-margin-top: 96px;
+}
+
 .community-legacy-anchor {
   display: block;
   scroll-margin-top: 120px;
