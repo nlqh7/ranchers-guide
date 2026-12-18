@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模拟农场 25 生菜产量表与温室用水计算器</title>
+  <meta name="description" content="对比模拟农场 25 小、中、大型温室。输入各尺寸数量、存水和水车容量，计算每月生菜产量、用水量与送水趟数。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/greenhouse-lettuce/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261218-lettuce">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="logo" href="/zh/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="展开导航">☰</button>
+      <ul class="nav-links"><li><a href="/zh/games/">游戏目录</a></li><li><a href="/zh/games/fs25/">FS25 专区</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li><li><a href="/zh/search?game=fs25">搜索 FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container section gt-page gt-lettuce">
+      <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a> / 温室生菜</nav>
+      <h1>生菜产量与温室用水</h1>
+      <p>一座大型温室的生菜产量相当于两座中型或四座小型。每产 1 升生菜需要 2 升水。</p>
+      <form id="lettuce-mix" class="calc-panel" autocomplete="off">
+        <table>
+          <caption>月产量与用水量（升）· 只种生菜 · <a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=621594547" rel="noopener noreferrer">社区表 v1.4.3</a></caption>
+          <thead><tr><th scope="col">尺寸</th><th scope="col">生菜</th><th scope="col">用水</th><th scope="col">数量</th></tr></thead>
+          <tbody>
+        <tr><th scope="row">小型</th><td>1,008</td><td>2,016</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="小型 温室数量" data-size="small"></td></tr>
+        <tr><th scope="row">中型</th><td>2,016</td><td>4,032</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="中型 温室数量" data-size="medium"></td></tr>
+        <tr><th scope="row">大型</th><td>4,032</td><td>8,064</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="大型 温室数量" data-size="large"></td></tr>
+          </tbody>
+        </table>
+        <div class="calc-row">
+          <label class="calc-field">已有水量（升）<input type="number" name="stock" min="0" step="any" placeholder="0"></label>
+          <label class="calc-field">水车容量（升）<input type="number" name="tanker" min="0" step="any" placeholder="选填"></label>
+        </div>
+        <output aria-live="polite">填入温室数量，看每月收成。</output>
+        <div class="mix-actions"><button type="button" class="btn" id="mix-example">试算一大一小</button><button type="reset" class="btn btn-outline">清空</button></div>
+      </form>
+      <h2>什么时候能少跑一趟？</h2>
+      <p>一大一小两座温室满产生菜 5,040 升，需水 10,080 升。用 5,000 升的水车送两趟还差 80 升。月初存水至少 80 升，就能省下第三趟。</p>
+      <p>温室装不下一整车水时，实际趟数可能更多。若还种了其他作物，先查 <a href="/zh/games/fs25/#shared-capacity">产能分摊方式</a>。</p>
+      <a href="/zh/games/fs25/tools/production-planner/#fg-form">按目标产量反算温室数量 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-lettuce.js?v=20261218" defer></script>
+</body>
+</html>

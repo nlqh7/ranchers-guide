@@ -33,6 +33,8 @@ for (const file of ["search-index.json", "zh/search-index.json"]) {
 
 const fs25PreviewFiles = [
   "games/fs25/index.html",
+  "games/fs25/greenhouse-lettuce/index.html",
+  "zh/games/fs25/greenhouse-lettuce/index.html",
   "games/fs25/tools/production-planner/index.html",
   "zh/games/fs25/index.html",
   "zh/games/fs25/tools/production-planner/index.html",

@@ -123,3 +123,13 @@ assert.equal(planner.waterDeliveryPlan(12000, 0, 5000).stockCredited, true, 'kno
 assert.equal(planner.waterDeliveryPlan(12000, -1, 5000), null);
 console.log('PASS: FS25 source contracts and pure planner calculations are consistent.');
 require('./check-fs25-planner-ui.cjs');
+
+const mix = require('../assets/js/fs25-lettuce.js');
+const pair = { small: 1, medium: 0, large: 1 };
+assert.deepEqual(mix(pair, 0, 5000), {lettuce: 5040, water: 10080, remaining: 10080, trips: 3});
+assert.equal(mix(pair, 80, 5000).trips, 2);
+assert.equal(mix(pair, 11000, 5000).trips, 0);
+assert.equal(mix({...pair, medium: 1}, 0, null).lettuce, 7056);
+assert.equal(mix(pair, 0, null).trips, null);
+assert.equal(mix(pair, 0, 0), null);
+assert.equal(mix({...pair, small: 0.5}, 0, null), null);

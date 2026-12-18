@@ -43,7 +43,16 @@ try {
   put('data/fs25/production.json', JSON.stringify(greenhouseData));
   assert.ok(inspectPublicRelease(fixture, 'fs25-production-v2').failures.some(f => f.includes('exactly bread')), 'v2 does not silently expand to greenhouse');
   put('data/game-catalog.json', JSON.stringify({ releaseProfile: 'fs25-production-v3' }));
-  assert.deepEqual(inspectPublicRelease(fixture, 'fs25-production-v3').failures, [], 'v3 supports exactly the three accepted chains on existing routes');
+  assert.ok(inspectPublicRelease(fixture, 'fs25-production-v3').failures.some(f => f.includes('greenhouse-lettuce')), 'v3 requires the bilingual greenhouse calculator');
+  put('assets/js/fs25-lettuce.js');
+  for (const prefix of ['', 'zh/']) {
+    const route = '/' + prefix + 'games/fs25/greenhouse-lettuce/';
+    put(route.slice(1) + 'index.html', '<meta name="robots" content="index,follow">');
+    routes.push(route);
+    put(prefix+'search-index.json', JSON.stringify(routes.filter(url=>url.startsWith('/zh/') === Boolean(prefix)).map(url=>({url}))));
+  }
+  put('sitemap.xml', '<urlset>' + routes.map(route => '<url><loc>https://theranchersguide.com' + route + '</loc></url>').join('') + '</urlset>');
+  assert.deepEqual(inspectPublicRelease(fixture, 'fs25-production-v3').failures, [], 'v3 supports exactly the three accepted chains including the mixed greenhouse tool');
   put('data/fs25/production.json', JSON.stringify({ ...greenhouseData, additionalChains: [...greenhouseData.additionalChains, { id: 'dairy' }] }));
   assert.ok(inspectPublicRelease(fixture, 'fs25-production-v3').failures.some(f => f.includes('exactly bread')), 'an unscoped fourth chain remains rejected');
   put('data/fs25/production.json', JSON.stringify(greenhouseData));

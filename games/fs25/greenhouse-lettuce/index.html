@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 Lettuce Production Chain – Yield Chart &amp; Water Calculator</title>
+  <meta name="description" content="Compare small, medium and large greenhouses in Farming Simulator 25. Combine different sizes to calculate monthly lettuce, water and tanker trips.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/greenhouse-lettuce/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/greenhouse-lettuce/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261218-lettuce">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="logo" href="/">
+        <span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span>
+        <span>The Ranchers Guide</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links"><li><a href="/games/">Games</a></li><li><a href="/games/fs25/">FS25 tools</a></li><li><a href="/games/fs25/tools/production-planner/">Production planner</a></li><li><a href="/search?game=fs25">Search FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container section gt-page gt-lettuce">
+      <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a> / Greenhouse lettuce</nav>
+      <h1>Lettuce production &amp; water</h1>
+      <p>One large greenhouse produces as much lettuce as two medium or four small ones. Each litre of lettuce takes 2 L of water.</p>
+      <form id="lettuce-mix" class="calc-panel" autocomplete="off">
+        <table>
+          <caption>Litres per month · lettuce only · <a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=621594547" rel="noopener noreferrer">Community sheet v1.4.3</a></caption>
+          <thead><tr><th scope="col">Size</th><th scope="col">Lettuce</th><th scope="col">Water</th><th scope="col">Owned</th></tr></thead>
+          <tbody>
+        <tr><th scope="row">Small</th><td>1,008</td><td>2,016</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="Small greenhouses" data-size="small"></td></tr>
+        <tr><th scope="row">Medium</th><td>2,016</td><td>4,032</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="Medium greenhouses" data-size="medium"></td></tr>
+        <tr><th scope="row">Large</th><td>4,032</td><td>8,064</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="Large greenhouses" data-size="large"></td></tr>
+          </tbody>
+        </table>
+        <div class="calc-row">
+          <label class="calc-field">Stored water (L)<input type="number" name="stock" min="0" step="any" placeholder="0"></label>
+          <label class="calc-field">Tanker size (L)<input type="number" name="tanker" min="0" step="any" placeholder="Optional"></label>
+        </div>
+        <output aria-live="polite">Enter greenhouse counts to total your harvest.</output>
+        <div class="mix-actions"><button type="button" class="btn" id="mix-example">Try 1 large + 1 small</button><button type="reset" class="btn btn-outline">Reset</button></div>
+      </form>
+      <h2>When can you skip a water delivery?</h2>
+      <p>One large and one small greenhouse produce 5,040 L of lettuce at full capacity. They use 10,080 L of water. Two 5,000 L loads leave you just 80 L short. Start with at least 80 L on hand to avoid a third trip.</p>
+      <p>Allow for extra trips if you cannot unload a full tank. If another crop shares production time, check the <a href="/games/fs25/#shared-capacity">shared capacity rule</a>.</p>
+      <a href="/games/fs25/tools/production-planner/#fg-form">Start with a lettuce target instead →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-lettuce.js?v=20261218" defer></script>
+</body>
+</html>

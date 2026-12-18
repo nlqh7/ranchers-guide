@@ -5,6 +5,7 @@
     "/",
     "/games/",
     "/games/the-ranchers/",
+    "/games/fs25/greenhouse-lettuce/",
     "/games/fs25/",
     "/games/fs25/tools/production-planner/",
     "/guides/release-time-checklist",
@@ -90,6 +91,7 @@
     "/zh/",
     "/zh/games/",
     "/zh/games/the-ranchers/",
+    "/zh/games/fs25/greenhouse-lettuce/",
     "/zh/games/fs25/",
     "/zh/games/fs25/tools/production-planner/",
     "/zh/guides/beginners-guide",
@@ -162,7 +164,7 @@
   var IS_ZH = document.documentElement.lang.toLowerCase() === "zh-cn";
   var PAGE_PATHS = IS_ZH ? ZH_PAGE_PATHS : EN_PAGE_PATHS;
   var SEARCH_ROUTE = IS_ZH ? "/zh/search" : "/search";
-  var CACHE_KEY = IS_ZH ? "ranchers-search-index-zh-v50" : "ranchers-search-index-v64";
+  var CACHE_KEY = IS_ZH ? "ranchers-search-index-zh-v51" : "ranchers-search-index-v65";
   var documents = [];
   var form = document.querySelector("[data-search-form]");
   var input = document.querySelector("[data-search-input]");

@@ -290,6 +290,7 @@ function greenhouseMarkup(zh) {
         <h2>${t('Size the greenhouse and the water deliveries together', '温室数量与送水次数一起算')}</h2>
         <p>${t('The author sheet records lettuce at 1,008 / 2,016 / 4,032 L per month in small / medium / large greenhouses, at 2 L water per 1 L lettuce. A 6,000 L lettuce target needs 12,000 L water and 2 large greenhouses in total. With one large greenhouse owned, the lettuce capacity gap is 1,968 L/month: add one matching building.', '原作者表记录小／中／大温室每月生菜产出为 1,008／2,016／4,032 L，配比为每 1 L 生菜需 2 L 水。目标每月 6,000 L 生菜，需要 12,000 L 水及共 2 座大型温室；已有 1 座时，生菜月产能差 1,968 L，还需同规格温室 1 座。')}</p>
         <p>${t('For an explicitly entered 5,000 L tanker with no water credited, that target takes at least 3 deliveries. With 3,000 L already available for this month, only 9,000 L remains to deliver: 2 trips. These are transport examples, not default vehicle or storage sizes. Two large greenhouses running the lettuce recipe at full speed instead produce 8,064 L lettuce and use 16,128 L water. Other active recipes are not included.', '假设填入 5,000 L 水车且未抵扣存水，这个目标至少需送 3 趟；本月已有 3,000 L 可用水时，只需再运 9,000 L，向上取整为 2 趟。这些是运输算例，不是默认车辆或储水容量。两座大型温室若生菜全速运行，则产 8,064 L 生菜、需 16,128 L 水；其他启用配方不在此计算内。')}</p>
+        <p><a href="${zh ? '/zh' : ''}/games/fs25/greenhouse-lettuce/">${t('Combine small, medium and large greenhouses', '合算不同尺寸温室的产量和用水')}</a></p>
         <p><a href="#fg-form" data-fs25-product="greenhouse-lettuce">${t('Plan your water deliveries', '计算自己的供水计划')}</a> · <a href="${sourceUrl}" rel="noopener noreferrer">${t('Author source: Greenhouses tab', '原作者 Greenhouses 数据表')}</a></p>
       </section>
       <!-- FS25-GREENHOUSE:END -->`;
@@ -332,3 +333,64 @@ for (const locale of ['', 'zh/']) {
   } else fs.writeFileSync(file, next);
 }
 console.log(`PASS: FS25 planner data and bilingual production sections ${process.argv.includes('--check') ? 'match' : 'generated from'} ${path.relative(root, sourcePath)}.`);
+
+// The guide and the reverse planner use the same historical greenhouse rows.
+function greenhouseGuide(zh) {
+  const t = (en, cn) => zh ? cn : en;
+  const prefix = zh ? '/zh' : '';
+  const route = '/games/fs25/greenhouse-lettuce/';
+  const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
+  const chain = source.additionalChains.find(c => c.id === 'greenhouse-lettuce');
+  const ref = source.sources.find(s => s.id === chain.variants[0].sourceId);
+  const fmt = n => n.toLocaleString('en-US');
+  const rows = chain.variants.map(v => {
+    const name = t(v.name, v.zhName);
+    const water = v.outputCapacityPerMonth * v.inputPerOutput;
+    return `        <tr><th scope="row">${name}</th><td>${fmt(v.outputCapacityPerMonth)}</td><td>${fmt(water)}</td><td><input type="number" min="0" step="1" placeholder="0" aria-label="${name} ${t('greenhouses','温室数量')}" data-size="${v.id}"></td></tr>`;
+  }).join('\n');
+  const title = t('FS25 Lettuce Production Chain – Yield Chart &amp; Water Calculator', '模拟农场 25 生菜产量表与温室用水计算器');
+  const desc = t('Compare small, medium and large greenhouses in Farming Simulator 25. Combine different sizes to calculate monthly lettuce, water and tanker trips.', '对比模拟农场 25 小、中、大型温室。输入各尺寸数量、存水和水车容量，计算每月生菜产量、用水量与送水趟数。');
+  const main = `  <main>
+    <div class="container section gt-page gt-lettuce">
+      <nav class="breadcrumb"><a href="${prefix}/games/fs25/">Farming Simulator 25</a> / ${t('Greenhouse lettuce','温室生菜')}</nav>
+      <h1>${t('Lettuce production &amp; water','生菜产量与温室用水')}</h1>
+      <p>${t('One large greenhouse produces as much lettuce as two medium or four small ones. Each litre of lettuce takes 2 L of water.', '一座大型温室的生菜产量相当于两座中型或四座小型。每产 1 升生菜需要 2 升水。')}</p>
+      <form id="lettuce-mix" class="calc-panel" autocomplete="off">
+        <table>
+          <caption>${t('Litres per month · lettuce only','月产量与用水量（升）· 只种生菜')} · <a href="${ref.url}" rel="noopener noreferrer">${t('Community sheet','社区表')} v${ref.edition}</a></caption>
+          <thead><tr><th scope="col">${t('Size','尺寸')}</th><th scope="col">${t('Lettuce','生菜')}</th><th scope="col">${t('Water','用水')}</th><th scope="col">${t('Owned','数量')}</th></tr></thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table>
+        <div class="calc-row">
+          <label class="calc-field">${t('Stored water (L)','已有水量（升）')}<input type="number" name="stock" min="0" step="any" placeholder="0"></label>
+          <label class="calc-field">${t('Tanker size (L)','水车容量（升）')}<input type="number" name="tanker" min="0" step="any" placeholder="${t('Optional','选填')}"></label>
+        </div>
+        <output aria-live="polite">${t('Enter greenhouse counts to total your harvest.','填入温室数量，看每月收成。')}</output>
+        <div class="mix-actions"><button type="button" class="btn" id="mix-example">${t('Try 1 large + 1 small','试算一大一小')}</button><button type="reset" class="btn btn-outline">${t('Reset','清空')}</button></div>
+      </form>
+      <h2>${t('When can you skip a water delivery?', '什么时候能少跑一趟？')}</h2>
+      <p>${t('One large and one small greenhouse produce 5,040 L of lettuce at full capacity. They use 10,080 L of water. Two 5,000 L loads leave you just 80 L short. Start with at least 80 L on hand to avoid a third trip.', '一大一小两座温室满产生菜 5,040 升，需水 10,080 升。用 5,000 升的水车送两趟还差 80 升。月初存水至少 80 升，就能省下第三趟。')}</p>
+      <p>${t('Allow for extra trips if you cannot unload a full tank. If another crop shares production time, check the','温室装不下一整车水时，实际趟数可能更多。若还种了其他作物，先查')} <a href="${prefix}/games/fs25/#shared-capacity">${t('shared capacity rule','产能分摊方式')}</a>${t('.', '。')}</p>
+      <a href="${prefix}/games/fs25/tools/production-planner/#fg-form">${t('Start with a lettuce target instead →','按目标产量反算温室数量 →')}</a>
+    </div>
+  </main>`;
+  return hub.replace('game-tools.css?v=20261218-chains', 'game-tools.css?v=20261218-lettuce')
+    .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
+    .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="' + desc + '">')
+    .replaceAll('theranchersguide.com/games/fs25/"', 'theranchersguide.com' + route + '"')
+    .replaceAll('theranchersguide.com/zh/games/fs25/"', 'theranchersguide.com/zh' + route + '"')
+    .replace(/  <main>[\s\S]*?<\/main>/, main)
+    .replace('</body>', '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n  <script src="/assets/js/fs25-lettuce.js?v=20261218" defer></script>\n</body>');
+}
+for (const locale of ['', 'zh/']) {
+  const dest = path.join(root, locale, 'games/fs25/greenhouse-lettuce/index.html');
+  const html = greenhouseGuide(Boolean(locale));
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8').replace(/\r\n/g, '\n') !== html) fail('Rebuild ' + dest);
+  } else {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, html);
+  }
+}

@@ -76,6 +76,12 @@ if (publicCandidate) {
   const scope = require('../assets/js/search-game-scope.js');
   for (const [file, queries] of [['search-index.json', ['flour shortage', 'one grain mill supply bakery', 'canola oil shortage', 'oil mill capacity', 'greenhouse water needed', 'water tanker trips', 'shared production capacity', 'enabled recipes slow down']], ['zh/search-index.json', ['面粉不够', '一个磨坊够吗', '菜籽油不够', '油坊产能', '温室缺水', '水车几趟', '多开配方产量不增加', '共享产能怎么设置']]]) {
     const docs = scope.filterDocuments(JSON.parse(read(file)), 'fs25');
+    if (catalog.releaseProfile === 'fs25-production-v3') {
+      const zh = file.startsWith('zh/');
+      for (const term of zh ? ['温室生菜产量表'] : ['fs25 lettuce production chain', 'fs25 production chart']) {
+        assert(search.searchDocuments(docs, term, 1)[0]?.url === (zh ? '/zh' : '') + '/games/fs25/greenhouse-lettuce/', term);
+      }
+    }
     for (const query of queries) {
       const matches = search.searchDocuments(docs, query, 8);
       if (/shared|enabled|多开|共享/.test(query)) {

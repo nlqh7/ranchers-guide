@@ -16,8 +16,11 @@ function inspectPublicRelease(root, profile = 'ranchers') {
   const files = [];
   if (!['ranchers', 'fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile)) failures.push(`Unknown release profile: ${profile}`);
   const breadProfile = ['fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile);
-  const allowedFiles = new Set(breadProfile ? FS25_PUBLIC_FILES.concat('assets/img/fs25-steam-header.jpg') : []);
-  const allowedReferences = new Set(breadProfile ? [...allowedFiles, ...FS25_PUBLIC_ROUTES.map(route => route.slice(1))] : []);
+  const guideFiles = profile === 'fs25-production-v3' ? ['games/fs25/greenhouse-lettuce/index.html', 'zh/games/fs25/greenhouse-lettuce/index.html', 'assets/js/fs25-lettuce.js'] : [];
+  const profileFiles = FS25_PUBLIC_FILES.concat(guideFiles);
+  const profileRoutes = FS25_PUBLIC_ROUTES.concat(guideFiles.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10)));
+  const allowedFiles = new Set(breadProfile ? profileFiles.concat('assets/img/fs25-steam-header.jpg') : []);
+  const allowedReferences = new Set(breadProfile ? [...allowedFiles, ...profileRoutes.map(route => route.slice(1))] : []);
   function walk(directory, prefix = '') {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       if (entry.name === '.git') continue;
@@ -84,7 +87,7 @@ function inspectPublicRelease(root, profile = 'ranchers') {
     }
   }
   if (breadProfile) {
-    for (const file of FS25_PUBLIC_FILES.concat(['assets/js/search-game-scope.js', 'assets/css/search-game-scope.css', 'search.html', 'zh/search.html'])) {
+    for (const file of profileFiles.concat(['assets/js/search-game-scope.js', 'assets/css/search-game-scope.css', 'search.html', 'zh/search.html'])) {
       if (!files.includes(file)) failures.push(`${file}: missing required ${profile} file`);
     }
     function read(file) { return files.includes(file) ? fs.readFileSync(path.join(root, file), 'utf8') : ''; }
@@ -102,7 +105,7 @@ function inspectPublicRelease(root, profile = 'ranchers') {
       if (profile === 'fs25-production-v2' && (data.schemaVersion !== 'fs25-production-v2' || data.additionalChains?.length !== 1 || data.additionalChains[0].id !== 'canola-oil' || data.additionalChains[0].steps?.map(step => step.id).join(',') !== 'oil-mill' || data.chains)) failures.push('production.json: v2 permits exactly bread and canola oil');
       if (profile === 'fs25-production-v3' && (data.schemaVersion !== 'fs25-production-v3' || data.additionalChains?.map(c => c.id).join(',') !== 'canola-oil,greenhouse-lettuce' || data.additionalChains[0].steps?.map(s => s.id).join(',') !== 'oil-mill' || data.additionalChains[1].steps?.map(s => s.id).join(',') !== 'greenhouse' || data.additionalChains[1].variants?.map(v => v.id).join(',') !== 'small,medium,large' || data.chains)) failures.push('production.json: v3 permits exactly bread, canola oil and scoped greenhouse lettuce');
     } catch (_) { failures.push('FS25 public data must be valid JSON'); }
-    for (const route of FS25_PUBLIC_ROUTES) {
+    for (const route of profileRoutes) {
       const html = read(route.slice(1) + 'index.html');
       if (/\bnoindex\b/i.test(html)) failures.push(`${route}: noindex is incompatible with the public profile`);
       const indexFile = route.startsWith('/zh/') ? 'zh/search-index.json' : 'search-index.json';
