@@ -12,10 +12,16 @@ assert.ok(/prefers-reduced-motion:\s*reduce/.test(disclosureCss), 'indicator mot
 assert.ok(/section\.calc-panel\[data-search-entry\]\s*\{[^}]*margin-top:\s*24px/.test(disclosureCss), 'answer cards must not touch disclosure groups');
 assert.ok(/section\.calc-panel\[data-search-entry\] > h2\s*\{[^}]*margin:\s*0 0/.test(disclosureCss), 'answer card heading does not inherit excessive global margin');
 for (const file of ['games/fs25/index.html','games/fs25/tools/production-planner/index.html','zh/games/fs25/index.html','zh/games/fs25/tools/production-planner/index.html']) {
-  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261122-polish1'), `${file} invalidates the previous disclosure styles`);
+  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261218-chains'), `${file} invalidates the previous disclosure styles`);
 }
 for (const locale of ['', 'zh/']) {
   const html=fs.readFileSync(path.join(root,locale,'games/fs25/tools/production-planner/index.html'),'utf8');
+  const hub = fs.readFileSync(path.join(root, locale, 'games/fs25/index.html'), 'utf8');
+  const shortcuts = hub.match(/<nav class="gt-chains"[^]*?<\/nav>/)?.[0] || '';
+  for (const anchor of ['fs25-planner', 'fo-form', 'fg-form']) {
+    assert.ok(shortcuts.includes('href="/' + locale + 'games/fs25/tools/production-planner/#' + anchor + '"') &&
+      html.includes('id="' + anchor + '"'), locale + 'missing calculator shortcut ' + anchor);
+  }
   for (const prefix of ['fp','fo','fg']) {
     assert.ok(html.indexOf('id="'+prefix+'-parameters"')<html.indexOf('aria-labelledby="'+prefix+'-results-title"'),'Recipe and capacity settings precede their results in reading/mobile order');
   }
