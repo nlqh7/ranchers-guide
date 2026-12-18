@@ -106,6 +106,8 @@ function bootCalculator(storageData, storageOptions) {
   const ids = {
     "calc-form": form,
     "calc-results": resultsEl,
+    "calc-goal": stubElement("input"),
+    "goal-error": stubElement("small"),
     "calc-clear": clearBtn,
     "seed-label": stubElement("label"),
     "sell-label": stubElement("label"),
@@ -131,7 +133,7 @@ function bootCalculator(storageData, storageOptions) {
   vm.runInNewContext(source, context);
   const findByText = (text) => created.find((element) => element.textContent.indexOf(text) !== -1);
   const findByClass = (name) => created.find((element) => element.className.indexOf(name) !== -1);
-  return { store, options, form, formFields, formHandlers, resultsEl, clearBtn, created, copied, findByText, findByClass };
+  return { ids, store, options, form, formFields, formHandlers, resultsEl, clearBtn, created, copied, findByText, findByClass };
 }
 
 function addCrop(rig, name) {
@@ -145,6 +147,33 @@ function addCrop(rig, name) {
 }
 
 const KEY = "ranchers-calc-entries-v1";
+
+{
+  const rig = bootCalculator({ [KEY]: JSON.stringify([legacyCrop, legacyAnimal]) });
+  const goal = rig.ids["calc-goal"];
+  goal.value = "20";
+  goal.events.input();
+  assert.match(rig.resultsEl.innerHTML, /Break-even 27C per item.*6 plots for goal.*add 2/);
+  assert.match(rig.resultsEl.innerHTML, /1 animal for goal.*goal met/);
+  goal.value = "-1";
+  goal.events.input();
+  assert.equal(rig.ids["goal-error"].hidden, false);
+  assert.doesNotMatch(rig.resultsEl.innerHTML, /for goal/);
+  assert.deepEqual(JSON.parse(rig.store[KEY]), [legacyCrop, legacyAnimal]);
+}
+{
+  const rows = [
+    { ...legacyCrop, yieldAmount: 0 },
+    { ...legacyCrop, yieldAmount: 3, seedCost: 1, sellPrice: 0 },
+    { ...legacyAnimal, sellPrice: 0.3, seedCost: 0.2 }
+  ];
+  const rig = bootCalculator({ [KEY]: JSON.stringify(rows) });
+  rig.ids["calc-goal"].value = "0.3";
+  rig.ids["calc-goal"].events.input();
+  assert.match(rig.resultsEl.innerHTML, /No output this cycle/);
+  assert.match(rig.resultsEl.innerHTML, /Break-even 0.34C per item · No profit/);
+  assert.match(rig.resultsEl.innerHTML, /3 animals for goal.*add 1/);
+}
 
 /* 1. Corrupt JSON: tool still boots, original data is NOT overwritten at
    init, and a recovery choice (copy raw / discard) is offered. */

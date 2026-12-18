@@ -277,11 +277,53 @@
     });
   }
 
+  // Keep exact decimal ratios at rounding boundaries, e.g. 0.3 - 0.2.
+  function decimal(value) {
+    var parts = String(value).split("e");
+    var digits = parts[0].split(".");
+    var scale = (digits[1] || "").length - Number(parts[1] || 0);
+    return { n: BigInt(digits.join("")) * 10n ** BigInt(Math.max(0, -scale)),
+             d: 10n ** BigInt(Math.max(0, scale)) };
+  }
+
+  function roundUp(n, d) { return (n + d - 1n) / d; }
+
+  function plan(e, days, goal) {
+    if (!e.yieldAmount) return "No output this cycle";
+    var cost = decimal(e.seedCost), qty = decimal(e.yieldAmount), price = decimal(e.sellPrice);
+    var cents = roundUp(100n * cost.n * qty.d, cost.d * qty.n);
+    var minimum = (cents / 100n).toLocaleString("en-US") +
+      (cents % 100n ? "." + String(cents % 100n).padStart(2, "0") : "");
+    var line = "Break-even " + minimum + "C per item";
+    if (!goal) return line;
+    var denominator = price.d * qty.d * cost.d;
+    var net = price.n * qty.n * cost.d - cost.n * price.d * qty.d;
+    if (net <= 0n) return line + " · No profit at this price";
+    var target = decimal(goal);
+    var total = roundUp(target.n * BigInt(days) * denominator, target.d * net);
+    var extra = total - BigInt(e.units);
+    var unit = e.type === "crop" ? "plot" : "animal";
+    return line + "<br><strong>" + total.toLocaleString("en-US") + " " + unit +
+      (total === 1n ? "" : "s") + " for goal</strong> · " +
+      (extra > 0n ? "add " + extra.toLocaleString("en-US") : "goal met");
+  }
+
+  var goalInput = document.getElementById("calc-goal");
+  if (goalInput) goalInput.addEventListener("input", render);
+
   function render() {
+    var goal = goalInput && Number(goalInput.value);
+    if (goalInput) {
+      var invalid = (goalInput.validity && goalInput.validity.badInput) ||
+        (goalInput.value !== "" && !(goal > 0 && Number.isFinite(goal)));
+      goalInput.setAttribute("aria-invalid", String(invalid));
+      document.getElementById("goal-error").hidden = !invalid;
+      if (invalid) goal = null;
+    }
     if (!entries.length) {
       resultsEl.innerHTML =
         '<div class="calc-empty"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 9C12 6 10 4 7.5 4 7.5 6.5 9.5 9 12 9z"/><path d="M12 9c0-3 2-5 4.5-5C16.5 6.5 14.5 9 12 9z"/><path d="M12 14c-2.8 0-5-2-5-4.8C9.8 9.2 12 11.2 12 14z"/><path d="M12 14c2.8 0 5-2 5-4.8C14.2 9.2 12 11.2 12 14z"/><path d="M12 19c-2.8 0-5-2-5-4.8C9.8 14.2 12 16.2 12 19z"/><path d="M12 19c2.8 0 5-2 5-4.8C14.2 14.2 12 16.2 12 19z"/></svg></div>' +
-        "<p>Add your first crop or animal on the left.<br>Entries are ranked by profit per in-game day.</p></div>";
+        "<p>Add your first crop or animal to compare returns.</p></div>";
       return;
     }
     var ranked = entries.map(function (e, i) {
@@ -304,6 +346,7 @@
           '<div class="result-main">' +
             '<div class="rname">' + esc(e.name) + "</div>" +
             '<div class="rsub">' + sub + " · cycle profit " + fmt(r.cycleProfit) + "</div>" +
+            '<div class="rsub" style="overflow-wrap:anywhere">' + plan(e, r.cycleDays, goal) + "</div>" +
           "</div>" +
           '<div class="result-profit">' +
             '<div class="rval' + neg + '">' + fmt(r.perDay) + "</div>" +
