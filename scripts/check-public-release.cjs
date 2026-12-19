@@ -11,15 +11,18 @@ const FS25_PUBLIC_FILES = [
 ];
 const FS25_PUBLIC_ROUTES = FS25_PUBLIC_FILES.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10));
 
+const FS25_GUIDES = [
+    ...['greenhouse-lettuce','bread','oil-mill'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
+    'assets/js/fs25-lettuce.js', 'assets/js/fs25-mills.js'
+  ];
+const publishedFiles = FS25_PUBLIC_FILES.concat(FS25_GUIDES);
+
 function inspectPublicRelease(root, profile = 'ranchers') {
   const failures = [];
   const files = [];
   if (!['ranchers', 'fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile)) failures.push(`Unknown release profile: ${profile}`);
   const breadProfile = ['fs25-bread-v1', 'fs25-production-v2', 'fs25-production-v3'].includes(profile);
-  const guideFiles = profile === 'fs25-production-v3' ? [
-    ...['greenhouse-lettuce','bread','oil-mill'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
-    'assets/js/fs25-lettuce.js', 'assets/js/fs25-mills.js'
-  ] : [];
+  const guideFiles = profile === 'fs25-production-v3' ? FS25_GUIDES : [];
   const profileFiles = FS25_PUBLIC_FILES.concat(guideFiles);
   const profileRoutes = FS25_PUBLIC_ROUTES.concat(guideFiles.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10)));
   const allowedFiles = new Set(breadProfile ? profileFiles.concat('assets/img/fs25-steam-header.jpg') : []);
@@ -145,4 +148,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { inspectPublicRelease, FS25_PUBLIC_FILES, FS25_PUBLIC_ROUTES };
+module.exports = { inspectPublicRelease, FS25_PUBLIC_FILES: publishedFiles, FS25_PUBLIC_ROUTES: publishedFiles.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10)) };
