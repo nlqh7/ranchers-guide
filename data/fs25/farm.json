@@ -1,0 +1,195 @@
+{
+  "sources": [
+    "https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=7",
+    "https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=14",
+    "https://www.farming-simulator.com/newsArticle.php?lang=en&news_id=280",
+    "https://www.farming-simulator.com/newsArticle.php?country=ro&lang=en&news_id=317",
+    "https://www.farming-simulator.com/newsArticle.php?news_id=557"
+  ],
+  "machines": [
+    [
+      "wheat barley oat long-grain-rice",
+      "Seeder",
+      "条播机",
+      "Combine + grain header",
+      "联合收割机＋谷物割台"
+    ],
+    [
+      "canola",
+      "Seeder or compatible planter",
+      "条播机或兼容的精播机",
+      "Combine + grain header",
+      "联合收割机＋谷物割台"
+    ],
+    [
+      "soybeans sorghum",
+      "Planter",
+      "精播机",
+      "Combine + grain header",
+      "联合收割机＋谷物割台"
+    ],
+    [
+      "corn sunflowers",
+      "Planter",
+      "精播机",
+      "Combine + corn header",
+      "联合收割机＋玉米割台"
+    ],
+    [
+      "peas",
+      "Seeder",
+      "条播机",
+      "Pea harvester",
+      "豌豆收获机"
+    ],
+    [
+      "green-beans",
+      "Planter",
+      "精播机",
+      "Green bean harvester",
+      "四季豆收获机"
+    ],
+    [
+      "spinach",
+      "Compatible seeder",
+      "兼容的条播机",
+      "Spinach harvester",
+      "菠菜收获机"
+    ],
+    [
+      "rice",
+      "Rice planter + seedlings",
+      "插秧机＋秧苗",
+      "Rice harvester",
+      "水稻收割机"
+    ],
+    [
+      "potatoes",
+      "Potato planter",
+      "马铃薯种植机",
+      "Potato harvester with integrated or separate topper",
+      "马铃薯收获机，配内置或独立切秧机"
+    ],
+    [
+      "sugar-beet",
+      "Planter",
+      "精播机",
+      "Beet harvester with integrated or separate topper",
+      "甜菜收获机，配内置或独立切秧机"
+    ],
+    [
+      "carrots parsnips red-beet",
+      "Vegetable planter",
+      "蔬菜种植机",
+      "Compatible vegetable harvester",
+      "对应的蔬菜收获机"
+    ],
+    [
+      "cotton",
+      "Planter",
+      "精播机",
+      "Cotton harvester",
+      "棉花收获机"
+    ],
+    [
+      "sugarcane",
+      "Sugarcane planter",
+      "甘蔗种植机",
+      "Sugarcane harvester",
+      "甘蔗收获机"
+    ],
+    [
+      "grapes",
+      "Build vine rows",
+      "建造葡萄架",
+      "Grape harvester",
+      "葡萄收获机"
+    ],
+    [
+      "olives",
+      "Build olive rows",
+      "建造橄榄树行",
+      "Olive harvester",
+      "橄榄收获机"
+    ],
+    [
+      "grass",
+      "Seeder",
+      "条播机",
+      "Mower + forage wagon or baler",
+      "割草机＋集草车或打捆机"
+    ],
+    [
+      "poplar",
+      "Tree planter + poplar saplings",
+      "植树机＋杨树苗",
+      "Forage harvester + poplar header",
+      "青贮收获机＋杨树割台"
+    ],
+    [
+      "oilseed-radish",
+      "Seeder",
+      "条播机",
+      "Cultivate into soil for fertilizer",
+      "翻入土中作绿肥"
+    ]
+  ],
+  "animals": [
+    [
+      "Chickens",
+      "鸡",
+      "Wheat, barley or sorghum",
+      "小麦、大麦或高粱",
+      "Eggs",
+      "鸡蛋"
+    ],
+    [
+      "Sheep",
+      "绵羊",
+      "Grass or hay",
+      "青草或干草",
+      "Wool",
+      "羊毛"
+    ],
+    [
+      "Goats",
+      "山羊",
+      "Grass or hay",
+      "青草或干草",
+      "Goat milk",
+      "羊奶"
+    ],
+    [
+      "Dairy cows",
+      "奶牛",
+      "Grass, hay, silage or total mixed ration (TMR)",
+      "青草、干草、青贮或全混合日粮（TMR）",
+      "Milk",
+      "牛奶"
+    ],
+    [
+      "Water buffalo",
+      "水牛",
+      "Grass, hay, silage or TMR",
+      "青草、干草、青贮或全混合日粮",
+      "Buffalo milk",
+      "水牛奶"
+    ],
+    [
+      "Pigs",
+      "猪",
+      "Pig food or a mix of corn or sorghum, grain, protein crops and roots",
+      "猪饲料，或用玉米或高粱搭配谷物、蛋白作物与块根作物",
+      "Sell offspring",
+      "出售仔猪"
+    ],
+    [
+      "Horses",
+      "马",
+      "Hay, oats and sorghum",
+      "干草、燕麦和高粱",
+      "Train and sell",
+      "骑乘训练后出售"
+    ]
+  ]
+}

@@ -345,3 +345,40 @@
   #crop-calendar td::before { content: attr(data-label); display:block; font-size: .78rem; font-weight: 500; color: var(--brown-700); }
   #crop-calendar td { overflow-wrap:anywhere; }
 }
+
+/* FS25 farm comparisons */
+.farm.container {max-width:960px;padding-block:28px}
+.farm [hidden]{display:none!important}
+.farm h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:16px 0 22px}
+.farm h2{font-size:1.4rem;margin:24px 0 12px}
+.farm label{font-size:.92rem;font-weight:700;min-width:0}
+.farm input,.farm button{font:inherit;min-height:44px;border-radius:8px;border:1px solid #cbba9a;padding:8px 12px;color:inherit;background:#fffcf4}
+.farm input{display:block;margin-top:4px;width:100%;font-size:1rem}
+.farm input:user-invalid{border-color:#af4224}
+.farm button{cursor:pointer;transition:background .15s}
+.farm button:hover{background:#ebefdc}
+.farm button:is([aria-pressed=true],.btn){background:#386132;color:white;border-color:#386132}
+.farm-picks{display:flex;flex-wrap:wrap;gap:6px}
+.farm-form{padding:18px;border:1px solid #dbc9a8;border-radius:14px;background:#f5ecd9}
+.farm-inputs,.farm dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.farm dl{border-top:1px solid #d7c6a4;margin:18px 0 0;padding-top:14px}
+.farm dt,.farm-source{font-size:.9rem}
+.farm dd{margin:0;font-weight:800;font-size:1.25rem;color:#33592b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.farm .btn{margin-top:12px}
+.farm :is(p,ol){margin:14px 0}
+.farm li{padding:8px 0;border-bottom:1px solid #decfae}
+.farm table{width:100%;border-collapse:collapse}
+.farm :is(td,th){text-align:left;padding:12px;border-bottom:1px solid #decfae}
+.farm thead{background:#efe5cb}
+@media(max-width:660px){
+ .farm-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:156px;overflow:auto;padding:4px;background:#efe5cb;border-radius:10px}
+ .farm :is(td,th){padding:9px 5px;font-size:.875rem;overflow-wrap:anywhere}
+ .farm-form{padding:12px}
+ .farm-inputs,.farm dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .farm label{display:flex;flex-direction:column;justify-content:space-between}
+}
+
+.farm[data-farm="livestock"] th:first-child {width:22%}
+.farm[data-farm="livestock"] th:last-child {width:25%}
+.farm[data-farm="machinery"] th:nth-child(2) {width:26%}
+.farm #lease {scroll-margin-top:96px}

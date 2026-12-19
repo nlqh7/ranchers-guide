@@ -153,3 +153,14 @@ assert.equal(canola({...batch, seed:19}).threshold,null);
 assert.equal(canola({...batch, seed:21}).leftover,1);
 assert.equal(canola({...batch, fees:-1}),null);
 console.log('PASS: mixed greenhouses, batch-limited bread and oil opportunity cost.');
+
+const farm = require('../assets/js/fs25-farm.js');
+const { machines } = require('../data/fs25/farm.json');
+assert.deepEqual(machines.flatMap(row=>row[0].split(' ')).sort(),require('../data/fs25/crops.json').crops.map(c=>c.id).sort());
+assert.deepEqual(farm('crop-profit',{area:2,yieldRate:17800,price:500,cost:1000,extra:100}),[7850,15700,17800,2100*1000/35600]);
+assert.deepEqual(farm('crop-profit',{area:0.5,yieldRate:1000,price:0,cost:100,extra:10}),[-120,-60,0,120]);
+assert.deepEqual(farm('machinery',{buy:100000,resale:40000,rent:7000,jobs:10}),[9,70000,60000,10000]);
+assert.deepEqual(farm('machinery',{buy:100000,resale:40000,rent:6000,jobs:10}),[10,60000,60000,0]);
+assert.deepEqual(farm('livestock',{count:20,rate:80,months:3,stock:1300}),[3500,4800,1600,0.8125]);
+assert.equal(farm('livestock',{count:20,rate:80,months:3,stock:4900})[0],0);
+console.log('PASS: crop returns, machinery coverage and lease costs, feed reserves.');

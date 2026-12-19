@@ -8,6 +8,9 @@
     "/games/fs25/bread/",
     "/games/fs25/oil-mill/",
     "/games/fs25/crop-calendar/",
+    "/games/fs25/crop-profit/",
+    "/games/fs25/machinery/",
+    "/games/fs25/livestock/",
     "/games/fs25/greenhouse-lettuce/",
     "/games/fs25/",
     "/games/fs25/tools/production-planner/",
@@ -97,6 +100,9 @@
     "/zh/games/fs25/bread/",
     "/zh/games/fs25/oil-mill/",
     "/zh/games/fs25/crop-calendar/",
+    "/zh/games/fs25/crop-profit/",
+    "/zh/games/fs25/machinery/",
+    "/zh/games/fs25/livestock/",
     "/zh/games/fs25/greenhouse-lettuce/",
     "/zh/games/fs25/",
     "/zh/games/fs25/tools/production-planner/",
@@ -170,7 +176,7 @@
   var IS_ZH = document.documentElement.lang.toLowerCase() === "zh-cn";
   var PAGE_PATHS = IS_ZH ? ZH_PAGE_PATHS : EN_PAGE_PATHS;
   var SEARCH_ROUTE = IS_ZH ? "/zh/search" : "/search";
-  var CACHE_KEY = IS_ZH ? "ranchers-search-index-zh-v53" : "ranchers-search-index-v67";
+  var CACHE_KEY = IS_ZH ? "ranchers-search-index-zh-v54" : "ranchers-search-index-v68";
   var documents = [];
   var form = document.querySelector("[data-search-form]");
   var input = document.querySelector("[data-search-input]");

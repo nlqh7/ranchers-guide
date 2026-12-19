@@ -47,8 +47,11 @@ try {
   put('assets/js/fs25-lettuce.js');
   put('assets/js/fs25-mills.js');
   put('assets/js/fs25-calendar.js');
+  put('assets/js/fs25-farm.js');
+  put('scripts/render-fs25-farm.cjs');
+  put('data/fs25/farm.json','{}');
   put('data/fs25/crops.json','{}');
-  for (const slug of ['greenhouse-lettuce','bread','oil-mill','crop-calendar'])
+  for (const slug of ['greenhouse-lettuce','bread','oil-mill','crop-calendar','crop-profit','machinery','livestock'])
   for (const prefix of ['', 'zh/']) {
     const route = '/' + prefix + 'games/fs25/' + slug + '/';
     put(route.slice(1) + 'index.html', '<meta name="robots" content="index,follow">');

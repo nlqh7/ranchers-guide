@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 按作物选农机 | Farming Simulator 25</title>
+  <meta name="description" content="按作物查播种机、收割机和割台，算出买断比租用划算的作业次数。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/machinery/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/machinery/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/machinery/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/machinery/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-farm">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="logo" href="/zh/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="展开导航">☰</button>
+      <ul class="nav-links"><li><a href="/zh/games/">游戏目录</a></li><li><a href="/zh/games/fs25/">FS25 专区</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li><li><a href="/zh/search?game=fs25">搜索 FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="农机选择|租农机|播种机|割台"><div class="container section gt-page farm" data-farm="machinery">
+      <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a></nav>
+      <h1>按作物选农机</h1><label>查作物或机具<input type="search" placeholder="玉米、谷物割台…"></label>
+      <p>在商店核对作物图标和拖拉机功率。玉米和向日葵可共用玉米割台。 <a href="#lease">比较租买成本</a></p>
+      <table><thead><tr><th>作物</th><th>种植</th><th>收获</th></tr></thead><tbody><tr><th scope="row">小麦、大麦、燕麦、长粒稻</th><td>条播机</td><td>联合收割机＋谷物割台</td></tr><tr><th scope="row">油菜籽</th><td>条播机或兼容的精播机</td><td>联合收割机＋谷物割台</td></tr><tr><th scope="row">大豆、高粱</th><td>精播机</td><td>联合收割机＋谷物割台</td></tr><tr><th scope="row">玉米（籽粒）、向日葵</th><td>精播机</td><td>联合收割机＋玉米割台</td></tr><tr><th scope="row">豌豆</th><td>条播机</td><td>豌豆收获机</td></tr><tr><th scope="row">四季豆</th><td>精播机</td><td>四季豆收获机</td></tr><tr><th scope="row">菠菜</th><td>兼容的条播机</td><td>菠菜收获机</td></tr><tr><th scope="row">水稻</th><td>插秧机＋秧苗</td><td>水稻收割机</td></tr><tr><th scope="row">马铃薯</th><td>马铃薯种植机</td><td>马铃薯收获机，配内置或独立切秧机</td></tr><tr><th scope="row">甜菜</th><td>精播机</td><td>甜菜收获机，配内置或独立切秧机</td></tr><tr><th scope="row">胡萝卜、欧防风、红甜菜</th><td>蔬菜种植机</td><td>对应的蔬菜收获机</td></tr><tr><th scope="row">棉花</th><td>精播机</td><td>棉花收获机</td></tr><tr><th scope="row">甘蔗</th><td>甘蔗种植机</td><td>甘蔗收获机</td></tr><tr><th scope="row">葡萄</th><td>建造葡萄架</td><td>葡萄收获机</td></tr><tr><th scope="row">橄榄</th><td>建造橄榄树行</td><td>橄榄收获机</td></tr><tr><th scope="row">牧草</th><td>条播机</td><td>割草机＋集草车或打捆机</td></tr><tr><th scope="row">杨树</th><td>植树机＋杨树苗</td><td>青贮收获机＋杨树割台</td></tr><tr><th scope="row">油萝卜（绿肥）</th><td>条播机</td><td>翻入土中作绿肥</td></tr></tbody></table>
+      <p hidden data-empty>未匹配，清空搜索查看全部。</p>
+      <h2 id="lease">租用还是买断？</h2>
+      <form class="farm-form"><div class="farm-inputs"><label>买入价<input name="buy" type="number" required min="0.01" step="any" value="" inputmode="decimal"></label><label>预计转售价<input name="resale" type="number" required min="0" step="any" value="0" inputmode="decimal"></label><label>每次租用总费用<input name="rent" type="number" required min="0.01" step="any" value="" inputmode="decimal"></label><label>预计作业次数<input name="jobs" type="number" required min="1" step="1" value="1" inputmode="numeric"></label></div>
+    <dl aria-live="polite"><div><dt>回本次数</dt><dd>—</dd></div><div><dt>总租金</dt><dd>—</dd></div><div><dt>买入减转售</dt><dd>—</dd></div><div><dt>更省钱</dt><dd>—</dd></div></dl></form>
+      <p>租金含日费和时费，不计维修和利息。</p><p class="farm-source">GIANTS · <a href="https://www.farming-simulator.com/newsArticle.php?country=ro&amp;lang=en&amp;news_id=317">播种设备</a> · <a href="https://www.farming-simulator.com/newsArticle.php?lang=en&amp;news_id=280">作物指南</a></p></div><nav class="gt-guide-links" aria-label="农场攻略"><strong>农场攻略</strong><a href="/zh/games/fs25/crop-profit/">作物利润</a><a href="/zh/games/fs25/livestock/">畜牧饲料</a><a href="/zh/games/fs25/crop-calendar/">种植日历</a><a href="/zh/games/fs25/bread/">面包与面粉</a><a href="/zh/games/fs25/oil-mill/">菜籽油厂</a><a href="/zh/games/fs25/greenhouse-lettuce/">温室生菜</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-farm.js?v=20261219" defer></script>
+</body>
+</html>

@@ -431,6 +431,9 @@ ${rows}
 }
 
 const guides = [
+  ['crop-profit','Crop profit','作物利润'],
+  ['machinery','Machinery','农机选择'],
+  ['livestock','Livestock','畜牧饲料'],
   ['crop-calendar', 'Crop calendar', '种植日历'],
   ['bread', 'Bread & flour', '面包与面粉'],
   ['oil-mill', 'Canola oil mill', '菜籽油厂'],
@@ -498,21 +501,25 @@ function guidePage(zh, slug) {
   const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const lettuce = slug === 'greenhouse-lettuce';
   const calendar = slug === 'crop-calendar';
-  const {title, desc, main} = calendar ? cropCalendar(zh) : lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
+  const farm = ['crop-profit','machinery','livestock'].includes(slug);
+  const {title, desc, main} = farm ? require('./render-fs25-farm.cjs')(slug,zh) : calendar ? cropCalendar(zh) : lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
   const aliases = {
+    'crop-profit': zh ? '作物利润|保本价|种地收益' : 'Crop profit|Break even price|Profit per hectare',
+    machinery: zh ? '农机选择|租农机|播种机|割台' : 'Machinery|Equipment|Lease or buy|Header',
+    livestock: zh ? '畜牧养殖|饲料用量|奶牛|养鸡' : 'Livestock|Animal feed|Cows|Chickens',
     'crop-calendar': zh ? '作物日历|播种月份|最佳出售月份|产量对照|种植日历' : 'Crop calendar|planting calendar|harvest calendar|best sell months|crop yields',
     bread: zh ? '面包|面包房|小麦面包|面包生产' : 'Bread|Bakery|Wheat bread|Bread production',
     'oil-mill': zh ? '油厂|油坊|菜籽油|菜籽油厂' : 'Oil mill|Canola oil|Canola oil mill|Canola vs oil',
     'greenhouse-lettuce': zh ? '温室生菜|生菜|温室生菜产量表' : 'Lettuce|Greenhouse lettuce|Lettuce production chain'
   };
-  const script = calendar ? 'fs25-calendar.js?v=20261219' : lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
-  return hub.replace(/game-tools[.]css[?]v=[^"]+/, calendar ? 'game-tools.css?v=20261219-calendar' : 'game-tools.css?v=20261219-guides')
+  const script = farm ? "fs25-farm.js?v=20261219" : calendar ? 'fs25-calendar.js?v=20261219' : lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
+  return hub.replace(/game-tools[.]css[?]v=[^"]+/, farm ? 'game-tools.css?v=20261219-farm' : calendar ? 'game-tools.css?v=20261219-calendar' : 'game-tools.css?v=20261219-guides')
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
     .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="' + desc + '">')
     .replaceAll('theranchersguide.com/games/fs25/"', 'theranchersguide.com' + route + '"')
     .replaceAll('theranchersguide.com/zh/games/fs25/"', 'theranchersguide.com/zh' + route + '"')
     .replace(/  <main>[\s\S]*?<\/main>/, main.replace('<main>', '<main data-search-aliases="' + aliases[slug] + '">').replace('</main>', guideLinks(zh, slug) + '</main>'))
-    .replace('</body>', (calendar ? '' : '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n') + '  <script src="/assets/js/' + script + '" defer></script>\n</body>');
+    .replace('</body>', (calendar || farm ? '' : '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n') + '  <script src="/assets/js/' + script + '" defer></script>\n</body>');
 }
 for (const locale of ['', 'zh/']) {
   const hubFile = path.join(root, locale, 'games/fs25/index.html');
