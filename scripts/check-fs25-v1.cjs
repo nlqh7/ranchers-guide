@@ -78,6 +78,13 @@ if (publicCandidate) {
     const docs = scope.filterDocuments(JSON.parse(read(file)), 'fs25');
     if (catalog.releaseProfile === 'fs25-production-v3') {
       const zh = file.startsWith('zh/');
+      for (const [term, slug] of Object.entries(zh ? {'面包':'bread','菜籽油':'oil-mill','温室生菜':'greenhouse-lettuce'} : {'bread':'bread','oil mill':'oil-mill','lettuce':'greenhouse-lettuce'})) {
+        const route = (zh ? '/zh' : '') + '/games/fs25/' + slug + '/';
+        assert(search.searchDocuments(docs, term, 1)[0]?.url === route, term + ' must open its own guide');
+        const html = read(route.slice(1) + 'index.html');
+        assert(html.includes('rel="canonical" href="https://theranchersguide.com' + route + '"'), route);
+        assert(read((zh ? 'zh/' : '') + 'games/fs25/index.html').includes('href="' + route + '"'), 'Missing hub link to ' + route);
+      }
       for (const term of zh ? ['温室生菜产量表'] : ['fs25 lettuce production chain', 'fs25 production chart']) {
         assert(search.searchDocuments(docs, term, 1)[0]?.url === (zh ? '/zh' : '') + '/games/fs25/greenhouse-lettuce/', term);
       }

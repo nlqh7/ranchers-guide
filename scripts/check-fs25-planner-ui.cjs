@@ -12,7 +12,7 @@ assert.ok(/prefers-reduced-motion:\s*reduce/.test(disclosureCss), 'indicator mot
 assert.ok(/section\.calc-panel\[data-search-entry\]\s*\{[^}]*margin-top:\s*24px/.test(disclosureCss), 'answer cards must not touch disclosure groups');
 assert.ok(/section\.calc-panel\[data-search-entry\] > h2\s*\{[^}]*margin:\s*0 0/.test(disclosureCss), 'answer card heading does not inherit excessive global margin');
 for (const file of ['games/fs25/index.html','games/fs25/tools/production-planner/index.html','zh/games/fs25/index.html','zh/games/fs25/tools/production-planner/index.html']) {
-  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261218-chains'), `${file} invalidates the previous disclosure styles`);
+  assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('game-tools.css?v=20261219-guides'), `${file} invalidates the previous disclosure styles`);
 }
 for (const locale of ['', 'zh/']) {
   const html=fs.readFileSync(path.join(root,locale,'games/fs25/tools/production-planner/index.html'),'utf8');

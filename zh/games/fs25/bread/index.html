@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 面包生产攻略｜小麦、面粉与面包房产量计算</title>
+  <meta name="description" content="用库存小麦、面粉、磨坊和面包房数量算本月能做多少面包，查满产缺口和剩余原料。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/bread/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/bread/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/bread/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/bread/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="logo" href="/zh/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="展开导航">☰</button>
+      <ul class="nav-links"><li><a href="/zh/games/">游戏目录</a></li><li><a href="/zh/games/fs25/">FS25 专区</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li><li><a href="/zh/search?game=fs25">搜索 FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="面包|面包房|小麦面包|面包生产">
+    <div class="container section gt-page gt-production">
+      <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a> / 面包房</nav>
+      <h1>库存够做多少面包？</h1>
+      <p>一座磨坊每月磨出的小麦粉够做 5,040 升面包。再补 720 升面粉，一座面包房就能满产 5,400 升。</p>
+      <form class="calc-panel" data-mill-guide="bread" autocomplete="off">
+        <p class="gt-reference"><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=363485587" rel="noopener noreferrer">社区表 v1.4.3</a> · 普通设施，每座只开一种配方</p>
+        <div class="calc-row">
+          <label class="calc-field">小麦（升）<input name="wheat" type="number" required min="0" step="1" placeholder="12600"></label>
+          <label class="calc-field">已有面粉（升）<input name="flour" type="number" required min="0" step="1" placeholder="0"></label>
+          <label class="calc-field">谷物磨坊（座）<input name="mills" type="number" required min="0" step="1" placeholder="1"></label>
+          <label class="calc-field">面包房（座）<input name="bakeries" type="number" required min="0" step="1" placeholder="1"></label>
+        </div>
+        <output aria-live="polite">填完各项或载入示例。</output>
+        <div class="mix-actions"><button type="button" class="btn" data-example>载入示例</button><button type="reset" class="btn btn-outline">清空</button></div>
+      </form>
+      <h2>为什么差 720 升面粉？</h2>
+      <ol>
+        <li>投入 12,600 升小麦。每 5 升磨出 4 升面粉，每月最多磨 2,520 轮，得到 10,080 升面粉。</li>
+        <li>面包房每轮消耗 90 升面粉，做出 45 升面包。磨坊够供 112 轮，剩下 8 轮还要 720 升面粉。</li>
+        <li>只差这一个月，用库存面粉补齐。若每月都缺，第二座磨坊每月还要多吃进 900 升小麦才能补足。</li>
+      </ol>
+      <p>不足 90 升的面粉留到下一轮。以上计算按面粉及时送达面包房估算。</p>
+      <a href="/zh/games/fs25/tools/production-planner/#fs25-planner">按目标反算或调整配方参数 →</a>
+    </div>
+  <nav class="gt-guide-links" aria-label="生产攻略"><strong>生产攻略</strong><a href="/zh/games/fs25/oil-mill/">菜籽油厂</a><a href="/zh/games/fs25/greenhouse-lettuce/">温室生菜</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-mills.js?v=20261219" defer></script>
+</body>
+</html>

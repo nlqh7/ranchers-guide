@@ -54,7 +54,7 @@ function cleanTitle(title) {
 function pageType(route) {
   if (route === '/games/' || route === '/zh/games/') return route.startsWith('/zh/') ? '游戏目录' : 'Game directory';
   if (route === '/games/the-ranchers/' || route === '/zh/games/the-ranchers/') return route.startsWith('/zh/') ? '牧场主专区' : 'Ranchers hub';
-  if (/^\/(zh\/)?games\/fs25\/greenhouse-lettuce\/$/.test(route)) return "FS25 tool";
+  if (/^\/(zh\/)?games\/fs25\/(greenhouse-lettuce|bread|oil-mill)\/$/.test(route)) return "FS25 tool";
   if (route === "/games/fs25/" || route === "/zh/games/fs25/") return "FS25 hub";
   if (route === "/games/fs25/tools/production-planner/" || route === "/zh/games/fs25/tools/production-planner/") return "FS25 tool";
   if (route.indexOf("/zh/") === 0) {
@@ -159,8 +159,10 @@ function extractDocument(html, route) {
   const descriptionMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
   const mainHtml = mainMatch ? mainMatch[1] : "";
+  const aliases = html.match(/<main\b[^>]*data-search-aliases="([^"]+)"/i)?.[1];
 
   return {
+    ...(aliases ? { aliases: decodeEntities(aliases).split("|") } : {}),
     title: cleanTitle(titleMatch ? decodeEntities(titleMatch[1]).trim() : ""),
     url: route,
     type: pageType(route),

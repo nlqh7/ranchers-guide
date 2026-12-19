@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 油厂攻略｜油菜籽直接卖还是榨油？</title>
+  <meta name="description" content="输入油菜籽和菜籽油报价、加工费，比较两种卖法的收入，算出保本油价、当月产量和剩余油菜籽。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/oil-mill/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="logo" href="/zh/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="展开导航">☰</button>
+      <ul class="nav-links"><li><a href="/zh/games/">游戏目录</a></li><li><a href="/zh/games/fs25/">FS25 专区</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li><li><a href="/zh/search?game=fs25">搜索 FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="油厂|油坊|菜籽油|菜籽油厂">
+    <div class="container section gt-page gt-production">
+      <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a> / 油厂</nav>
+      <h1>油菜籽直接卖还是榨油？</h1>
+      <p>同样按千升报价，油价要超过油菜籽价格的两倍，才有余钱支付加工费。一座油厂每月最多处理 9,600 升油菜籽。</p>
+      <form class="calc-panel" data-mill-guide="oil-mill" autocomplete="off">
+        <p class="gt-reference"><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=363485587" rel="noopener noreferrer">社区表 v1.4.3</a> · 普通设施，每座只开一种配方</p>
+        <div class="calc-row">
+          <label class="calc-field">油菜籽（升）<input name="seed" type="number" required min="0" step="1" placeholder="12000"></label>
+          <label class="calc-field">油厂（座）<input name="mills" type="number" required min="0" step="1" placeholder="1"></label>
+          <label class="calc-field">油菜籽每千升售价<input name="raw" type="number" required min="0" step="0.01" placeholder="1000"></label>
+          <label class="calc-field">菜籽油每千升售价<input name="price" type="number" required min="0" step="0.01" placeholder="2200"></label>
+          <label class="calc-field">本月额外总成本<input name="fees" type="number" required min="0" step="0.01" placeholder="480"></label>
+        </div>
+        <output aria-live="polite">填完各项或载入示例。</output>
+        <div class="mix-actions"><button type="button" class="btn" data-example>载入示例</button><button type="reset" class="btn btn-outline">清空</button></div>
+      </form>
+      <h2>收获 12,000 升油菜籽能榨多少油？</h2>
+      <p>每轮 20 升油菜籽榨出 10 升油。一座油厂一个月运行 480 轮，产油 4,800 升，剩下 2,400 升油菜籽。第二座油厂再跑 120 轮就能榨完，也可以留到下月。</p>
+      <h2>卖到多少才划算？</h2>
+      <p>举例，每千升油菜籽卖 1,000，油卖 2,200。拿去加工的那部分油菜籽直接卖能收 9,600，榨油后卖得 10,560。扣掉 480 额外成本，净多赚 480，保本油价是每千升 2,100。</p>
+      <p>只填榨油、额外运输等新增费用。两种方案都保留未加工的油菜籽。</p>
+      <a href="/zh/games/fs25/tools/production-planner/#fo-form">按目标反算或调整配方参数 →</a>
+    </div>
+  <nav class="gt-guide-links" aria-label="生产攻略"><strong>生产攻略</strong><a href="/zh/games/fs25/bread/">面包与面粉</a><a href="/zh/games/fs25/greenhouse-lettuce/">温室生菜</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-mills.js?v=20261219" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 Oil Mill – Canola Oil vs Selling Canola Calculator</title>
+  <meta name="description" content="Enter your canola and oil prices to find the break-even selling price, monthly output and extra income from processing at an FS25 Oil Mill.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/oil-mill/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/oil-mill/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="logo" href="/">
+        <span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span>
+        <span>The Ranchers Guide</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links"><li><a href="/games/">Games</a></li><li><a href="/games/fs25/">FS25 tools</a></li><li><a href="/games/fs25/tools/production-planner/">Production planner</a></li><li><a href="/search?game=fs25">Search FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="Oil mill|Canola oil|Canola oil mill|Canola vs oil">
+    <div class="container section gt-page gt-production">
+      <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a> / Oil mill</nav>
+      <h1>Sell canola or make oil?</h1>
+      <p>At equal volume, oil must sell for more than twice the canola price to cover any processing costs. One mill takes up to 9,600 L of canola a month.</p>
+      <form class="calc-panel" data-mill-guide="oil-mill" autocomplete="off">
+        <p class="gt-reference"><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=363485587" rel="noopener noreferrer">Community sheet v1.4.3</a> · Standard buildings, one recipe per building</p>
+        <div class="calc-row">
+          <label class="calc-field">Canola (L)<input name="seed" type="number" required min="0" step="1" placeholder="12000"></label>
+          <label class="calc-field">Oil mills<input name="mills" type="number" required min="0" step="1" placeholder="1"></label>
+          <label class="calc-field">Canola price / 1,000 L<input name="raw" type="number" required min="0" step="0.01" placeholder="1000"></label>
+          <label class="calc-field">Oil price / 1,000 L<input name="price" type="number" required min="0" step="0.01" placeholder="2200"></label>
+          <label class="calc-field">Total extra cost this month<input name="fees" type="number" required min="0" step="0.01" placeholder="480"></label>
+        </div>
+        <output aria-live="polite">Fill in all fields or try the example.</output>
+        <div class="mix-actions"><button type="button" class="btn" data-example>Try example</button><button type="reset" class="btn btn-outline">Reset</button></div>
+      </form>
+      <h2>What happens to a 12,000 L harvest?</h2>
+      <p>One cycle turns 20 L of canola into 10 L of oil. In 480 cycles one mill makes 4,800 L of oil and leaves 2,400 L of seed. A second mill can process that remainder in 120 cycles, or keep it for next month.</p>
+      <h2>What price makes oil worthwhile?</h2>
+      <p>Example prices per 1,000 L: canola 1,000, oil 2,200. Selling the processed portion raw brings in 9,600. Selling the oil brings in 10,560. After 480 in extra costs, processing earns 480 more. The break-even oil price is 2,100.</p>
+      <p>Count only extra expenses such as processing and additional hauling. The unused seed stays yours in both cases.</p>
+      <a href="/games/fs25/tools/production-planner/#fo-form">Plan from a target or change recipe rates →</a>
+    </div>
+  <nav class="gt-guide-links" aria-label="Production guides"><strong>Production guides</strong><a href="/games/fs25/bread/">Bread & flour</a><a href="/games/fs25/greenhouse-lettuce/">Greenhouse lettuce</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-mills.js?v=20261219" defer></script>
+</body>
+</html>

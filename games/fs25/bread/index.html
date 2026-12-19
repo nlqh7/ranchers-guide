@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 Bread Production – Wheat, Flour &amp; Bakery Calculator</title>
+  <meta name="description" content="Calculate bread from your wheat, stored flour, grain mills and bakeries. Check the 720 L flour gap and compare topping up with adding another mill.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/games/fs25/bread/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/bread/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/bread/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/bread/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="logo" href="/">
+        <span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span>
+        <span>The Ranchers Guide</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links"><li><a href="/games/">Games</a></li><li><a href="/games/fs25/">FS25 tools</a></li><li><a href="/games/fs25/tools/production-planner/">Production planner</a></li><li><a href="/search?game=fs25">Search FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="Bread|Bakery|Wheat bread|Bread production">
+    <div class="container section gt-page gt-production">
+      <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a> / Bakery</nav>
+      <h1>How much bread can you bake?</h1>
+      <p>One wheat mill supplies 5,040 L of bread a month. Another 720 L of flour brings one bakery to its 5,400 L limit.</p>
+      <form class="calc-panel" data-mill-guide="bread" autocomplete="off">
+        <p class="gt-reference"><a href="https://docs.google.com/spreadsheets/d/1KBP3QLKgKboofOCFQnM2gedq75pu7ugzm960FQDb3EM/edit#gid=363485587" rel="noopener noreferrer">Community sheet v1.4.3</a> · Standard buildings, one recipe per building</p>
+        <div class="calc-row">
+          <label class="calc-field">Wheat (L)<input name="wheat" type="number" required min="0" step="1" placeholder="12600"></label>
+          <label class="calc-field">Stored flour (L)<input name="flour" type="number" required min="0" step="1" placeholder="0"></label>
+          <label class="calc-field">Grain mills<input name="mills" type="number" required min="0" step="1" placeholder="1"></label>
+          <label class="calc-field">Bakeries<input name="bakeries" type="number" required min="0" step="1" placeholder="1"></label>
+        </div>
+        <output aria-live="polite">Fill in all fields or try the example.</output>
+        <div class="mix-actions"><button type="button" class="btn" data-example>Try example</button><button type="reset" class="btn btn-outline">Reset</button></div>
+      </form>
+      <h2>Where the 720 L gap comes from</h2>
+      <ol>
+        <li>Mill 12,600 L of wheat. Each 5 L makes 4 L of flour. After 2,520 cycles the mill stops at 10,080 L of flour for the month.</li>
+        <li>Each bakery cycle uses 90 L of flour for 45 L of bread. The mill covers 112 of 120 cycles. The last eight need 720 L of flour.</li>
+        <li>For one month, use stored flour. For a recurring shortfall, a second mill needs another 900 L of wheat each month to close the gap.</li>
+      </ol>
+      <p>Less than 90 L of flour left? It carries over until the next complete batch. This calculation assumes flour reaches the bakery in time.</p>
+      <a href="/games/fs25/tools/production-planner/#fs25-planner">Plan from a target or change recipe rates →</a>
+    </div>
+  <nav class="gt-guide-links" aria-label="Production guides"><strong>Production guides</strong><a href="/games/fs25/oil-mill/">Canola oil mill</a><a href="/games/fs25/greenhouse-lettuce/">Greenhouse lettuce</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>
+  <script src="/assets/js/fs25-mills.js?v=20261219" defer></script>
+</body>
+</html>

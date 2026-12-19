@@ -254,6 +254,7 @@ function oilMarkup(zh) {
         <h2>${t('Plan canola supply and the extra Oil Mills you need', '先算菜籽供应，再决定添几座油坊')}</h2>
         <p>${t('Using the standard Oil Mill reference, 20 L canola makes 10 L oil, with 480 cycles per month: 4,800 L oil/month. A 6,000 L oil target needs 12,000 L canola and 2 Oil Mills in total. If you own 1, its monthly shortfall is 1,200 L oil: add 1 identical mill.', '普通油坊参考配方为 20 L 菜籽产 10 L 油，每月 480 轮，即 4,800 L 油。目标每月 6,000 L 油时，需要 12,000 L 菜籽和共 2 座油坊；已有 1 座时，月产能差 1,200 L 油，还需同规格油坊 1 座。')}</p>
         <p>${t('If two recipes share that budget, each gets 2,400 L/month and this target needs 3 mills. If they run independently, this recipe stays at 4,800 L/month and needs 2 mills—not one. Set the rule to match your building. The sheet’s shed variant is 480 L/month and is not the reference used here.', '若两条配方平分该产能，每条为 2,400 L/月，此目标共需 3 座；若独立运行，本配方仍为 4,800 L/月，共需 2 座，而不是 1 座。请按自己设施选择规则。表中棚屋版为 480 L/月，不是本工具载入的规格。')}</p>
+        <p><a href="${zh ? '/zh' : ''}/games/fs25/oil-mill/">${t('Compare selling canola with making oil', '比较直卖油菜籽和榨油的收益')}</a></p>
         <p><a href="#fo-form" data-fs25-product="canola-oil">${t('Calculate with your Oil Mill', '用自己的油坊参数计算')}</a> · <a href="${source.sources.find(s => s.id === 'productions-guide-v143').url}" rel="noopener noreferrer">${t('Original author sheet, row 40', '原作者表，第40行')}</a></p>
       </section>
       <!-- FS25-OIL:END -->`;
@@ -338,8 +339,7 @@ console.log(`PASS: FS25 planner data and bilingual production sections ${process
 function greenhouseGuide(zh) {
   const t = (en, cn) => zh ? cn : en;
   const prefix = zh ? '/zh' : '';
-  const route = '/games/fs25/greenhouse-lettuce/';
-  const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
+
   const chain = source.additionalChains.find(c => c.id === 'greenhouse-lettuce');
   const ref = source.sources.find(s => s.id === chain.variants[0].sourceId);
   const fmt = n => n.toLocaleString('en-US');
@@ -351,7 +351,7 @@ function greenhouseGuide(zh) {
   const title = t('FS25 Lettuce Production Chain – Yield Chart &amp; Water Calculator', '模拟农场 25 生菜产量表与温室用水计算器');
   const desc = t('Compare small, medium and large greenhouses in Farming Simulator 25. Combine different sizes to calculate monthly lettuce, water and tanker trips.', '对比模拟农场 25 小、中、大型温室。输入各尺寸数量、存水和水车容量，计算每月生菜产量、用水量与送水趟数。');
   const main = `  <main>
-    <div class="container section gt-page gt-lettuce">
+    <div class="container section gt-page gt-production">
       <nav class="breadcrumb"><a href="${prefix}/games/fs25/">Farming Simulator 25</a> / ${t('Greenhouse lettuce','温室生菜')}</nav>
       <h1>${t('Lettuce production &amp; water','生菜产量与温室用水')}</h1>
       <p>${t('One large greenhouse produces as much lettuce as two medium or four small ones. Each litre of lettuce takes 2 L of water.', '一座大型温室的生菜产量相当于两座中型或四座小型。每产 1 升生菜需要 2 升水。')}</p>
@@ -376,21 +376,105 @@ ${rows}
       <a href="${prefix}/games/fs25/tools/production-planner/#fg-form">${t('Start with a lettuce target instead →','按目标产量反算温室数量 →')}</a>
     </div>
   </main>`;
-  return hub.replace('game-tools.css?v=20261218-chains', 'game-tools.css?v=20261218-lettuce')
+  return {title, desc, main};
+}
+const guides = [
+  ['bread', 'Bread & flour', '面包与面粉'],
+  ['oil-mill', 'Canola oil mill', '菜籽油厂'],
+  ['greenhouse-lettuce', 'Greenhouse lettuce', '温室生菜']
+];
+function guideLinks(zh, current) {
+  const links = guides.filter(([slug]) => slug !== current).map(([slug, en, cn]) =>
+    `<a href="/${zh ? 'zh/' : ''}games/fs25/${slug}/">${zh ? cn : en}</a>`);
+  return `<nav class="gt-guide-links" aria-label="${zh ? '生产攻略' : 'Production guides'}"><strong>${zh ? '生产攻略' : 'Production guides'}</strong>${links.join('')}</nav>`;
+}
+
+function millGuide(zh, slug) {
+  const t = (en, cn) => zh ? cn : en;
+  const bread = slug === 'bread';
+  const ref = source.sources.find(s => s.id === 'productions-guide-v143');
+  const title = bread ? t('FS25 Bread Production – Wheat, Flour &amp; Bakery Calculator', 'FS25 面包生产攻略｜小麦、面粉与面包房产量计算') :
+    t('FS25 Oil Mill – Canola Oil vs Selling Canola Calculator', 'FS25 油厂攻略｜油菜籽直接卖还是榨油？');
+  const desc = bread ? t('Calculate bread from your wheat, stored flour, grain mills and bakeries. Check the 720 L flour gap and compare topping up with adding another mill.', '用库存小麦、面粉、磨坊和面包房数量算本月能做多少面包，查满产缺口和剩余原料。') :
+    t('Enter your canola and oil prices to find the break-even selling price, monthly output and extra income from processing at an FS25 Oil Mill.', '输入油菜籽和菜籽油报价、加工费，比较两种卖法的收入，算出保本油价、当月产量和剩余油菜籽。');
+  const fields = bread ? [
+    ['wheat', 'Wheat (L)', '小麦（升）', 12600], ['flour', 'Stored flour (L)', '已有面粉（升）', 0],
+    ['mills', 'Grain mills', '谷物磨坊（座）', 1], ['bakeries', 'Bakeries', '面包房（座）', 1]
+  ] : [
+    ['seed', 'Canola (L)', '油菜籽（升）', 12000], ['mills', 'Oil mills', '油厂（座）', 1],
+    ['raw', 'Canola price / 1,000 L', '油菜籽每千升售价', 1000, true], ['price', 'Oil price / 1,000 L', '菜籽油每千升售价', 2200, true],
+    ['fees', 'Total extra cost this month', '本月额外总成本', 480, true]
+  ];
+  const inputs = fields.map(([key, en, cn, example, money]) =>
+    `<label class="calc-field">${t(en, cn)}<input name="${key}" type="number" required min="0" step="${money ? '0.01' : '1'}" placeholder="${example}"></label>`).join('\n          ');
+  const main = `  <main>
+    <div class="container section gt-page gt-production">
+      <nav class="breadcrumb"><a href="/${zh ? 'zh/' : ''}games/fs25/">Farming Simulator 25</a> / ${bread ? t('Bakery','面包房') : t('Oil mill','油厂')}</nav>
+      <h1>${bread ? t('How much bread can you bake?', '库存够做多少面包？') : t('Sell canola or make oil?', '油菜籽直接卖还是榨油？')}</h1>
+      <p>${bread ? t('One wheat mill supplies 5,040 L of bread a month. Another 720 L of flour brings one bakery to its 5,400 L limit.', '一座磨坊每月磨出的小麦粉够做 5,040 升面包。再补 720 升面粉，一座面包房就能满产 5,400 升。') :
+        t('At equal volume, oil must sell for more than twice the canola price to cover any processing costs. One mill takes up to 9,600 L of canola a month.', '同样按千升报价，油价要超过油菜籽价格的两倍，才有余钱支付加工费。一座油厂每月最多处理 9,600 升油菜籽。')}</p>
+      <form class="calc-panel" data-mill-guide="${slug}" autocomplete="off">
+        <p class="gt-reference"><a href="${ref.url}" rel="noopener noreferrer">${t('Community sheet','社区表')} v${ref.edition}</a> · ${t('Standard buildings, one recipe per building','普通设施，每座只开一种配方')}</p>
+        <div class="calc-row">
+          ${inputs}
+        </div>
+        <output aria-live="polite">${t('Fill in all fields or try the example.', '填完各项或载入示例。')}</output>
+        <div class="mix-actions"><button type="button" class="btn" data-example>${t('Try example','载入示例')}</button><button type="reset" class="btn btn-outline">${t('Reset','清空')}</button></div>
+      </form>
+      ${bread ? `<h2>${t('Where the 720 L gap comes from', '为什么差 720 升面粉？')}</h2>
+      <ol>
+        <li>${t('Mill 12,600 L of wheat. Each 5 L makes 4 L of flour. After 2,520 cycles the mill stops at 10,080 L of flour for the month.', '投入 12,600 升小麦。每 5 升磨出 4 升面粉，每月最多磨 2,520 轮，得到 10,080 升面粉。')}</li>
+        <li>${t('Each bakery cycle uses 90 L of flour for 45 L of bread. The mill covers 112 of 120 cycles. The last eight need 720 L of flour.', '面包房每轮消耗 90 升面粉，做出 45 升面包。磨坊够供 112 轮，剩下 8 轮还要 720 升面粉。')}</li>
+        <li>${t('For one month, use stored flour. For a recurring shortfall, a second mill needs another 900 L of wheat each month to close the gap.', '只差这一个月，用库存面粉补齐。若每月都缺，第二座磨坊每月还要多吃进 900 升小麦才能补足。')}</li>
+      </ol>
+      <p>${t('Less than 90 L of flour left? It carries over until the next complete batch. This calculation assumes flour reaches the bakery in time.', '不足 90 升的面粉留到下一轮。以上计算按面粉及时送达面包房估算。')}</p>` :
+        `<h2>${t('What happens to a 12,000 L harvest?', '收获 12,000 升油菜籽能榨多少油？')}</h2>
+      <p>${t('One cycle turns 20 L of canola into 10 L of oil. In 480 cycles one mill makes 4,800 L of oil and leaves 2,400 L of seed. A second mill can process that remainder in 120 cycles, or keep it for next month.', '每轮 20 升油菜籽榨出 10 升油。一座油厂一个月运行 480 轮，产油 4,800 升，剩下 2,400 升油菜籽。第二座油厂再跑 120 轮就能榨完，也可以留到下月。')}</p>
+      <h2>${t('What price makes oil worthwhile?', '卖到多少才划算？')}</h2>
+      <p>${t('Example prices per 1,000 L: canola 1,000, oil 2,200. Selling the processed portion raw brings in 9,600. Selling the oil brings in 10,560. After 480 in extra costs, processing earns 480 more. The break-even oil price is 2,100.', '举例，每千升油菜籽卖 1,000，油卖 2,200。拿去加工的那部分油菜籽直接卖能收 9,600，榨油后卖得 10,560。扣掉 480 额外成本，净多赚 480，保本油价是每千升 2,100。')}</p>
+      <p>${t('Count only extra expenses such as processing and additional hauling. The unused seed stays yours in both cases.', '只填榨油、额外运输等新增费用。两种方案都保留未加工的油菜籽。')}</p>`}
+      <a href="/${zh ? 'zh/' : ''}games/fs25/tools/production-planner/#${bread ? 'fs25-planner' : 'fo-form'}">${t('Plan from a target or change recipe rates →','按目标反算或调整配方参数 →')}</a>
+    </div>
+  </main>`;
+  return {title, desc, main};
+}
+
+function guidePage(zh, slug) {
+  const prefix = zh ? '/zh' : '';
+  const route = '/games/fs25/' + slug + '/';
+  const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
+  const lettuce = slug === 'greenhouse-lettuce';
+  const {title, desc, main} = lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
+  const aliases = {
+    bread: zh ? '面包|面包房|小麦面包|面包生产' : 'Bread|Bakery|Wheat bread|Bread production',
+    'oil-mill': zh ? '油厂|油坊|菜籽油|菜籽油厂' : 'Oil mill|Canola oil|Canola oil mill|Canola vs oil',
+    'greenhouse-lettuce': zh ? '温室生菜|生菜|温室生菜产量表' : 'Lettuce|Greenhouse lettuce|Lettuce production chain'
+  };
+  const script = lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
+  return hub.replace(/game-tools[.]css[?]v=[^"]+/, 'game-tools.css?v=20261219-guides')
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
     .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="' + desc + '">')
     .replaceAll('theranchersguide.com/games/fs25/"', 'theranchersguide.com' + route + '"')
     .replaceAll('theranchersguide.com/zh/games/fs25/"', 'theranchersguide.com/zh' + route + '"')
-    .replace(/  <main>[\s\S]*?<\/main>/, main)
-    .replace('</body>', '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n  <script src="/assets/js/fs25-lettuce.js?v=20261218" defer></script>\n</body>');
+    .replace(/  <main>[\s\S]*?<\/main>/, main.replace('<main>', '<main data-search-aliases="' + aliases[slug] + '">').replace('</main>', guideLinks(zh, slug) + '</main>'))
+    .replace('</body>', '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n  <script src="/assets/js/' + script + '" defer></script>\n</body>');
 }
 for (const locale of ['', 'zh/']) {
-  const dest = path.join(root, locale, 'games/fs25/greenhouse-lettuce/index.html');
-  const html = greenhouseGuide(Boolean(locale));
+  const hubFile = path.join(root, locale, 'games/fs25/index.html');
+  const hub = fs.readFileSync(hubFile, 'utf8');
+  const updated = hub.replace(/<nav class="gt-guide-links"[^]*?<\/nav>/, guideLinks(Boolean(locale)));
+  if (!hub.includes('class="gt-guide-links"')) fail('Missing guide navigation in ' + hubFile);
   if (process.argv.includes('--check')) {
-    if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8').replace(/\r\n/g, '\n') !== html) fail('Rebuild ' + dest);
-  } else {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, html);
+    if (hub !== updated) fail('Rebuild ' + hubFile);
+  } else if (hub !== updated) fs.writeFileSync(hubFile, updated);
+  for (const [slug] of guides) {
+    const dest = path.join(root, locale, 'games/fs25', slug, 'index.html');
+    const html = guidePage(Boolean(locale), slug);
+    if (process.argv.includes('--check')) {
+      if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8').replace(/\r\n/g, '\n') !== html) fail('Rebuild ' + dest);
+    } else {
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, html);
+    }
   }
 }

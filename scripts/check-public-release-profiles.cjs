@@ -45,8 +45,10 @@ try {
   put('data/game-catalog.json', JSON.stringify({ releaseProfile: 'fs25-production-v3' }));
   assert.ok(inspectPublicRelease(fixture, 'fs25-production-v3').failures.some(f => f.includes('greenhouse-lettuce')), 'v3 requires the bilingual greenhouse calculator');
   put('assets/js/fs25-lettuce.js');
+  put('assets/js/fs25-mills.js');
+  for (const slug of ['greenhouse-lettuce','bread','oil-mill'])
   for (const prefix of ['', 'zh/']) {
-    const route = '/' + prefix + 'games/fs25/greenhouse-lettuce/';
+    const route = '/' + prefix + 'games/fs25/' + slug + '/';
     put(route.slice(1) + 'index.html', '<meta name="robots" content="index,follow">');
     routes.push(route);
     put(prefix+'search-index.json', JSON.stringify(routes.filter(url=>url.startsWith('/zh/') === Boolean(prefix)).map(url=>({url}))));
