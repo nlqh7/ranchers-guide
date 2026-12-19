@@ -164,3 +164,16 @@ assert.deepEqual(farm('machinery',{buy:100000,resale:40000,rent:6000,jobs:10}),[
 assert.deepEqual(farm('livestock',{count:20,rate:80,months:3,stock:1300}),[3500,4800,1600,0.8125]);
 assert.equal(farm('livestock',{count:20,rate:80,months:3,stock:4900})[0],0);
 console.log('PASS: crop returns, machinery coverage and lease costs, feed reserves.');
+
+const herd = {heads:20,sales:3500,feed:1000,overhead:500,setup:15000};
+assert.deepEqual(farm('livestock-profit',herd),[2000,100,24000,7.5]);
+assert.deepEqual(farm('livestock-profit',{...herd,sales:1500}),[0,0,0,null]);
+assert.deepEqual(farm('livestock-profit',{...herd,sales:1300}),[-200,-10,-2400,null]);
+const line = {raw:225,product:90,batches:10,rawPrice:400,productPrice:1500,fees:90};
+assert.deepEqual(farm('production-profit',line),[360,900,1350,1100]);
+assert.equal(farm('production-profit',{...line,productPrice:1100})[0],0);
+assert.equal(farm('production-profit',{...line,productPrice:1000})[0],-90);
+const start = {cash:100000,land:50000,supplies:5000,monthly:1000,wait:5,reserve:10000,purchase:45000,lease:8000};
+assert.deepEqual(farm('starting-budget',start),[30000,-15000,22000,78000]);
+assert.deepEqual(farm('starting-budget',{...start,cash:50000}),[0,-65000,-28000,78000]);
+console.log('PASS: herd income, raw opportunity cost and first-sale budget.');

@@ -12,7 +12,7 @@ const FS25_PUBLIC_FILES = [
 const FS25_PUBLIC_ROUTES = FS25_PUBLIC_FILES.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10));
 
 const FS25_GUIDES = [
-    ...['greenhouse-lettuce','bread','oil-mill','crop-calendar','crop-profit','machinery','livestock'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
+    ...['greenhouse-lettuce','bread','oil-mill','crop-calendar','crop-profit','machinery','livestock','livestock-profit','production-profit','starting-budget'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
     'assets/js/fs25-lettuce.js', 'assets/js/fs25-mills.js', 'assets/js/fs25-calendar.js', 'assets/js/fs25-farm.js','data/fs25/farm.json','scripts/render-fs25-farm.cjs', 'data/fs25/crops.json'
   ];
 const publishedFiles = FS25_PUBLIC_FILES.concat(FS25_GUIDES);

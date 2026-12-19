@@ -12,7 +12,74 @@ module.exports = function farmGuide(slug, zh) {
     <dl aria-live="polite">${labels.map(label=>`<div><dt>${label}</dt><dd>—</dd></div>`).join('')}</dl>${action}</form>`;
   const link = (url,label)=>`<a href="${url.replaceAll('&','&amp;')}">${label}</a>`;
   let heading,desc,body,refs;
-  if (slug === 'crop-profit') {
+  const choices = rows => `<div class="farm-picks" role="group" aria-label="${heading}">${rows.map(([label,values],i)=>
+    `<button type="button" aria-pressed="${i===0}" data-plan="${i}" data-values='${JSON.stringify(values)}'>${label}</button>`).join('')}</div>`;
+  const compare = `<button class="btn" type="submit">${t('Compare scenarios','加入对比')}</button>`;
+  const snapshots = title => `<section hidden data-list><h2>${title}</h2><ol></ol><button type="button" data-clear>${t('Clear comparison','清空对比')}</button></section>`;
+  if (slug === 'livestock-profit') {
+    heading=t('Livestock profit comparison','牲畜盈利对比');
+    desc=t('Compare livestock by monthly net income, profit per animal and months to recover setup costs.','按月净收益、单只收益和回本时间，比较不同规模的养殖方案。');
+    const scenarios=animals.map(([a,b])=>[t(a,b),{}]);
+    body=choices(scenarios)+`<h2><span data-current>${scenarios[0][0]}</span> · ${t('One month','一个月')}</h2>`+
+      calculator([
+        field('heads',t('Animals','饲养数量'),1,1,1),
+        field('sales',t('Total sales / month','全群月销售额')),
+        field('feed',t('Feed cost / month','月饲料成本')),
+        field('overhead',t('Other costs / month','其他月支出'),0),
+        field('setup',t('Housing + initial herd','畜舍和首批购入成本'),0)
+      ],[t('Monthly net','月净收益'),t('Net per animal','每只月净收益'),t('Annualized net','年化净收益'),t('Payback (months)','回本月数')],compare)+
+      `<p>${t('Use monthly averages for irregular sales. Value homegrown feed at its sale price.','分批出售按月均收入填，自产饲料按直接出售的价值计。')}
+      ${link(root+'livestock/',t('Plan feed reserves','算饲料库存'))}</p>`+
+      snapshots(t('Monthly net, highest first','按月净收益排序'));
+    refs=link(sources[1],t('Animal products','牲畜产物'));
+  } else if (slug === 'production-profit') {
+    heading=t('Production chain profit','生产链利润');
+    desc=t('Compare selling inputs with processing flour, bread, canola oil or lettuce. Find the break-even selling price.','比较原料直卖与加工收入，计算面粉、面包、菜籽油和生菜的保本售价。');
+    const data=require('../data/fs25/production.json');
+    const [bakery,mill]=data.chain.steps.map(s=>s.inputPerOutput.evidence);
+    const [oil,lettuce]=data.additionalChains.map(c=>c.steps[0].inputPerOutput.evidence);
+    // Combine whole batches with no intermediate flour left over.
+    const gcd=(a,b)=>b?gcd(b,a%b):a;
+    const divisor=gcd(bakery.inputPerCycle,mill.outputPerCycle);
+    const whole={inputPerCycle:mill.inputPerCycle*bakery.inputPerCycle/divisor,outputPerCycle:bakery.outputPerCycle*mill.outputPerCycle/divisor};
+    const scenarios=[
+      [t('Wheat → bread','小麦 → 面包'),whole],
+      [t('Wheat → flour','小麦 → 面粉'),mill],
+      [t('Flour → bread','面粉 → 面包'),bakery],
+      [t('Canola → oil','油菜籽 → 菜籽油'),oil],
+      [t('Water → lettuce','水 → 生菜'),lettuce]
+    ].map(([name,r])=>[name,{raw:r.inputPerCycle,product:r.outputPerCycle}]);
+    body=choices(scenarios)+`<h2><span data-current>${scenarios[0][0]}</span></h2>`+
+      calculator([
+        field('raw',t('Input per batch (L)','每批原料（升）'),whole.inputPerCycle,0.0001),
+        field('product',t('Output per batch (L)','每批成品（升）'),whole.outputPerCycle,0.0001),
+        field('batches',t('Batches','批数'),1,1,1),
+        field('rawPrice',t('Input value / 1,000 L','原料价值（每千升）')),
+        field('productPrice',t('Product price / 1,000 L','成品售价（每千升）')),
+        field('fees',t('Total processing + freight','全部加工及额外运费'),0)
+      ],[t('Processing advantage','加工增收'),t('Input value','原料价值'),t('Product sales','成品销售额'),t('Break-even / 1,000 L','保本价（每千升）')],compare)+
+      `<p>${t('Use the same period for batches and fees. For bread from wheat, include both the mill and bakery.','批数和支出按同一时段填。小麦做面包要合计磨坊和面包房的费用。')}
+      ${link(root+'tools/production-planner/',t('Check capacity','核对产能'))}</p>`+
+      snapshots(t('Gain over selling inputs','按加工增收排序'));
+    refs=[1,0].map(i=>link(data.sources[i].url,i?t('Standard recipes','普通设施配方'):t('Large greenhouse','大型温室'))).join(' · ')+' · v1.4.3';
+  } else if (slug === 'starting-budget') {
+    heading=t('Starting farm budget','农场开局预算');
+    desc=t('Plan a first harvest with land, equipment, seeds and monthly bills. Compare buying machinery with leasing it.','把买地、农机、种子和月支出算到首次回款，比较购机和租机的资金缺口。');
+    body=calculator([
+      field('cash',t('Starting cash','可用资金')),
+      field('land',t('Land + buildings','土地与建筑'),0),
+      field('supplies',t('Seed, fertilizer, fuel','种子、化肥和燃油'),0),
+      field('monthly',t('Monthly bills','每月固定支出'),0),
+      field('wait',t('Months to first sale','首次回款前月数'),1,0,1),
+      field('reserve',t('Emergency reserve','应急预留'),0),
+      field('purchase',t('Buy equipment','设备买入总价')),
+      field('lease',t('Lease until first sale','回款前总租金'))
+    ],[t('Equipment budget','可用设备预算'),t('Balance if buying','买断后结余'),t('Balance if leasing','租用后结余'),t('Minimum cash needed','最低开局资金')],compare)+
+      `<p>${t('Negative balances show the shortfall before the first sale. Include the reserve once.','负数表示首次回款前的资金缺口，结余已扣除应急预留。')}
+      ${link(root+'machinery/#lease',t('Long-term lease vs buy','算长期租买成本'))} · ${link(root+'crop-calendar/',t('Harvest dates','查收获月份'))}</p>`+
+      snapshots(t('Lowest starting cash first','按最低开局资金排序'));
+    refs='';
+  } else if (slug === 'crop-profit') {
     heading=t('Crop profit calculator','作物利润计算器');
     desc=t('Compare net profit per hectare and break-even prices using your own field size, sale price and costs.','用地块面积、售价和成本，对比每公顷净收益与保本价。');
     const options=crops.filter(c=>c.litresPerHa).map(c=>
@@ -62,5 +129,5 @@ module.exports = function farmGuide(slug, zh) {
   return { title:'FS25 '+heading+' | Farming Simulator 25', desc,
     main:`  <main><div class="container section gt-page farm" data-farm="${slug}">
       <nav class="breadcrumb">${link(root,'Farming Simulator 25')}</nav>
-      <h1>${heading}</h1>${body}<p class="farm-source">GIANTS · ${refs}</p></div></main>` };
+      <h1>${heading}</h1>${body}${refs ? '<p class="farm-source">'+(slug==='production-profit'?'':'GIANTS · ')+refs+'</p>' : ''}</div></main>` };
 };

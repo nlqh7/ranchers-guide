@@ -382,3 +382,10 @@
 .farm[data-farm="livestock"] th:last-child {width:25%}
 .farm[data-farm="machinery"] th:nth-child(2) {width:26%}
 .farm #lease {scroll-margin-top:96px}
+
+.farm [data-list] li {scroll-margin-block:100px 20px}
+.farm [data-list] li:focus {background:#edf2dc;outline:2px solid #527044;outline-offset:3px}
+.farm[data-farm="livestock-profit"] .farm-picks,.farm[data-farm="production-profit"] .farm-picks{max-height:none}
+
+.farm dd.farm-loss{color:#a03421}
+@media(max-width:660px){.farm[data-farm="livestock-profit"] .farm-picks{grid-template-columns:repeat(3,minmax(0,1fr))}.farm[data-farm="livestock-profit"] .farm-picks button{padding-inline:4px}}

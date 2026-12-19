@@ -51,7 +51,7 @@ try {
   put('scripts/render-fs25-farm.cjs');
   put('data/fs25/farm.json','{}');
   put('data/fs25/crops.json','{}');
-  for (const slug of ['greenhouse-lettuce','bread','oil-mill','crop-calendar','crop-profit','machinery','livestock'])
+  for (const slug of ['greenhouse-lettuce','bread','oil-mill','crop-calendar','crop-profit','machinery','livestock','livestock-profit','production-profit','starting-budget'])
   for (const prefix of ['', 'zh/']) {
     const route = '/' + prefix + 'games/fs25/' + slug + '/';
     put(route.slice(1) + 'index.html', '<meta name="robots" content="index,follow">');
