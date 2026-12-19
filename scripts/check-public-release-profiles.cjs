@@ -46,7 +46,9 @@ try {
   assert.ok(inspectPublicRelease(fixture, 'fs25-production-v3').failures.some(f => f.includes('greenhouse-lettuce')), 'v3 requires the bilingual greenhouse calculator');
   put('assets/js/fs25-lettuce.js');
   put('assets/js/fs25-mills.js');
-  for (const slug of ['greenhouse-lettuce','bread','oil-mill'])
+  put('assets/js/fs25-calendar.js');
+  put('data/fs25/crops.json','{}');
+  for (const slug of ['greenhouse-lettuce','bread','oil-mill','crop-calendar'])
   for (const prefix of ['', 'zh/']) {
     const route = '/' + prefix + 'games/fs25/' + slug + '/';
     put(route.slice(1) + 'index.html', '<meta name="robots" content="index,follow">');

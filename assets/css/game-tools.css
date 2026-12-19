@@ -297,3 +297,51 @@
 @media (max-width: 359px) {
   .gt-production .calc-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Seasonal field calendar */
+.crop-calendar { font-variant-numeric: tabular-nums; }
+.crop-calendar button, .crop-calendar input {
+  background: white; border: 1px solid var(--cream-300); border-radius: 8px;
+  min-height: 44px; padding: 8px 12px; font: inherit; color: var(--brown-900);
+}
+.crop-calendar button { cursor: pointer; font-weight: 700; }
+.crop-calendar button:hover { border-color: var(--green-700, #416d36); }
+.crop-calendar button[aria-pressed=true] { background: #416d36; color: white; }
+.crop-months { display: grid; grid-template-columns: repeat(13,1fr); gap: 5px; }
+.crop-months button { padding-inline: 2px; }
+.crop-controls, .crop-controls [role=group] { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.crop-controls { margin-top: 14px; }
+.crop-controls label { display: grid; font-size: .9rem; font-weight: bold; gap: 4px; }
+.crop-controls input { width: 155px; }
+#crop-area { width: 112px; }
+#crop-area[aria-invalid=true] { border-color: #b03b25; }
+#crop-count { margin: 10px 0; font-weight: bold; }
+#crop-calendar { width: 100%; background: white; border-collapse: collapse; margin: 14px 0; }
+#crop-calendar caption { text-align: left; padding-bottom: 10px; color: var(--brown-700); }
+#crop-calendar :is(th,td) { padding: 11px 12px; border-bottom: 1px solid var(--cream-300); text-align: left; }
+#crop-calendar thead { background: var(--cream-200); }
+#crop-calendar tr { scroll-margin-top: 140px; }
+#crop-calendar tbody tr[hidden] { display: none !important; }
+#crop-calendar tr:target { outline: 2px solid #416d36; outline-offset: -2px; }
+#crop-calendar[data-active=sow] td:nth-child(2), #crop-calendar[data-active=harvest] td:nth-child(3), #crop-calendar[data-active=sell] td:nth-child(4) { font-weight: 800; color: #365b2c; background: #eff5e7; }
+#crop-calendar tr > :nth-child(n+5) { text-align: right; }
+.crop-calendar summary { cursor: pointer; padding-block: 12px; font-weight: bold; }
+@media (max-width: 900px) {
+  .crop-months { grid-template-columns: repeat(7,1fr); }
+  .crop-months button:first-child { grid-row: span 2; }
+}
+@media (max-width: 740px) {
+  .crop-months { grid-template-columns: repeat(5,1fr); }
+  .crop-months button:first-child { grid-row: span 3; }
+  .crop-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .crop-controls [role=group] { grid-column: 1 / -1; }
+  .crop-controls button { flex: 1; }
+  .crop-controls label { min-width: 0; }
+  .crop-controls input, #crop-area { width: 100%; min-width: 0; font-size: 16px; }
+  #crop-calendar, #crop-calendar caption, #crop-calendar tbody { display: block; background: transparent; }
+  #crop-calendar thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path: inset(50%); }
+  #crop-calendar tbody tr { display: grid; grid-template-columns: 1fr 1fr; background:white; margin-bottom:12px; }
+  #crop-calendar :is(th,td), #crop-calendar tr > :nth-child(n+5) { text-align:left; padding: 7px 10px; }
+  #crop-calendar td::before { content: attr(data-label); display:block; font-size: .78rem; font-weight: 500; color: var(--brown-700); }
+  #crop-calendar td { overflow-wrap:anywhere; }
+}

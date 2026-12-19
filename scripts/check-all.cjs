@@ -147,7 +147,7 @@ let completed = 0;
 
 const fs25PreviewFiles = [
   "games/fs25/index.html",
-  ...["bread","oil-mill"].flatMap(slug => ["","zh/"].map(p => p+"games/fs25/"+slug+"/index.html")),
+  ...["bread","oil-mill","crop-calendar"].flatMap(slug => ["","zh/"].map(p => p+"games/fs25/"+slug+"/index.html")),
   "games/fs25/greenhouse-lettuce/index.html",
   "zh/games/fs25/greenhouse-lettuce/index.html",
   "games/fs25/tools/production-planner/index.html",

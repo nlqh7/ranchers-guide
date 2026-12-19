@@ -78,6 +78,19 @@ if (publicCandidate) {
     const docs = scope.filterDocuments(JSON.parse(read(file)), 'fs25');
     if (catalog.releaseProfile === 'fs25-production-v3') {
       const zh = file.startsWith('zh/');
+      const cropRoute = (zh ? '/zh' : '') + '/games/fs25/crop-calendar/';
+      const { crops } = JSON.parse(read('data/fs25/crops.json'));
+      assert(crops.length === 25 && new Set(crops.map(c=>c.id)).size === crops.length, 'Missing or duplicate field crop');
+      const calendar = read(cropRoute.slice(1) + 'index.html');
+      for (const c of crops) {
+        assert(calendar.includes('id="crop-' + c.id + '"') && docs.some(d => d.url === cropRoute + '#crop-' + c.id), 'Missing crop row or search anchor ' + c.id);
+        for (const dates of [c.sow, c.harvest, c.sell].filter(Boolean)) {
+          assert(dates.every(m => Number.isInteger(m) && m >= 1 && m <= 12), c.id + ' has an invalid month');
+        }
+        assert(c.id === 'oilseed-radish' ? !c.harvest && !c.sell.length && c.litresPerHa === null : c.litresPerHa > 0, c.id + ' has invalid yield');
+      }
+      assert(search.searchDocuments(docs, zh ? '大豆几月卖' : 'when to sell soybeans', 1)[0]?.url === cropRoute + '#crop-soybeans', 'Soybean deep link');
+
       for (const [term, slug] of Object.entries(zh ? {'面包':'bread','菜籽油':'oil-mill','温室生菜':'greenhouse-lettuce'} : {'bread':'bread','oil mill':'oil-mill','lettuce':'greenhouse-lettuce'})) {
         const route = (zh ? '/zh' : '') + '/games/fs25/' + slug + '/';
         assert(search.searchDocuments(docs, term, 1)[0]?.url === route, term + ' must open its own guide');

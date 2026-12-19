@@ -12,8 +12,8 @@ const FS25_PUBLIC_FILES = [
 const FS25_PUBLIC_ROUTES = FS25_PUBLIC_FILES.filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10));
 
 const FS25_GUIDES = [
-    ...['greenhouse-lettuce','bread','oil-mill'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
-    'assets/js/fs25-lettuce.js', 'assets/js/fs25-mills.js'
+    ...['greenhouse-lettuce','bread','oil-mill','crop-calendar'].flatMap(slug => ['', 'zh/'].map(p => p+'games/fs25/'+slug+'/index.html')),
+    'assets/js/fs25-lettuce.js', 'assets/js/fs25-mills.js', 'assets/js/fs25-calendar.js', 'data/fs25/crops.json'
   ];
 const publishedFiles = FS25_PUBLIC_FILES.concat(FS25_GUIDES);
 

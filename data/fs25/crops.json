@@ -1,0 +1,434 @@
+{
+  "sources": {
+    "manual": "https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=9",
+    "chart": "https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=13",
+    "prices": "https://help.bisecthosting.com/hc/en-us/articles/41777965527451-All-Crops-in-Farming-Simulator-25",
+    "comparison": "https://walkthroughforge.com/farming-simulator-25/crops/",
+    "grain": "https://fs25index.com/entity/corn"
+  },
+  "notes": [
+    "GIANTS manual pp. 9–10 reference L/ha, not base yields. Potatoes use p. 13. Corn grain excludes chaff. Spinach uses seasonal harvesting window from comparison, not the all-year maturity placeholder.",
+    "Sale months agree between sources except spinach (comparison Aug, prices Oct) and poplar (no agreed peak). Radish is green manure."
+  ],
+  "crops": [
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "zh": "小麦",
+      "sow": [
+        9,
+        10
+      ],
+      "harvest": [
+        7,
+        8
+      ],
+      "litresPerHa": 17800,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "barley",
+      "name": "Barley",
+      "zh": "大麦",
+      "sow": [
+        9,
+        10
+      ],
+      "harvest": [
+        6,
+        7
+      ],
+      "litresPerHa": 19200,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "canola",
+      "name": "Canola",
+      "zh": "油菜籽",
+      "sow": [
+        8,
+        9
+      ],
+      "harvest": [
+        7,
+        8
+      ],
+      "litresPerHa": 11600,
+      "sell": [
+        12
+      ]
+    },
+    {
+      "id": "oat",
+      "name": "Oat",
+      "zh": "燕麦",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        7,
+        8
+      ],
+      "litresPerHa": 11400,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "corn",
+      "name": "Corn",
+      "zh": "玉米（籽粒）",
+      "sow": [
+        4,
+        5
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 18400,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "sunflowers",
+      "name": "Sunflowers",
+      "zh": "向日葵",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 10400,
+      "sell": [
+        3
+      ]
+    },
+    {
+      "id": "soybeans",
+      "name": "Soybeans",
+      "zh": "大豆",
+      "sow": [
+        4,
+        5
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 9000,
+      "sell": [
+        7
+      ]
+    },
+    {
+      "id": "sorghum",
+      "name": "Sorghum",
+      "zh": "高粱",
+      "sow": [
+        4,
+        5
+      ],
+      "harvest": [
+        8,
+        9
+      ],
+      "litresPerHa": 16400,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "zh": "水稻",
+      "sow": [
+        4,
+        5
+      ],
+      "harvest": [
+        8,
+        9
+      ],
+      "litresPerHa": 13200,
+      "sell": [
+        7
+      ]
+    },
+    {
+      "id": "long-grain-rice",
+      "name": "Long grain rice",
+      "zh": "长粒稻",
+      "sow": [
+        4,
+        4
+      ],
+      "harvest": [
+        9,
+        9
+      ],
+      "litresPerHa": 18000,
+      "sell": [
+        7
+      ]
+    },
+    {
+      "id": "potatoes",
+      "name": "Potatoes",
+      "zh": "马铃薯",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        8,
+        9
+      ],
+      "litresPerHa": 82600,
+      "sell": [
+        12
+      ]
+    },
+    {
+      "id": "sugar-beet",
+      "name": "Sugar beet",
+      "zh": "甜菜",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 115600,
+      "sell": [
+        12
+      ]
+    },
+    {
+      "id": "sugarcane",
+      "name": "Sugarcane",
+      "zh": "甘蔗",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 226800,
+      "sell": [
+        7
+      ]
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton",
+      "zh": "棉花",
+      "sow": [
+        2,
+        3
+      ],
+      "harvest": [
+        10,
+        11
+      ],
+      "litresPerHa": 9940,
+      "sell": [
+        3
+      ]
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "zh": "胡萝卜",
+      "sow": [
+        4,
+        7
+      ],
+      "harvest": [
+        8,
+        11
+      ],
+      "litresPerHa": 154000,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "parsnips",
+      "name": "Parsnips",
+      "zh": "欧防风",
+      "sow": [
+        4,
+        6
+      ],
+      "harvest": [
+        8,
+        11
+      ],
+      "litresPerHa": 139000,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "red-beet",
+      "name": "Red beet",
+      "zh": "红甜菜",
+      "sow": [
+        4,
+        6
+      ],
+      "harvest": [
+        8,
+        11
+      ],
+      "litresPerHa": 115600,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "green-beans",
+      "name": "Green beans",
+      "zh": "四季豆",
+      "sow": [
+        4,
+        6
+      ],
+      "harvest": [
+        8,
+        11
+      ],
+      "litresPerHa": 13950,
+      "sell": [
+        8
+      ]
+    },
+    {
+      "id": "peas",
+      "name": "Peas",
+      "zh": "豌豆",
+      "sow": [
+        3,
+        4
+      ],
+      "harvest": [
+        7,
+        9
+      ],
+      "litresPerHa": 9600,
+      "sell": [
+        12
+      ]
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "zh": "菠菜",
+      "sow": [
+        3,
+        5
+      ],
+      "harvest": [
+        6,
+        11
+      ],
+      "litresPerHa": 46200,
+      "sell": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "zh": "葡萄",
+      "sow": [
+        3,
+        5
+      ],
+      "harvest": [
+        9,
+        10
+      ],
+      "litresPerHa": 18400,
+      "sell": [
+        5
+      ]
+    },
+    {
+      "id": "olives",
+      "name": "Olives",
+      "zh": "橄榄",
+      "sow": [
+        3,
+        6
+      ],
+      "harvest": [
+        10,
+        10
+      ],
+      "litresPerHa": 18400,
+      "sell": [
+        6
+      ]
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "zh": "牧草",
+      "sow": [
+        3,
+        11
+      ],
+      "harvest": [
+        1,
+        12
+      ],
+      "litresPerHa": 87400,
+      "sell": [
+        1
+      ]
+    },
+    {
+      "id": "poplar",
+      "name": "Poplar",
+      "zh": "杨树",
+      "sow": [
+        3,
+        8
+      ],
+      "harvest": [
+        1,
+        12
+      ],
+      "litresPerHa": 56400,
+      "sell": []
+    },
+    {
+      "id": "oilseed-radish",
+      "name": "Oilseed radish",
+      "zh": "油萝卜（绿肥）",
+      "sow": [
+        3,
+        10
+      ],
+      "harvest": null,
+      "litresPerHa": null,
+      "sell": []
+    }
+  ]
+}

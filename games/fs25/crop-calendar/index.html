@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 Crop Calendar – Planting, Harvest, Yields &amp; Best Sell Months</title>
+  <meta name="description" content="Choose a month to see what to sow, harvest or sell in Farming Simulator 25. Compare 25 crops and estimate litres for your field size.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/games/fs25/crop-calendar/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/crop-calendar/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/crop-calendar/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/crop-calendar/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-calendar">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="logo" href="/">
+        <span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span>
+        <span>The Ranchers Guide</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links"><li><a href="/games/">Games</a></li><li><a href="/games/fs25/">FS25 tools</a></li><li><a href="/games/fs25/tools/production-planner/">Production planner</a></li><li><a href="/search?game=fs25">Search FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="Crop calendar|planting calendar|harvest calendar|best sell months|crop yields">
+    <div class="container section gt-page crop-calendar">
+      <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a> / Field crops</nav>
+      <h1>Crop calendar</h1>
+      <div id="calendar-controls" hidden>
+        <div class="crop-months" role="group" aria-label="Month"><button type="button" data-month="0" aria-pressed="true">Year</button><button type="button" data-month="1" aria-pressed="false">Jan</button><button type="button" data-month="2" aria-pressed="false">Feb</button><button type="button" data-month="3" aria-pressed="false">Mar</button><button type="button" data-month="4" aria-pressed="false">Apr</button><button type="button" data-month="5" aria-pressed="false">May</button><button type="button" data-month="6" aria-pressed="false">Jun</button><button type="button" data-month="7" aria-pressed="false">Jul</button><button type="button" data-month="8" aria-pressed="false">Aug</button><button type="button" data-month="9" aria-pressed="false">Sep</button><button type="button" data-month="10" aria-pressed="false">Oct</button><button type="button" data-month="11" aria-pressed="false">Nov</button><button type="button" data-month="12" aria-pressed="false">Dec</button></div>
+        <div class="crop-controls">
+          <div role="group" aria-label="Activity"><button type="button" data-activity="sow" aria-pressed="true">Plant</button><button type="button" data-activity="harvest" aria-pressed="false">Harvest</button><button type="button" data-activity="sell" aria-pressed="false">Sell</button></div>
+          <label>Crop<input type="search" id="crop-query" placeholder="Find a crop"></label>
+          <label>Area (ha)<input id="crop-area" type="number" value="1" min="0" step="any" inputmode="decimal"></label>
+          <button type="button" id="crop-sort" aria-pressed="false">Highest yield</button>
+          <button type="button" id="crop-clear">Reset</button>
+        </div>
+        <p id="crop-count" role="status"></p>
+      </div>
+      <table id="crop-calendar">
+        <caption>Seasonal growth · Manual yields · Check live prices before selling</caption>
+        <thead><tr><th scope="col">Crop</th><th scope="col">Plant</th><th scope="col">Harvest</th><th scope="col">Best sell month</th><th scope="col">L / ha</th><th scope="col">Field (L)</th></tr></thead>
+        <tbody>
+          <tr id="crop-wheat" data-search-entry data-search-title="FS25 Wheat · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Wheat|小麦|Wheat yield|Wheat planting|when to sell Wheat|小麦播种|小麦收获|小麦几月卖" data-sow="9,10" data-harvest="7,8" data-sell="1" data-yield="17800">
+            <th scope="row">Wheat</th><td data-label="Plant">Sep–Oct</td><td data-label="Harvest">Jul–Aug</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">17,800</td><td data-label="Field (L)" data-total>17,800</td>
+          </tr>
+          <tr id="crop-barley" data-search-entry data-search-title="FS25 Barley · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Barley|大麦|Barley yield|Barley planting|when to sell Barley|大麦播种|大麦收获|大麦几月卖" data-sow="9,10" data-harvest="6,7" data-sell="1" data-yield="19200">
+            <th scope="row">Barley</th><td data-label="Plant">Sep–Oct</td><td data-label="Harvest">Jun–Jul</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">19,200</td><td data-label="Field (L)" data-total>19,200</td>
+          </tr>
+          <tr id="crop-canola" data-search-entry data-search-title="FS25 Canola · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Canola|油菜籽|Canola yield|Canola planting|when to sell Canola|油菜籽播种|油菜籽收获|油菜籽几月卖" data-sow="8,9" data-harvest="7,8" data-sell="12" data-yield="11600">
+            <th scope="row">Canola</th><td data-label="Plant">Aug–Sep</td><td data-label="Harvest">Jul–Aug</td><td data-label="Best sell month">Dec</td><td data-label="L / ha">11,600</td><td data-label="Field (L)" data-total>11,600</td>
+          </tr>
+          <tr id="crop-oat" data-search-entry data-search-title="FS25 Oat · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Oat|燕麦|Oat yield|Oat planting|when to sell Oat|燕麦播种|燕麦收获|燕麦几月卖" data-sow="3,4" data-harvest="7,8" data-sell="1" data-yield="11400">
+            <th scope="row">Oat</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Jul–Aug</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">11,400</td><td data-label="Field (L)" data-total>11,400</td>
+          </tr>
+          <tr id="crop-corn" data-search-entry data-search-title="FS25 Corn · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Corn|玉米（籽粒）|Corn yield|Corn planting|when to sell Corn|玉米（籽粒）播种|玉米（籽粒）收获|玉米（籽粒）几月卖|玉米|玉米几月收" data-sow="4,5" data-harvest="10,11" data-sell="1" data-yield="18400">
+            <th scope="row">Corn</th><td data-label="Plant">Apr–May</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">18,400</td><td data-label="Field (L)" data-total>18,400</td>
+          </tr>
+          <tr id="crop-sunflowers" data-search-entry data-search-title="FS25 Sunflowers · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Sunflowers|向日葵|Sunflowers yield|Sunflowers planting|when to sell Sunflowers|向日葵播种|向日葵收获|向日葵几月卖" data-sow="3,4" data-harvest="10,11" data-sell="3" data-yield="10400">
+            <th scope="row">Sunflowers</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Mar</td><td data-label="L / ha">10,400</td><td data-label="Field (L)" data-total>10,400</td>
+          </tr>
+          <tr id="crop-soybeans" data-search-entry data-search-title="FS25 Soybeans · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Soybeans|大豆|Soybeans yield|Soybeans planting|when to sell Soybeans|大豆播种|大豆收获|大豆几月卖" data-sow="4,5" data-harvest="10,11" data-sell="7" data-yield="9000">
+            <th scope="row">Soybeans</th><td data-label="Plant">Apr–May</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Jul</td><td data-label="L / ha">9,000</td><td data-label="Field (L)" data-total>9,000</td>
+          </tr>
+          <tr id="crop-sorghum" data-search-entry data-search-title="FS25 Sorghum · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Sorghum|高粱|Sorghum yield|Sorghum planting|when to sell Sorghum|高粱播种|高粱收获|高粱几月卖" data-sow="4,5" data-harvest="8,9" data-sell="1" data-yield="16400">
+            <th scope="row">Sorghum</th><td data-label="Plant">Apr–May</td><td data-label="Harvest">Aug–Sep</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">16,400</td><td data-label="Field (L)" data-total>16,400</td>
+          </tr>
+          <tr id="crop-rice" data-search-entry data-search-title="FS25 Rice · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Rice|水稻|Rice yield|Rice planting|when to sell Rice|水稻播种|水稻收获|水稻几月卖" data-sow="4,5" data-harvest="8,9" data-sell="7" data-yield="13200">
+            <th scope="row">Rice</th><td data-label="Plant">Apr–May</td><td data-label="Harvest">Aug–Sep</td><td data-label="Best sell month">Jul</td><td data-label="L / ha">13,200</td><td data-label="Field (L)" data-total>13,200</td>
+          </tr>
+          <tr id="crop-long-grain-rice" data-search-entry data-search-title="FS25 Long grain rice · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Long grain rice|长粒稻|Long grain rice yield|Long grain rice planting|when to sell Long grain rice|长粒稻播种|长粒稻收获|长粒稻几月卖" data-sow="4,4" data-harvest="9,9" data-sell="7" data-yield="18000">
+            <th scope="row">Long grain rice</th><td data-label="Plant">Apr</td><td data-label="Harvest">Sep</td><td data-label="Best sell month">Jul</td><td data-label="L / ha">18,000</td><td data-label="Field (L)" data-total>18,000</td>
+          </tr>
+          <tr id="crop-potatoes" data-search-entry data-search-title="FS25 Potatoes · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Potatoes|马铃薯|Potatoes yield|Potatoes planting|when to sell Potatoes|马铃薯播种|马铃薯收获|马铃薯几月卖" data-sow="3,4" data-harvest="8,9" data-sell="12" data-yield="82600">
+            <th scope="row">Potatoes</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Aug–Sep</td><td data-label="Best sell month">Dec</td><td data-label="L / ha">82,600</td><td data-label="Field (L)" data-total>82,600</td>
+          </tr>
+          <tr id="crop-sugar-beet" data-search-entry data-search-title="FS25 Sugar beet · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Sugar beet|甜菜|Sugar beet yield|Sugar beet planting|when to sell Sugar beet|甜菜播种|甜菜收获|甜菜几月卖" data-sow="3,4" data-harvest="10,11" data-sell="12" data-yield="115600">
+            <th scope="row">Sugar beet</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Dec</td><td data-label="L / ha">115,600</td><td data-label="Field (L)" data-total>115,600</td>
+          </tr>
+          <tr id="crop-sugarcane" data-search-entry data-search-title="FS25 Sugarcane · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Sugarcane|甘蔗|Sugarcane yield|Sugarcane planting|when to sell Sugarcane|甘蔗播种|甘蔗收获|甘蔗几月卖" data-sow="3,4" data-harvest="10,11" data-sell="7" data-yield="226800">
+            <th scope="row">Sugarcane</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Jul</td><td data-label="L / ha">226,800</td><td data-label="Field (L)" data-total>226,800</td>
+          </tr>
+          <tr id="crop-cotton" data-search-entry data-search-title="FS25 Cotton · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Cotton|棉花|Cotton yield|Cotton planting|when to sell Cotton|棉花播种|棉花收获|棉花几月卖" data-sow="2,3" data-harvest="10,11" data-sell="3" data-yield="9940">
+            <th scope="row">Cotton</th><td data-label="Plant">Feb–Mar</td><td data-label="Harvest">Oct–Nov</td><td data-label="Best sell month">Mar</td><td data-label="L / ha">9,940</td><td data-label="Field (L)" data-total>9,940</td>
+          </tr>
+          <tr id="crop-carrots" data-search-entry data-search-title="FS25 Carrots · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Carrots|胡萝卜|Carrots yield|Carrots planting|when to sell Carrots|胡萝卜播种|胡萝卜收获|胡萝卜几月卖" data-sow="4,7" data-harvest="8,11" data-sell="1" data-yield="154000">
+            <th scope="row">Carrots</th><td data-label="Plant">Apr–Jul</td><td data-label="Harvest">Aug–Nov</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">154,000</td><td data-label="Field (L)" data-total>154,000</td>
+          </tr>
+          <tr id="crop-parsnips" data-search-entry data-search-title="FS25 Parsnips · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Parsnips|欧防风|Parsnips yield|Parsnips planting|when to sell Parsnips|欧防风播种|欧防风收获|欧防风几月卖" data-sow="4,6" data-harvest="8,11" data-sell="1" data-yield="139000">
+            <th scope="row">Parsnips</th><td data-label="Plant">Apr–Jun</td><td data-label="Harvest">Aug–Nov</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">139,000</td><td data-label="Field (L)" data-total>139,000</td>
+          </tr>
+          <tr id="crop-red-beet" data-search-entry data-search-title="FS25 Red beet · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Red beet|红甜菜|Red beet yield|Red beet planting|when to sell Red beet|红甜菜播种|红甜菜收获|红甜菜几月卖" data-sow="4,6" data-harvest="8,11" data-sell="1" data-yield="115600">
+            <th scope="row">Red beet</th><td data-label="Plant">Apr–Jun</td><td data-label="Harvest">Aug–Nov</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">115,600</td><td data-label="Field (L)" data-total>115,600</td>
+          </tr>
+          <tr id="crop-green-beans" data-search-entry data-search-title="FS25 Green beans · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Green beans|四季豆|Green beans yield|Green beans planting|when to sell Green beans|四季豆播种|四季豆收获|四季豆几月卖" data-sow="4,6" data-harvest="8,11" data-sell="8" data-yield="13950">
+            <th scope="row">Green beans</th><td data-label="Plant">Apr–Jun</td><td data-label="Harvest">Aug–Nov</td><td data-label="Best sell month">Aug</td><td data-label="L / ha">13,950</td><td data-label="Field (L)" data-total>13,950</td>
+          </tr>
+          <tr id="crop-peas" data-search-entry data-search-title="FS25 Peas · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Peas|豌豆|Peas yield|Peas planting|when to sell Peas|豌豆播种|豌豆收获|豌豆几月卖" data-sow="3,4" data-harvest="7,9" data-sell="12" data-yield="9600">
+            <th scope="row">Peas</th><td data-label="Plant">Mar–Apr</td><td data-label="Harvest">Jul–Sep</td><td data-label="Best sell month">Dec</td><td data-label="L / ha">9,600</td><td data-label="Field (L)" data-total>9,600</td>
+          </tr>
+          <tr id="crop-spinach" data-search-entry data-search-title="FS25 Spinach · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Spinach|菠菜|Spinach yield|Spinach planting|when to sell Spinach|菠菜播种|菠菜收获|菠菜几月卖" data-sow="3,5" data-harvest="6,11" data-sell="8,10" data-yield="46200">
+            <th scope="row">Spinach</th><td data-label="Plant">Mar–May</td><td data-label="Harvest">Jun–Nov</td><td data-label="Best sell month">Aug / Oct*</td><td data-label="L / ha">46,200</td><td data-label="Field (L)" data-total>46,200</td>
+          </tr>
+          <tr id="crop-grapes" data-search-entry data-search-title="FS25 Grapes · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Grapes|葡萄|Grapes yield|Grapes planting|when to sell Grapes|葡萄播种|葡萄收获|葡萄几月卖" data-sow="3,5" data-harvest="9,10" data-sell="5" data-yield="18400">
+            <th scope="row">Grapes</th><td data-label="Plant">Mar–May</td><td data-label="Harvest">Sep–Oct</td><td data-label="Best sell month">May</td><td data-label="L / ha">18,400</td><td data-label="Field (L)" data-total>18,400</td>
+          </tr>
+          <tr id="crop-olives" data-search-entry data-search-title="FS25 Olives · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Olives|橄榄|Olives yield|Olives planting|when to sell Olives|橄榄播种|橄榄收获|橄榄几月卖" data-sow="3,6" data-harvest="10,10" data-sell="6" data-yield="18400">
+            <th scope="row">Olives</th><td data-label="Plant">Mar–Jun</td><td data-label="Harvest">Oct</td><td data-label="Best sell month">Jun</td><td data-label="L / ha">18,400</td><td data-label="Field (L)" data-total>18,400</td>
+          </tr>
+          <tr id="crop-grass" data-search-entry data-search-title="FS25 Grass · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Grass|牧草|Grass yield|Grass planting|when to sell Grass|牧草播种|牧草收获|牧草几月卖" data-sow="3,11" data-harvest="1,12" data-sell="1" data-yield="87400">
+            <th scope="row">Grass</th><td data-label="Plant">Mar–Nov</td><td data-label="Harvest">Once mature</td><td data-label="Best sell month">Jan</td><td data-label="L / ha">87,400</td><td data-label="Field (L)" data-total>87,400</td>
+          </tr>
+          <tr id="crop-poplar" data-search-entry data-search-title="FS25 Poplar · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Poplar|杨树|Poplar yield|Poplar planting|when to sell Poplar|杨树播种|杨树收获|杨树几月卖" data-sow="3,8" data-harvest="1,12" data-sell="" data-yield="56400">
+            <th scope="row">Poplar</th><td data-label="Plant">Mar–Aug</td><td data-label="Harvest">Once mature</td><td data-label="Best sell month">—</td><td data-label="L / ha">56,400</td><td data-label="Field (L)" data-total>56,400</td>
+          </tr>
+          <tr id="crop-oilseed-radish" data-search-entry data-search-title="FS25 Oilseed radish · Crop calendar" data-search-status="GIANTS manual &amp; price guides" data-search-aliases="Oilseed radish|油萝卜（绿肥）|Oilseed radish yield|Oilseed radish planting|when to sell Oilseed radish|油萝卜（绿肥）播种|油萝卜（绿肥）收获|油萝卜（绿肥）几月卖" data-sow="3,10" data-harvest="" data-sell="" data-yield="">
+            <th scope="row">Oilseed radish</th><td data-label="Plant">Mar–Oct</td><td data-label="Harvest">—</td><td data-label="Best sell month">—</td><td data-label="L / ha">—</td><td data-label="Field (L)" data-total>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Wheat harvested in July can be held for January. Canola harvested in August usually peaks sooner, in December. Compare selling with <a href="../bread/">making bread</a> or <a href="../oil-mill/">pressing oil</a>.</p>
+      <details><summary>Calendar notes &amp; sources</summary>
+        <p>Field totals scale the manual’s litres per hectare by area. Field care can change the result. Oilseed radish is green manure. Poplar has no agreed peak. * Spinach prices differ between guides: check August and October.</p>
+        <p>Corn dates are for grain. Chaff is earlier, in August and September. Potato harvest follows the calendar on page 13. Spinach uses the seasonal June–November window.</p>
+        <p><a href="https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=9">GIANTS 9–10</a> · <a href="https://manuals.giants-software.com/Farming_Simulator_25/Basegame/lang/en/FS25-manual_EN.pdf#page=13">GIANTS 13</a> · <a href="https://fs25index.com/entity/corn">FS25 Index</a> · <a href="https://help.bisecthosting.com/hc/en-us/articles/41777965527451-All-Crops-in-Farming-Simulator-25">BisectHosting</a> · <a href="https://walkthroughforge.com/farming-simulator-25/crops/">Walkthrough Forge</a></p>
+      </details>
+    </div>
+  <nav class="gt-guide-links" aria-label="Farm guides"><strong>Farm guides</strong><a href="/games/fs25/bread/">Bread & flour</a><a href="/games/fs25/oil-mill/">Canola oil mill</a><a href="/games/fs25/greenhouse-lettuce/">Greenhouse lettuce</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-calendar.js?v=20261219" defer></script>
+</body>
+</html>

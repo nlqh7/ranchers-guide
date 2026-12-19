@@ -378,7 +378,60 @@ ${rows}
   </main>`;
   return {title, desc, main};
 }
+function cropCalendar(zh) {
+  const {crops, sources} = JSON.parse(fs.readFileSync(path.join(root,'data/fs25/crops.json'),'utf8'));
+  const t = (en,cn) => zh ? cn : en;
+  const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((m,i)=>t(m,(i+1)+'月'));
+  const label = n => months[n-1];
+  const span = pair => !pair ? '—' : pair[0]===pair[1] ? label(pair[0]) :
+    pair[0]===1 && pair[1]===12 ? t('Once mature','成熟后') : label(pair[0])+'–'+label(pair[1]);
+  const title=t('FS25 Crop Calendar – Planting, Harvest, Yields &amp; Best Sell Months','FS25 作物日历｜播种、收获、每公顷产量和最佳出售月份');
+  const desc=t('Choose a month to see what to sow, harvest or sell in Farming Simulator 25. Compare 25 crops and estimate litres for your field size.','按月份查看模拟农场 25 能种什么、收什么、什么时候卖，比较 25 种作物，按地块面积估算收成。');
+  const columns = [t('Crop','作物'),t('Plant','播种'),t('Harvest','收获'),t('Best sell month','出售高价月'),t('L / ha','升 / 公顷'),t('Field (L)','地块产量（升）')];
+  const rows=crops.map(c=>{
+    const name=t(c.name,c.zh);
+    const aliases=[c.name,c.zh,c.name+' yield',c.name+' planting', 'when to sell '+c.name,c.zh+'播种',c.zh+'收获',c.zh+'几月卖'];
+    if(c.id==='corn') aliases.push('玉米','玉米几月收');
+    const price=c.sell.length ? c.sell.map(label).join(' / ')+(c.sell.length>1?'*':'') : '—';
+    return `          <tr id="crop-${c.id}" data-search-entry data-search-title="FS25 ${name} · ${t('Crop calendar','种植日历')}" data-search-status="${t('GIANTS manual &amp; price guides','官方手册与社区价格表')}" data-search-aliases="${aliases.join('|')}" data-sow="${c.sow}" data-harvest="${c.harvest||''}" data-sell="${c.sell}" data-yield="${c.litresPerHa||''}">
+            <th scope="row">${name}</th><td data-label="${columns[1]}">${span(c.sow)}</td><td data-label="${columns[2]}">${span(c.harvest)}</td><td data-label="${columns[3]}">${price}</td><td data-label="${columns[4]}">${c.litresPerHa?.toLocaleString('en-US')||'—'}</td><td data-label="${columns[5]}" data-total>${c.litresPerHa?.toLocaleString('en-US')||'—'}</td>
+          </tr>`;
+  }).join('\n');
+  const main=`  <main>
+    <div class="container section gt-page crop-calendar">
+      <nav class="breadcrumb"><a href="/${zh?'zh/':''}games/fs25/">Farming Simulator 25</a> / ${t('Field crops','大田作物')}</nav>
+      <h1>${t('Crop calendar','作物种植日历')}</h1>
+      <div id="calendar-controls" hidden>
+        <div class="crop-months" role="group" aria-label="${t('Month','月份')}">${[t('Year','全年'),...months].map((m,i)=>`<button type="button" data-month="${i}" aria-pressed="${i===0}">${m}</button>`).join('')}</div>
+        <div class="crop-controls">
+          <div role="group" aria-label="${t('Activity','农事')}">${['sow','harvest','sell'].map((k,i)=>`<button type="button" data-activity="${k}" aria-pressed="${!i}">${t(['Plant','Harvest','Sell'][i],['播种','收获','出售'][i])}</button>`).join('')}</div>
+          <label>${t('Crop','作物')}<input type="search" id="crop-query" placeholder="${t('Find a crop','查找作物')}"></label>
+          <label>${t('Area (ha)','面积（公顷）')}<input id="crop-area" type="number" value="1" min="0" step="any" inputmode="decimal"></label>
+          <button type="button" id="crop-sort" aria-pressed="false">${t('Highest yield','按产量排序')}</button>
+          <button type="button" id="crop-clear">${t('Reset','重置')}</button>
+        </div>
+        <p id="crop-count" role="status"></p>
+      </div>
+      <table id="crop-calendar">
+        <caption>${t('Seasonal growth · Manual yields · Check live prices before selling','季节生长 · 手册参考产量 · 出售前查看当日报价')}</caption>
+        <thead><tr>${columns.map(v=>'<th scope="col">'+v+'</th>').join('')}</tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>
+      <p>${t('Wheat harvested in July can be held for January. Canola harvested in August usually peaks sooner, in December. Compare selling with','7 月收的小麦可留到次年 1 月再比价，8 月收的油菜籽可先看 12 月行情。也可以试算')} <a href="../bread/">${t('making bread','做面包')}</a> ${t('or','或')} <a href="../oil-mill/">${t('pressing oil','榨油')}</a>${t('.', '。')}</p>
+      <details><summary>${t('Calendar notes &amp; sources','月份差异与数据来源')}</summary>
+        <p>${t('Field totals scale the manual’s litres per hectare by area. Field care can change the result. Oilseed radish is green manure. Poplar has no agreed peak. * Spinach prices differ between guides: check August and October.', '地块产量按手册每公顷产量乘以面积，实际收成受田间管理影响。油萝卜作绿肥，杨树没有一致的高价月。* 菠菜高价月有分歧，8 月、10 月都可看价。')}</p>
+        <p>${t('Corn dates are for grain. Chaff is earlier, in August and September. Potato harvest follows the calendar on page 13. Spinach uses the seasonal June–November window.', '玉米按籽粒收获，青贮切碎料可早至 8–9 月。马铃薯按手册第 13 页日历，菠菜按季节收获窗口 6–11 月。')}</p>
+        <p><a href="${sources.manual}">GIANTS 9–10</a> · <a href="${sources.chart}">GIANTS 13</a> · <a href="${sources.grain}">FS25 Index</a> · <a href="${sources.prices}">BisectHosting</a> · <a href="${sources.comparison}">Walkthrough Forge</a></p>
+      </details>
+    </div>
+  </main>`;
+  return {main,title,desc};
+}
+
 const guides = [
+  ['crop-calendar', 'Crop calendar', '种植日历'],
   ['bread', 'Bread & flour', '面包与面粉'],
   ['oil-mill', 'Canola oil mill', '菜籽油厂'],
   ['greenhouse-lettuce', 'Greenhouse lettuce', '温室生菜']
@@ -386,7 +439,7 @@ const guides = [
 function guideLinks(zh, current) {
   const links = guides.filter(([slug]) => slug !== current).map(([slug, en, cn]) =>
     `<a href="/${zh ? 'zh/' : ''}games/fs25/${slug}/">${zh ? cn : en}</a>`);
-  return `<nav class="gt-guide-links" aria-label="${zh ? '生产攻略' : 'Production guides'}"><strong>${zh ? '生产攻略' : 'Production guides'}</strong>${links.join('')}</nav>`;
+  return `<nav class="gt-guide-links" aria-label="${zh ? '农场攻略' : 'Farm guides'}"><strong>${zh ? '农场攻略' : 'Farm guides'}</strong>${links.join('')}</nav>`;
 }
 
 function millGuide(zh, slug) {
@@ -444,20 +497,22 @@ function guidePage(zh, slug) {
   const route = '/games/fs25/' + slug + '/';
   const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const lettuce = slug === 'greenhouse-lettuce';
-  const {title, desc, main} = lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
+  const calendar = slug === 'crop-calendar';
+  const {title, desc, main} = calendar ? cropCalendar(zh) : lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
   const aliases = {
+    'crop-calendar': zh ? '作物日历|播种月份|最佳出售月份|产量对照|种植日历' : 'Crop calendar|planting calendar|harvest calendar|best sell months|crop yields',
     bread: zh ? '面包|面包房|小麦面包|面包生产' : 'Bread|Bakery|Wheat bread|Bread production',
     'oil-mill': zh ? '油厂|油坊|菜籽油|菜籽油厂' : 'Oil mill|Canola oil|Canola oil mill|Canola vs oil',
     'greenhouse-lettuce': zh ? '温室生菜|生菜|温室生菜产量表' : 'Lettuce|Greenhouse lettuce|Lettuce production chain'
   };
-  const script = lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
-  return hub.replace(/game-tools[.]css[?]v=[^"]+/, 'game-tools.css?v=20261219-guides')
+  const script = calendar ? 'fs25-calendar.js?v=20261219' : lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
+  return hub.replace(/game-tools[.]css[?]v=[^"]+/, calendar ? 'game-tools.css?v=20261219-calendar' : 'game-tools.css?v=20261219-guides')
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
     .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="' + desc + '">')
     .replaceAll('theranchersguide.com/games/fs25/"', 'theranchersguide.com' + route + '"')
     .replaceAll('theranchersguide.com/zh/games/fs25/"', 'theranchersguide.com/zh' + route + '"')
     .replace(/  <main>[\s\S]*?<\/main>/, main.replace('<main>', '<main data-search-aliases="' + aliases[slug] + '">').replace('</main>', guideLinks(zh, slug) + '</main>'))
-    .replace('</body>', '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n  <script src="/assets/js/' + script + '" defer></script>\n</body>');
+    .replace('</body>', (calendar ? '' : '  <script src="/assets/js/fs25-planner-data.js?v=20261024-capacity1" defer></script>\n') + '  <script src="/assets/js/' + script + '" defer></script>\n</body>');
 }
 for (const locale of ['', 'zh/']) {
   const hubFile = path.join(root, locale, 'games/fs25/index.html');
