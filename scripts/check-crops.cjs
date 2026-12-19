@@ -142,7 +142,8 @@ for (const s of data.zhExtra.sections) {
 assert.ok(Array.isArray(data.zhExtra.related) && data.zhExtra.related.length > 0, "zhExtra.related links required");
 
 /* A public calendar stays blocked until current-build day counting and season boundaries are reproduced. */
-assert.doesNotMatch(sitemap, /crop-calendar/, "crop calendar must stay out of the sitemap until its evidence gate passes");
+// The separate FS25 calendar has its own sources and release checks.
+assert.doesNotMatch(sitemap.replaceAll("/games/fs25/crop-calendar/", "/games/fs25/"), /crop-calendar/, "The Ranchers crop calendar must stay out of the sitemap until its evidence gate passes");
 assert.match(research, /Calendar publication gate/);
 assert.match(research, /Repeat the full record for at least three crops/);
 assert.doesNotMatch(farmingGuide, /season change on the 1st wipes seasonal crops/);
