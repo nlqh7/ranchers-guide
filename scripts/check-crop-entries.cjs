@@ -22,11 +22,24 @@ for (const id of selected) {
     const file = `${locale === 'zh' ? 'zh/' : ''}database/crops/${id}.html`;
     const html = read(file);
     assert.ok(html.includes(`href="https://theranchersguide.com${route}"`), `${route}: self canonical`);
-    assert.ok(html.includes(locale === 'zh' ? entry.zh.summary : entry.summary), `${route}: player-facing answer`);
+    const row = data.buildRoster.entries.find(crop => crop.id === id);
+    const lead = html.match(/<p class="lead">([^<]+)<\/p>/)?.[1];
+    assert.ok(lead?.includes(String(row.daysToFirstHarvest)), route + ' shows first harvest in the answer');
+    const table = html.split('<tbody>')[1].split('</tbody>')[0];
+    const picks = [...table.matchAll(/<tr>.*?<\/tr>/g)].map(match => [...match[0].matchAll(/<td>(\d+)/g)].map(cell=>Number(cell[1])));
+    const expected = {
+      garlic: [[4,1],[8,2],[12,3]],
+      strawberry: [[7,1,144],[10,1,144],[13,1,144]],
+      'red-lettuce': [[3,1,48],[6,2,96],[9,3,144]]
+    };
+    assert.deepEqual(picks, expected[id], route + ' crop timing and cumulative seed cost');
+    assert.ok(html.includes('database-browser.css') && html.includes('class="database-reference-notes"'), route + ' styles and sources');
     assert.ok(html.includes(locale === 'zh' ? 'CashIn' : 'CashIn'), `${route}: selling route`);
     assert.match(html, /pagead\/js\/adsbygoogle\.js\?client=/, `${route}: canonical AdSense script URL`);
     assert.ok(sitemap.includes(`https://theranchersguide.com${route}`), `sitemap includes ${route}`);
     assert.ok(searchJs.includes(`"${route}"`), `search route list includes ${route}`);
+    const query = locale === 'zh' ? row.zhName + '多久成熟' : 'how long does ' + row.name + ' take to grow';
+    assert.equal(searchCore.searchDocuments(locale === 'zh' ? zhIndex : enIndex, query, 1)[0].url, route + '#' + id);
     const configPosition = html.indexOf('class="database-config"');
     const pricePosition = html.indexOf('id="price-boundary"');
     assert.ok(configPosition >= 0 && pricePosition > configPosition, `${route}: seed/season/growth configuration precedes price boundary`);
@@ -38,10 +51,11 @@ const garlic = data.crops.find(crop => crop.id === 'garlic');
 assert.ok(garlic && !/31C/.test(`${garlic.summary} ${garlic.decision}`), 'Garlic summary and decision do not lead with the retail-price boundary');
 for (const file of ['database/crops/garlic.html', 'zh/database/crops/garlic.html']) {
   const html = read(file);
-  const priceSection = html.slice(html.indexOf('id="price-boundary"'));
+  const priceSection = html.slice(html.indexOf('id="price-boundary"')).split('</section>')[0];
+  assert.doesNotMatch(html.split('<tbody>')[1].split('</tbody>')[0], /31C/, 'Retail price cannot enter seed cost');
   assert.match(html.slice(0, html.indexOf('id="price-boundary"')), /4 days|4 天/);
   assert.match(html.slice(0, html.indexOf('id="price-boundary"')), /Spring|春季/);
-  assert.ok((priceSection.match(/31C/g) || []).length <= 1, `${file}: garlic retail price appears once in the price section`);
+  assert.ok((priceSection.match(/31C/g) || []).length === 1, `${file}: garlic retail price appears once in the price section`);
 }
 
 assert.match(read('zh/database/crops/garlic.html'), /待补画面/);

@@ -203,3 +203,23 @@ html:lang(zh) :is(.database-page, .database-hub) :is(h1, h2, h3) { font-family: 
 .b2-entry-page .material-needs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .b2-entry-page .material-needs span { font-variant-numeric: tabular-nums; font-size: .94rem; padding: 6px 0; }
 .b2-entry-page .evidence-ledger details > summary { min-height: 44px; align-content: center; }
+
+/* Game profiles: predictable reading order from answer to comparison to source. */
+:is(.crop-detail-page,.animal-detail-page) .animal-entry-header h1 { margin: 12px 0; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+:is(.crop-detail-page,.animal-detail-page) .animal-entry-header .lead { font-size: 1.1rem; font-weight: 600; max-width: 62ch; }
+:is(.crop-detail-page,.animal-detail-page).database-page h2 { font-size: 1.32rem; margin: 22px 0 12px; }
+:is(.crop-detail-page,.animal-detail-page) .animal-next-steps ul { display: flex; gap: 0 22px; flex-wrap: wrap; list-style: none; padding: 0; }
+:is(.crop-detail-page,.animal-detail-page) .animal-next-steps li { margin: 0; }
+:is(.crop-detail-page,.animal-detail-page) .animal-next-steps a { display: inline-flex; align-items: center; min-height: 44px; }
+.crop-detail-page .harvest-window table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.crop-detail-page .harvest-window :is(td,th) { text-align: right; padding: 10px 6px; border-bottom: 1px solid var(--db-line); }
+.crop-detail-page .harvest-window th:first-child { text-align: left; }
+.crop-detail-page .harvest-window tbody th { background: transparent; color: var(--brown-900); }
+.animal-detail-page .native-animal-care-card h3 { margin: 12px 0 4px; }
+.animal-detail-page .native-animal-care-card p { margin: 0; }
+.crop-detail-page .harvest-window p { font-size: .92rem; margin: 10px 0; }
+.crop-detail-page .database-reference-notes summary { min-height: 44px; align-content: center; }
+@media (max-width: 520px) {
+  .crop-detail-page .harvest-window table { font-size: .88rem; }
+  .crop-detail-page .harvest-window :is(td,th) { padding: 10px 3px; }
+}
