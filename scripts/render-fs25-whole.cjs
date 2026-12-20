@@ -58,6 +58,12 @@ module.exports=function wholeFarm(zh) {
       ${block('herds',t('Livestock','养殖'),t('Add animals','添加牲畜'),t('Buy shortfalls monthly. Include supplements in other costs.','缺料按月买，补充饲料计入其他支出。'),'livestock',t('Feed guide','饲料表'))}
       ${block('lines',t('Processing','加工'),t('Add production','添加产线'),t('After feed, allocate whole batches in listed order. Store surplus until the sale month.','先留足年内饲料，再按添加顺序分配整批原料，余量留到出售月。'),'production-profit',t('Batch margins','加工增收'))}</div>
     </div>
+    <details class="plan-box"><summary>${t('Three-year crop rotation','三年轮作方案')}</summary>
+      <p data-order-hint>${t('Add at least two crops and choose their order. Use 0 ha for a crop starting next year.','添加至少两种作物，按顺序点选。下年才种的作物填 0 公顷。')}</p>
+      <div class="farm-picks" data-order></div><p data-sequence></p>
+      <div class="farm-picks" data-modes data-choice="direction"><button type="button" data-option="0">${t('Repeat','连作')}</button><button type="button" data-option="1">${t('Forward','顺轮')}</button><button type="button" data-option="-1">${t('Reverse','逆轮')}</button></div>
+      <p>${t('Land moves between crops each year. Prices, costs and yield per hectare stay fixed.','每年按顺序轮换面积，各作物单产、月价和单位成本不变。')}</p>
+    </details>
     <button class="btn" type="submit">${t('View cash flow','查看现金流')}</button>
     </form>
     <p hidden data-save-error>${t('Browser storage unavailable.','浏览器无法保存规划。')}</p>
@@ -65,9 +71,17 @@ module.exports=function wholeFarm(zh) {
     <section data-report hidden id="cash-flow">
       <h2>${t('12-month outlook','未来 12 个月')}</h2>
       <dl aria-live="polite">${t('Closing cash|Cash change|Funding gap|Feed bought (L)','期末现金|现金净变化|最大缺口|外购饲料（升）').split('|').map(l=>'<div><dt>'+l+'</dt><dd></dd></div>').join('')}</dl>
+      <section class="trend-box">
+        <div class="farm-picks">${[['operating',t('Operating net','经营净收益')],['revenue',t('Sales','销售额')],['balance',t('Cash','月末现金')]].map(([key,label])=>`<button type="button" data-metric="${key}">${label}</button>`).join('')}</div>
+        <div class="plan-bar"><strong data-value aria-live="polite"></strong><small data-range></small></div>
+        <div data-plot></div><div data-months></div>
+        <p data-annual></p>
+        <small>${t('Operating net excludes capital purchases and financing. Field inputs are paid in month one.','经营净收益不计一次性购置和借还款本息。种植费首月扣除。')}</small>
+      </section>
+      <section data-years><h3>${t('Three-year operating net','三年经营净收益')}</h3><div class="plan-scroll"><table><thead></thead><tbody></tbody></table></div><p data-path></p></section>
       <p data-idle></p><p data-feed-total></p>
       <div data-split class="plan-scroll"><table><caption>${t('Crop balance (L)','作物收支（升）')}</caption>${heads(t('Crop|Opening|Harvest|Feed|Process|Sell|Closing','作物|期初|收成|饲料|加工|直卖|期末'))}<tbody></tbody></table></div>
-      <details data-warehouse><summary>${t('Month-end stock (L)','月末库存（升）')}</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
+      <details data-warehouse><summary>${t('Month-end stock (L) and storage fees','月末库存（升）与仓储费')}</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
       <details data-loans><summary data-interest></summary>
         <div class="plan-scroll"><table>${heads(t('Month|Draw|Principal|Interest|Payment|Debt','月份|借入|本金|利息|还款|剩余欠款'))}<tbody data-payments></tbody></table></div>
       </details>

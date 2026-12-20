@@ -253,3 +253,27 @@ for(const result of [first,second,prepaid,deferred]) {
   assert.equal(liters,result.closing.wheat);
 }
 console.log('PASS: stock conservation, deferred sale, loan draws, payoff and annual carry.');
+
+const seasonal={...plan,fields:{wheat:{...plan.fields.wheat,sale:1,storage:10,price1:650}}};
+const stored=projectFarm(seasonal,cfg.lines);
+assert.equal(stored.storage,1636);
+assert.equal(stored.months[10].raw,10140);
+assert.equal(stored.operating,16024);
+assert.equal(stored.balance,18524);
+assert.equal(stored.months[4].storage,331);
+assert.equal(projectFarm.saleOptions(seasonal.fields.wheat)[6].net,590);
+const zero=projectFarm({...seasonal,fields:{wheat:{...seasonal.fields.wheat,price1:0}}},cfg.lines);
+assert.equal(zero.months[10].raw,0);
+assert.equal(projectFarm({...seasonal,fields:{wheat:{...seasonal.fields.wheat,price1:''}}},cfg.lines).months[10].raw,6240);
+const rotation={...seasonal,order:['wheat','barley','canola'],direction:1,fields:{...seasonal.fields,
+  barley:{area:0,yieldRate:19200,price:550,month:6,cost:600},
+  canola:{area:1,yieldRate:11600,price:550,month:7,cost:600}}};
+const forward=projectFarm.forecast(rotation,cfg.lines,1);
+assert.deepEqual(forward[1].areas,{wheat:1,barley:2,canola:0});
+assert.deepEqual(projectFarm.forecast(rotation,cfg.lines,-1)[1].areas,{wheat:0,barley:1,canola:2});
+assert.deepEqual(projectFarm.forecast(rotation,cfg.lines,0)[1].areas,forward[0].areas);
+assert.deepEqual(projectFarm.roll(rotation,projectFarm(rotation,cfg.lines)).fields.barley.area,2);
+assert.equal(rotation.fields.wheat.area,2);
+assert.equal(forward.reduce((n,y)=>n+y.operating,0),68831);
+assert.equal(projectFarm({...seasonal,draw:5000,apr:12},cfg.lines).operating,stored.operating);
+console.log('PASS: seasonal overrides, month-end fees, operating net and three rotation paths.');

@@ -433,3 +433,29 @@
 .whole dialog{margin:auto;color:inherit;background:#fffaf0;border:1px solid #ceba97;border-radius:14px;max-width:min(92%,420px);padding:20px;overflow-wrap:anywhere}
 .whole dialog::backdrop{background:rgb(50 37 24 / 45%)}
 .whole [data-scenarios]{scroll-margin-top:92px}
+
+.whole .price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.whole .price-grid input{padding-inline:5px}
+.whole [data-price-bars],.whole [data-months]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-size:.83rem}
+.whole [data-price-bars]{align-items:end}
+.whole [data-price-bars] i{display:block;width:64%;background:#bd9d64;border-radius:3px 3px 0 0;margin:auto}
+.whole [data-price-bars] .peak i{background:#406b35}
+.whole .trend-box{margin:20px 0;padding:16px;border:1px solid #decdad;background:#f8f0e1;border-radius:12px}
+.whole .trend-box .farm-picks{display:flex;flex-wrap:wrap;background:none;padding:0}
+.whole .trend-box .plan-bar{margin:12px 0;flex-wrap:wrap}
+.whole [data-plot] svg{width:100%;height:160px;display:block}
+.whole [data-months] button{padding:0;background:none;border:0}
+.whole [data-months] button[aria-pressed=true]{background:#386132}
+.whole [data-years] td.chosen{background:#e5ebd7;font-weight:700}
+.whole [data-path]{white-space:pre-line}
+@media(max-width:600px){
+  .whole .price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .whole .trend-box{padding:10px}
+  .whole .trend-box .farm-picks button{padding-inline:7px;font-size:.88rem}
+}
+
+.whole [data-plot]{position:relative;cursor:crosshair}
+.whole [data-plot] i{position:absolute;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.whole [data-plot] i.picked{width:13px;height:13px;box-shadow:0 0 0 2px ivory,0 0 0 3px #9d9368}
+.whole [data-years] tbody tr:nth-child(4){font-weight:bold;border-top:2px solid #ae996e}
+.whole [data-years] th{white-space:normal}

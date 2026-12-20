@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-budget">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-trends">
 </head>
 <body>
   <header class="site-header">
@@ -24,7 +24,7 @@
     </nav>
   </header>
 
-  <main data-search-aliases="农场方案对比|跨季库存|贷款还款模拟|全年农场规划|完整农场规划|现金流|农场规划器"><div class="container section gt-page farm whole" data-whole-farm>
+  <main data-search-aliases="季节价格|仓储成本|轮作方案|经营收益走势图|农场方案对比|跨季库存|贷款还款模拟|全年农场规划|完整农场规划|现金流|农场规划器"><div class="container section gt-page farm whole" data-whole-farm>
     <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a></nav>
     <h1>全年农场规划</h1>
     <div class="plan-bar"><a hidden href="#cash-flow" data-jump>现金流 ↓</a><button type="button" data-demo>小麦示例</button><button type="button" data-reset>清空规划</button></div>
@@ -64,6 +64,12 @@
       <details><summary>添加产线</summary><div class="farm-picks"><button type="button" data-add="lines" data-key="bread">小麦 → 面包</button><button type="button" data-add="lines" data-key="flour">小麦 → 面粉</button><button type="button" data-add="lines" data-key="oil">油菜籽 → 菜籽油</button></div></details>
       <p>先留足年内饲料，再按添加顺序分配整批原料，余量留到出售月。 <a href="/zh/games/fs25/production-profit/">加工增收</a></p></section></div>
     </div>
+    <details class="plan-box"><summary>三年轮作方案</summary>
+      <p data-order-hint>添加至少两种作物，按顺序点选。下年才种的作物填 0 公顷。</p>
+      <div class="farm-picks" data-order></div><p data-sequence></p>
+      <div class="farm-picks" data-modes data-choice="direction"><button type="button" data-option="0">连作</button><button type="button" data-option="1">顺轮</button><button type="button" data-option="-1">逆轮</button></div>
+      <p>每年按顺序轮换面积，各作物单产、月价和单位成本不变。</p>
+    </details>
     <button class="btn" type="submit">查看现金流</button>
     </form>
     <p hidden data-save-error>浏览器无法保存规划。</p>
@@ -71,9 +77,17 @@
     <section data-report hidden id="cash-flow">
       <h2>未来 12 个月</h2>
       <dl aria-live="polite"><div><dt>期末现金</dt><dd></dd></div><div><dt>现金净变化</dt><dd></dd></div><div><dt>最大缺口</dt><dd></dd></div><div><dt>外购饲料（升）</dt><dd></dd></div></dl>
+      <section class="trend-box">
+        <div class="farm-picks"><button type="button" data-metric="operating">经营净收益</button><button type="button" data-metric="revenue">销售额</button><button type="button" data-metric="balance">月末现金</button></div>
+        <div class="plan-bar"><strong data-value aria-live="polite"></strong><small data-range></small></div>
+        <div data-plot></div><div data-months></div>
+        <p data-annual></p>
+        <small>经营净收益不计一次性购置和借还款本息。种植费首月扣除。</small>
+      </section>
+      <section data-years><h3>三年经营净收益</h3><div class="plan-scroll"><table><thead></thead><tbody></tbody></table></div><p data-path></p></section>
       <p data-idle></p><p data-feed-total></p>
       <div data-split class="plan-scroll"><table><caption>作物收支（升）</caption><thead><tr><th scope="col">作物</th><th scope="col">期初</th><th scope="col">收成</th><th scope="col">饲料</th><th scope="col">加工</th><th scope="col">直卖</th><th scope="col">期末</th></tr></thead><tbody></tbody></table></div>
-      <details data-warehouse><summary>月末库存（升）</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
+      <details data-warehouse><summary>月末库存（升）与仓储费</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
       <details data-loans><summary data-interest></summary>
         <div class="plan-scroll"><table><thead><tr><th scope="col">月份</th><th scope="col">借入</th><th scope="col">本金</th><th scope="col">利息</th><th scope="col">还款</th><th scope="col">剩余欠款</th></tr></thead><tbody data-payments></tbody></table></div>
       </details>
@@ -87,6 +101,6 @@
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
-  <script src="/assets/js/fs25-whole.js?v=20261220-budget" defer></script>
+  <script src="/assets/js/fs25-whole.js?v=20261220-trends" defer></script>
 </body>
 </html>
