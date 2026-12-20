@@ -42,13 +42,13 @@ for (const locale of ['en', 'zh']) {
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${relative} is missing from sitemap.xml`);
     assert.ok(!canonicalRoutes.has(canonical), `${canonical} is reused by another entity`);
     canonicalRoutes.add(canonical);
-    for (const heading of zh ? ['快速答案', '如何获取', '在哪里获取', '主要用途与关联内容', '玩家下一步', '价格与奖励：分开记录'] : ['Quick answer', 'How to get it', 'Where to look', 'Main uses and linked content', 'What to do next', 'Prices and rewards: recorded separately']) {
-      assert.ok(html.includes(`<h2>${heading}</h2>`), `${relative} is missing ${heading}`);
-    }
+    const answer = html.split('<details class="material-evidence-ledger">')[0];
+    assert.ok(answer.includes('<p class="lead">'), relative + ' must start with a playable answer');
+    assert.doesNotMatch(answer, /Not recorded; acquisition notes|未记录；获取说明|价格与奖励：分开记录|Prices and rewards: recorded separately/);
     for (const key of ['acquisition', 'locations', 'nextSteps']) {
-      for (const item of record.playerGuide[key]) assert.ok(html.includes(esc(zh ? item.zhText : item.text)), `${relative} lost ${key} guidance`);
+      for (const item of record.playerGuide[key]) assert.ok(answer.includes(esc(zh ? item.zhText : item.text)), `${relative} lost ${key} guidance`);
     }
-    assert.ok(html.includes(zh ? '购买价' : 'Purchase price') && html.includes(zh ? '出售价' : 'Sell price') && html.includes(zh ? '任务奖励' : 'Quest reward'), `${relative} mixes or omits price/reward concepts`);
+    assert.doesNotMatch(answer, /<dt>(?:购买价|Purchase price|出售价|Sell price|任务奖励|Quest reward)<\/dt>/, relative + ' has no sourced shop or reward values');
     assert.ok(html.includes('class="material-evidence-ledger"'), `${relative} must keep evidence secondary to player guidance`);
     for (const fact of record.facts) assertFactBoundary(html, { ...fact, text: zh ? fact.zhText : fact.text }, relative);
   }
@@ -65,12 +65,15 @@ for (const locale of ['en', 'zh']) {
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${relative} is missing from sitemap.xml`);
     assert.ok(!canonicalRoutes.has(canonical), `${canonical} is reused by another entity`);
     canonicalRoutes.add(canonical);
-    for (const heading of zh ? ['快速答案', '目标与可执行步骤', '容易卡住的检查', '失败、恢复与后续'] : ['Quick answer', 'Objectives and actionable steps', 'Checks that can cause a stop', 'Failure, recovery and continuation']) {
+    for (const heading of zh ? ['任务步骤', '卡关排查', '失败、恢复与后续'] : ['Walkthrough', 'If you get stuck', 'Failure, recovery and continuation']) {
       assert.ok(html.includes(`<h2>${heading}</h2>`), `${relative} is missing ${heading}`);
     }
     assert.ok(html.includes(`<div class="quest-route-flow" data-quest-route-flow="${id}">`), `${relative} hides failure/recovery in a disclosure`);
     assert.ok(html.includes('data-quest-route-position') && html.includes('class="quest-evidence-ledger"'), `${relative} lacks continuation or secondary evidence`);
-    assert.ok(html.includes(zh ? '配置记录，未逐项实测' : 'configuration record, not individually play-tested'), `${relative} upgrades configuration to runtime testing`);
+    const [visible, evidence] = html.split('<details class="quest-evidence-ledger">');
+    assert.ok(evidence.includes((zh ? '任务配置 ' : 'Quest data ') + record.buildGuide.build), relative + ' missing build attribution');
+    assert.ok(visible.includes('class="lead"') && visible.includes('class="quest-route-flow"'), relative + ' hides the answer');
+    assert.doesNotMatch(visible, /F_Quest_|未逐项实测|not individually play-tested/);
     assert.ok(html.includes(zh ? '相关攻略与下一步' : 'Related guides and next steps'), `${relative} lacks onward guidance`);
     for (const fact of record.facts) assertFactBoundary(html, { ...fact, text: zh ? fact.zhText : fact.text }, relative);
   }

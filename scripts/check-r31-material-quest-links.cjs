@@ -14,11 +14,11 @@ for (const prefix of ['', 'zh/']) {
     const page = fs.readFileSync(path.join(root, `${prefix}database/materials/${material}.html`), 'utf8');
     assert.match(page, new RegExp(`database/quests/feathered-foes`), `${prefix || 'en/'} ${material} must link back to Feathered Foes`);
     assert.match(page, prefix ? /相关任务配方/ : /Linked quest recipes/);
-    const evidenceHeading = page.indexOf(prefix ? '<summary>获取证据与来源边界</summary>' : '<summary>Acquisition evidence and source boundary</summary>');
+    const evidenceHeading = page.indexOf('<details class="material-evidence-ledger">');
     const questHeading = page.indexOf(prefix ? '<h3>相关任务配方</h3>' : '<h3>Linked quest recipes</h3>');
     assert.ok(questHeading >= 0 && evidenceHeading > questHeading,
       `${prefix || 'en/'} ${material}: actionable quest/recipe links must precede the source ledger`);
-    const buildingHeading = page.indexOf(prefix ? '<h3>建筑词条中的用途</h3>' : '<h3>Uses in building entries</h3>');
+    const buildingHeading = page.indexOf(prefix ? '<h3>建造用量</h3>' : '<h3>Building requirements</h3>');
     if (buildingHeading >= 0) assert.ok(buildingHeading < evidenceHeading,
       `${prefix || 'en/'} ${material}: building uses must precede the source ledger`);
   }

@@ -9,9 +9,11 @@ for (const prefix of ['', 'zh/']) {
     const file = path.join(root, prefix, 'database/quests', `${id}.html`);
     const html = fs.readFileSync(file, 'utf8');
     assert.match(html, /data-search-entry/);
-    assert.match(html, /Recorded build reference|已记录版本/);
+    assert.match(html, /<details class="quest-evidence-ledger"><summary>(?:版本与来源|Version and sources)<\/summary><p>[^<]+(?:任务配置|Quest data) [^<]+<\/p>/);
+    assert.doesNotMatch(html, /接续配置任务 ID|Starts configured quest ID|缺失证据保持可见|Missing evidence stays visible/);
     assert.match(html, /data-quest-route-position/);
     assert.match(html, /data-quest-route-flow/);
+    assert.doesNotMatch(html, /data-reward-status="not-recorded"|未记录自动恢复动作|No automatic recovery action recorded/);
     assert.match(html, /database\/quests(?:%2F|\/)/);
     assert.match(html, /Source:|来源/);
     assert.match(html, new RegExp(`database/quests#${id}`));
@@ -22,7 +24,7 @@ for (const prefix of ['', 'zh/']) {
     const record = materialsData.materials.find(material => material.id === id);
     assert.ok(record, `missing material source record for ${id}`);
     assert.match(html, /data-search-entry/);
-    assert.match(html, /Acquisition evidence and source boundary|获取证据与来源边界/);
+    assert.match(html, /<details class="material-evidence-ledger"><summary>(?:资料来源|Sources)<\/summary>/);
     assert.match(html, /database\/materials#/);
     for (const route of record.relatedRoutes || []) {
       assert.ok(!html.includes(`>${route}</a>`), `${file} exposes raw related route label ${route}`);

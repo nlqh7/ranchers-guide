@@ -221,7 +221,7 @@ assert.match(newBeginningZh, /玩家死亡/);
 assert.match(newBeginningZh, /from-blueprint-to-bed/);
 const blueprint = read('database/quests/from-blueprint-to-bed.html');
 assert.match(blueprint, /How to recover after failure/);
-assert.match(blueprint, /configured follow-up call/);
+assert.match(blueprint, /Wait for the next phone call/);
 const eggs = read('database/quests/real-eggs-real-evidence.html');
 assert.match(eggs, /2 Chicken Egg - Large/);
 assert.match(eggs, /20,000 C/);

@@ -117,36 +117,20 @@
       "playerGuide": {
         "acquisition": [
           {
-            "text": "Start with loose stones on your ranch. Current-build reports say this visible supply can eventually be exhausted.",
-            "zhText": "先收集牧场上的散落石头。当前版本报告称，这些可见的初始石头最终会被采完。"
-          },
-          {
-            "text": "If you need more, normal rock breaking outside the ranch is covered by the official 0.8.10.868 temporary no-chase change. Exact deposits and respawning are not recorded.",
-            "zhText": "如果还不够，官方 0.8.10.868 临时调整说明牧场外正常敲石不会触发警察追逐；具体矿点与刷新情况没有记录。"
+            "text": "Pick up loose stones on your ranch.",
+            "zhText": "先捡牧场地上的散石。"
           }
         ],
         "locations": [
           {
-            "text": "Your ranch: loose stone on the ground, supported by current-build player reports.",
-            "zhText": "你的牧场：地面散落石头，有当前版本玩家报告支持。"
-          },
-          {
-            "text": "Outside the ranch: normal rock gathering is covered by the official temporary no-chase note, but no exact deposit list is retained.",
-            "zhText": "牧场以外：官方临时公告覆盖正常敲石，但没有保留具体矿点清单。"
-          },
-          {
-            "text": "Mines: not available in the reviewed Early Access build; do not treat them as a current supply route.",
-            "zhText": "矿洞：在审查的抢先体验版本中尚未开放，不能当作当前获取路线。"
+            "text": "Out of loose stone? Try breaking rocks outside the ranch. Patch 0.8.10.868 temporarily removed police chases for normal rock breaking.",
+            "zhText": "牧场捡完后，可以去场外敲石头。0.8.10.868 更新暂时取消了正常敲石引发的追捕。"
           }
         ],
         "nextSteps": [
           {
-            "text": "Open the linked recipe or building entry and check its Stone quantity before gathering; recipe quantities are not quest hand-in amounts.",
-            "zhText": "先打开关联配方或建筑词条核对石头数量；配方数量不等于任务交付数量。"
-          },
-          {
-            "text": "For Axe, Pick & Welcome!, keep 15 Stones in your inventory for its configured check. If your visible ranch supply is gone, repeatable replacement supply remains unverified.",
-            "zhText": "进行“斧头、镐和欢迎礼！”时，背包需保留 15 块石头以满足配置判定。若牧场可见石头已采完，可重复补充来源仍未确认。"
+            "text": "Set aside 15 stones for Axe, Pick and Welcome before selling any.",
+            "zhText": "做「斧头、镐和欢迎礼」时，背包留足 15 块再卖。"
           }
         ]
       },
@@ -201,32 +185,20 @@
       "playerGuide": {
         "acquisition": [
           {
-            "text": "Cut trees to obtain Wood Logs. This is supported by current community reports; no reliable tree-respawn timer is recorded.",
-            "zhText": "通过砍树获得原木，有当前社区报告支持；可靠的树木刷新时间没有记录。"
-          },
-          {
-            "text": "For trees outside the ranch, official 0.8.10.868 notes temporarily remove the police chase for normal cutting. They do not settle every ownership or loose-item interaction.",
-            "zhText": "砍伐牧场外的树木时，官方 0.8.10.868 临时说明正常砍树不再触发警察追逐，但没有解决所有所有权或散落物交互规则。"
+            "text": "Cut trees on your ranch for logs.",
+            "zhText": "在牧场砍树获取原木。"
           }
         ],
         "locations": [
           {
-            "text": "Trees on your ranch are the first place to gather logs; the retained reports do not provide a tree-count or respawn schedule.",
-            "zhText": "先砍牧场上的树获取原木；保留资料没有给出树木数量或刷新时间表。"
-          },
-          {
-            "text": "Trees outside the ranch are covered by the official temporary no-chase note for normal cutting; no exact harvesting map is recorded here.",
-            "zhText": "牧场外的树木适用官方正常砍伐不触发追逐的临时说明；这里没有已记录的精确采集地图。"
+            "text": "If you run out, look beyond the ranch. Patch 0.8.10.868 temporarily removed police chases for normal tree cutting.",
+            "zhText": "牧场树木砍完后，可去场外找树。0.8.10.868 更新暂时取消了正常砍树引发的追捕。"
           }
         ],
         "nextSteps": [
           {
-            "text": "Reserve logs for the linked building or recipe before trying the separate, less-certain Charcoal route.",
-            "zhText": "先为关联建筑或配方留足原木，再尝试另一条证据较弱的木炭路线。"
-          },
-          {
-            "text": "For Axe, Pick & Welcome!, keep 15 Wood Logs in your inventory; Chicken Coop Mission separately records a 20-log objective.",
-            "zhText": "“斧头、镐和欢迎礼！”要求背包保留 15 根原木；鸡舍任务另记录了 20 根原木目标。"
+            "text": "Keep 15 logs for Axe, Pick and Welcome. The chicken coop objective calls for 20.",
+            "zhText": "「斧头、镐和欢迎礼」要留 15 根原木，鸡舍任务要准备 20 根。"
           }
         ]
       },
@@ -273,32 +245,20 @@
       "playerGuide": {
         "acquisition": [
           {
-            "text": "Test a small patch of wild grass first. Official Alpha notes say any growth stage yields Hay, but that pre-EA method has not been reconfirmed in the current build.",
-            "zhText": "先试割一小片野草。官方 Alpha 说明称任意生长阶段都能产出干草，但这一 EA 前方法尚未在当前版本复核。"
-          },
-          {
-            "text": "If that fails, one current-build player report suggests cutting bushes or searching crates and barrels on NPC farms. This is a lead to test, not a guaranteed drop table.",
-            "zhText": "若无效，一条当前版本玩家报告建议砍灌木，或搜索 NPC 农场的木箱和桶。这是待测试线索，不是保证掉落表。"
+            "text": "Try cutting a small patch of wild grass for hay before clearing the field.",
+            "zhText": "先割一小片野草，确认有干草掉落再清整块地。"
           }
         ],
         "locations": [
           {
-            "text": "Wild grass: the official source is historical Alpha documentation, so verify it in your current save before clearing a large area.",
-            "zhText": "野草：官方来源是历史 Alpha 资料，请先在自己的当前存档验证，再大面积清理。"
-          },
-          {
-            "text": "Bushes and NPC-farm crates/barrels: a single current-build player lead, with no confirmed drop rate or exact container list.",
-            "zhText": "灌木以及 NPC 农场木箱/桶：只有一条当前版本玩家线索，没有确认掉率或精确容器清单。"
+            "text": "The grass method dates to Alpha. If it fails, one player also found hay in bushes and in crates or barrels on NPC farms.",
+            "zhText": "割草的方法来自早期版本。如果没掉落，可试试灌木或其他农场的木箱和桶，这条线索来自玩家反馈。"
           }
         ],
         "nextSteps": [
           {
-            "text": "For chickens, put Hay in the coop's interior trough or load a connected silo for automation, as described by the official moderator answer.",
-            "zhText": "养鸡时，按官方版主答复把干草放进鸡舍内部食槽，或装入已连接的筒仓进行自动喂食。"
-          },
-          {
-            "text": "For Chicken Coop Mission, prepare 15 Hay for its configured objective; for Feathered Foes, the linked Scarecrow recipe separately uses 2 Hay.",
-            "zhText": "鸡舍任务的配置目标需要准备 15 份干草；“长着羽毛的敌人”关联的普通稻草人配方另需 2 份干草。"
+            "text": "Put hay in the trough inside the coop, or fill a connected silo for automatic feeding.",
+            "zhText": "手动喂鸡就把干草放进鸡舍内的食槽。自动喂食则装进相连的筒仓。"
           }
         ]
       },
@@ -345,36 +305,20 @@
       "playerGuide": {
         "acquisition": [
           {
-            "text": "Community staff say to make Charcoal by burning wood rather than buying it. That answer does not provide current-build controls, burn time or yield.",
-            "zhText": "社区工作人员说明木炭通过燃烧木材制作，而不是购买。该答复没有给出当前版本的操作按键、燃烧时间或产量。"
-          },
-          {
-            "text": "Whitebear's separate, unverified lead describes using a torch on felled or dropped logs in dry weather, waiting for the material to change, then extinguishing the fire before collecting. Treat this sequence as something to test, not a confirmed current recipe.",
-            "zhText": "Whitebear 另提供了一条未验证线索：干燥天气用火把点燃砍下或放下的原木，等待材料变化，灭火后再收集。请把这套步骤视为待测试线索，而不是当前版本已确认配方。"
-          },
-          {
-            "text": "A pre-Early Access moderator note identifies the fire extinguisher as the intended way to put out fires. This is historical context, not confirmation of current controls or the detailed burn sequence.",
-            "zhText": "一条抢先体验前的版主说明将灭火器列为预期的灭火方式。这只是历史背景，不能证明当前操作或上述详细燃烧步骤。"
+            "text": "Burn wood to make charcoal. Skip the shops.",
+            "zhText": "木炭要烧木头获得，不用跑商店。"
           }
         ],
         "locations": [
           {
-            "text": "Do not start with a shop: the staff answer says Charcoal is burned from wood, not bought. No seller or stable purchase price is established by that answer.",
-            "zhText": "不要先找商店：工作人员答复说明木炭由木材烧制的，不是购买；该答复没有确认卖家或稳定购买价格。"
-          },
-          {
-            "text": "Whitebear's unverified lead refers to felled or dropped logs in dry weather. It does not establish a special map location, and no exact current gathering spot is recorded.",
-            "zhText": "Whitebear 的未验证线索提到干燥天气下砍下或放下的原木，并未确认特殊地图位置；当前版本也没有记录精确获取地点。"
+            "text": "One player used a torch on a log in dry weather. This method is unconfirmed.",
+            "zhText": "有玩家在干燥天气用火把点燃原木，具体操作还未确认。"
           }
         ],
         "nextSteps": [
           {
-            "text": "Check the linked recipe or quest for its own Charcoal amount and keep enough Wood Logs for construction before testing the burn lead.",
-            "zhText": "先查看关联配方或任务自身的木炭数量，并在测试燃烧线索前为建造留足原木。"
-          },
-          {
-            "text": "If you test Whitebear's lead, use only a small amount and record your build, weather and result. The report warns that fire can kill the character; current controls, timing, yield and safe handling remain unverified.",
-            "zhText": "如果测试 Whitebear 的线索，只用小量木材，并记录版本、天气和结果。该报告提醒火焰可能导致角色死亡；当前操作、计时、产量与安全处理方式仍未验证。"
+            "text": "Fire can kill your character. Try one log first and wait until the fire is out before collecting it.",
+            "zhText": "火焰可能导致角色死亡。先试一根原木，等火熄灭再收集。"
           }
         ]
       },
@@ -429,32 +373,20 @@
       "playerGuide": {
         "acquisition": [
           {
-            "text": "In early August 2026, a Steam moderator said buying Zirconite was the only option before mines were implemented.",
-            "zhText": "2026 年 8 月初，Steam 版主表示，当时矿洞尚未开放，只能通过购买获得锆矿。"
-          },
-          {
-            "text": "Player reports point to Meriam at City Hall. Check her offer for the price and availability in your game.",
-            "zhText": "玩家报告指向市政厅的 Meriam。请在游戏内确认她是否出售以及实际报价。"
+            "text": "Look for Meriam at City Hall. Players report she sells Zirconite, also called Zerkonite.",
+            "zhText": "去市政厅找玛丽阿姆（Meriam）。玩家反馈她出售锆矿，英文也写作 Zerkonite。"
           }
         ],
         "locations": [
           {
-            "text": "City Hall: look for Meriam, the seller named in player reports.",
-            "zhText": "市政厅：找玩家报告中提到的卖家 Meriam。"
-          },
-          {
-            "text": "A current mining or wild-ore route has not been verified.",
-            "zhText": "当前版本的采矿或野外获取路线尚未核实。"
+            "text": "When the mines were closed, a moderator confirmed that buying was the only option.",
+            "zhText": "矿洞尚未开放时，版主确认锆矿只能购买。"
           }
         ],
         "nextSteps": [
           {
-            "text": "Check the blueprint or building requirement first, then use the City Hall map link to continue to Meriam.",
-            "zhText": "先核对蓝图或建筑需求，再通过市政厅地图链接继续寻找 Meriam。"
-          },
-          {
-            "text": "Confirm the price and required quantity in your game before buying.",
-            "zhText": "购买前在游戏内确认报价和所需数量。"
+            "text": "Check the quantity on your blueprint, then compare it with the stock and price in her shop.",
+            "zhText": "先看蓝图需要几块，再核对商店里的库存和单价。"
           }
         ]
       },

@@ -29,17 +29,15 @@ const labels = {
     build: "Build",
     evidence: { official: "Official", "video-observed": "Video-observed", "community-confirmed": "Community-confirmed", "unverified-lead": "Single-source lead" },
     unknown: "Unknown remains unknown",
-    unknownCopy: "Prices, respawn timers, drop rates and controls are omitted when retained evidence cannot reproduce them.",
     map: "Find City Hall on the map",
     animal: "Open the chicken care guide",
     building: "Back to building and placement",
     crafting: "Open the crafting guide",
-    footer: "Current routes first; missing evidence stays visible",
     nav: ["Guides", "Database", "Map", "Problems", "Research", "Search", "Contribute"]
   },
   zh: {
     title: "The Ranchers 材料数据库：石头、原木、干草、木炭与锆矿",
-    description: "查询 The Ranchers 石头、原木、干草、木炭与锆矿的当前获取路线、证据来源和仍未验证的信息。",
+    description: "石头捡完去哪找，干草怎么喂鸡，木炭怎么烧，锆矿找谁买。查看获取方法和建造用量。",
     breadcrumb: "材料",
     heading: "The Ranchers 材料数据库",
     lead: "先选择你缺少的材料。每条答案都会区分当前可用路线、历史方法和仍未解决的供应缺口。",
@@ -49,12 +47,10 @@ const labels = {
     build: "版本",
     evidence: { official: "官方", "video-observed": "视频观测", "community-confirmed": "社区互证", "unverified-lead": "单一线索" },
     unknown: "不知道的内容保持未知",
-    unknownCopy: "没有可复现证据时，不发布价格、刷新时间、掉率或操作按键。",
     map: "在地图中查找市政厅",
     animal: "打开养鸡指南",
     building: "返回建造与放置指南（英文）",
     crafting: "打开制作指南",
-    footer: "优先给当前路线，缺失证据保持可见",
     nav: ["新手", "知识库", "地图", "问题", "搜索", "投稿"]
   }
 };
@@ -168,8 +164,7 @@ function render(locale) {
     <p class="lead">${l.lead}</p><div class="notice warning"><strong>${zh ? "当前版本边界：" : "Current-build boundary:"}</strong> ${l.currentNote}</div><p class="database-browse-note"><strong>${zh ? '独立材料词条：' : 'Standalone material entries:'}</strong> ${standaloneEntryPages.materials.map(id => { const material = data.materials.find(item => item.id === id); return `<a href="${prefix}/database/materials/${id}">${esc(zh ? material.zhName.replace(` ${material.name}`, '') : material.name)}</a>`; }).join(' · ')}</p>
     <nav class="toc" aria-label="${l.contents}"><strong>${l.contents}</strong><ul>${toc}</ul></nav>
 ${sections}
-    <p class="database-browse-note">${l.unknownCopy}</p>
-</article></main>${renderSiteFooter(locale, { en: l.footer, zh: l.footer })}<script src="/assets/js/main.js?v=20261003-r15" defer></script>
+</article></main>${renderSiteFooter(locale)}<script src="/assets/js/main.js?v=20261003-r15" defer></script>
 <script src="/assets/js/material-use-search.js?v=20261023-use2" defer></script></body></html>`;
 }
 

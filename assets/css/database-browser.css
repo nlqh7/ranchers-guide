@@ -192,3 +192,14 @@ html:lang(zh) :is(.database-page, .database-hub) :is(h1, h2, h3) { font-family: 
   .customization-profile-heading { display: block; }
   .customization-profile-heading code { display: block; max-width: none; text-align: left; margin-bottom: 10px; }
 }
+
+/* Standalone answers keep the first action close to the title. */
+.b2-entry-page.database-page .evidence-ledger { margin-top: 12px; border-top: 0; padding-top: 0; }
+.b2-entry-page.database-page .evidence-ledger .lead { color: var(--brown-900); font-size: 1.1rem; font-weight: 700; margin: 0 0 10px; }
+.b2-entry-page.database-page .evidence-ledger h2 { font-size: 1.32rem; margin: 1.55rem 0 .65rem; }
+.b2-entry-page.database-page .evidence-ledger .evidence-list li { margin-bottom: .55rem; }
+.b2-entry-page .material-needs { margin: 0; padding: 0; list-style: none; }
+.b2-entry-page .material-needs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; margin: 0; border-bottom: 1px solid var(--db-line); }
+.b2-entry-page .material-needs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.b2-entry-page .material-needs span { font-variant-numeric: tabular-nums; font-size: .94rem; padding: 6px 0; }
+.b2-entry-page .evidence-ledger details > summary { min-height: 44px; align-content: center; }
