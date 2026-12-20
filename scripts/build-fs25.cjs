@@ -444,7 +444,7 @@ const guides = [
   ['greenhouse-lettuce', 'Greenhouse lettuce', '温室生菜']
 ];
 function guideLinks(zh, current) {
-  const links = guides.filter(([slug]) => slug !== current).map(([slug, en, cn]) =>
+  const links = guides.filter(([slug]) => current ? slug !== current : !['farm-planner', 'crop-profit', 'crop-calendar'].includes(slug)).map(([slug, en, cn]) =>
     `<a href="/${zh ? 'zh/' : ''}games/fs25/${slug}/">${zh ? cn : en}</a>`);
   return `<nav class="gt-guide-links" aria-label="${zh ? '农场攻略' : 'Farm guides'}"><strong>${zh ? '农场攻略' : 'Farm guides'}</strong>${links.join('')}</nav>`;
 }
