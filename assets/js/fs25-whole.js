@@ -13,20 +13,62 @@
     const areas=order.map(k=>plan.fields[k].area);
     order.forEach((k,i)=>plan.fields[k].area=areas[(i+areas.length-plan.direction)%areas.length]);
   }
-  function forecast(plan,recipes,direction) {
+  // The comparison uses the same monthly ledger and unchanged land area.
+  function investment(plan) {
+    const months=plan.horizon*12;
+    const price=Number(plan.purchase), rent=Number(plan.lease);
+    if(!(price>0 && rent>0) || plan.resale>price) return null;
+    const saved=rent-plan.maintenance;
+    const owning=price+plan.maintenance*months-plan.resale;
+    const leasing=rent*months;
+    return {owning,leasing,advantage:leasing-owning,roi:(leasing-owning)/price*100,
+      payback:saved>0?Math.ceil(price/saved):null};
+  }
+  function recommend(input,recipes) {
+    const plan=annualPlan(input);
+    const keys=Object.keys(plan.fields);
+    const total=keys.reduce((n,k)=>n+plan.fields[k].area,0);
+    if(keys.length<2 || !total) return null;
+    const seen=new Map();
+    function evaluate(areas) {
+      const signature=areas.map(n=>n.toFixed(8)).join(',');
+      if(seen.has(signature)) return seen.get(signature);
+      const candidate=annualPlan(plan);
+      keys.forEach((k,i)=>candidate.fields[k].area=areas[i]);
+      const years=forecast(candidate,recipes,plan.direction,plan.horizon);
+      const result={areas:years[0].areas,net:years.reduce((n,y)=>n+y.operating,0),
+        gap:Math.max(0,...years.map(y=>-y.low)),stock:years.at(-1).stock};
+      seen.set(signature,result);
+      return result;
+    }
+    const order=(a,b)=>Math.round(a.gap*100)-Math.round(b.gap*100) ||
+      Math.round(b.net*100)-Math.round(a.net*100);
+    const current=evaluate(keys.map(k=>plan.fields[k].area));
+    evaluate(keys.map(()=>total/keys.length));
+    const leaders=keys.map(k=>({k,r:evaluate(keys.map(id=>id===k?total:0))}))
+      .sort((a,b)=>order(a.r,b.r)).slice(0,4);
+    for(let i=0;i<leaders.length;i++) for(let j=0;j<i;j++) {
+      for(const share of [0.25,0.5,0.75]) {
+        const first=total*share;
+        evaluate(keys.map(k=>k===leaders[i].k?first:k===leaders[j].k?total-first:0));
+      }
+    }
+    return {current,ranked:Array.from(seen.values()).sort(order)};
+  }
+  function forecast(plan,recipes,direction,horizon=3) {
     let next=annualPlan({...plan,direction});
     const years=[];
-    for(let i=0;i<3;i++) {
+    for(let i=0;i<horizon;i++) {
       const r=project(next,recipes);
-      years.push({balance:r.balance,low:r.low,operating:r.operating,storage:r.storage,
+      years.push({revenue:r.months.reduce((n,m)=>n+m.revenue,0),interest:r.interest,balance:r.balance,low:r.low,operating:r.operating,storage:r.storage,
         stock:Object.values(r.closing).reduce((a,b)=>a+b,0),debt:r.debt,
         areas:Object.fromEntries(Object.entries(next.fields).map(([k,f])=>[k,f.area]))});
-      if(i<2) next=roll(next,r,true);
+      if(i+1<horizon) next=roll(next,r,true);
     }
     return years;
   }
   function annualPlan(p) {
-    const plan={debt:0,draw:0,apr:0,term:12,extra:0,order:[],direction:0,...p};
+    const plan={maintenance:0,resale:0,horizon:3,priceChange:0,debt:0,draw:0,apr:0,term:12,extra:0,order:[],direction:0,...p};
     plan.fields=Object.fromEntries(Object.entries(p.fields).map(([k,f])=>
       [k,{opening:0,carry:0,sale:0,storage:0,...f}]));
     return plan;
@@ -39,6 +81,12 @@
     next.debt=r.debt;
     next.term=r.debt?Math.max(1,next.term-12):12;
     for(const [k,f] of Object.entries(next.fields)) f.opening=r.closing[k];
+    for(const f of Object.values(next.fields)) {
+      for(const k of Object.keys(f)) {
+        if(/^price(?:[1-9]|1[0-2])?$/.test(k) && f[k]!=='') f[k]*=1+next.priceChange/100;
+      }
+    }
+    next.resale=0;
     rotate(next);
     return next;
   }
@@ -51,7 +99,7 @@
     const installment=debt/term,closing={};
     const { start, cash, fixed, purchase, lease, rent, bills, fields, herds, lines } = plan;
     const upfront = fixed + (rent ? 0 : purchase) + Object.values(fields).reduce((n,f)=>n+f.area*f.cost,0);
-    const recurring = bills + (rent ? lease : 0);
+    const recurring = bills + (rent ? lease : plan.maintenance);
     let balance = cash + draw - upfront, low = balance, worst = start;
     const months=[], stock={}, queue={}, split={}, allocations={};
     const feeds=Object.values(herds);
@@ -129,7 +177,7 @@
     }
     return {operating:months.reduce((sum,m)=>sum+m.operating,0),storage:months.reduce((sum,m)=>sum+m.storage,0),debt,closing,interest:months.reduce((sum,m)=>sum+m.interest,0),months,split,allocations,low,worst,balance,change:balance-cash};
   }
-  if (typeof module!=='undefined') module.exports=Object.assign(project,{roll,annualPlan,forecast,saleOptions});
+  if (typeof module!=='undefined') module.exports=Object.assign(project,{roll,annualPlan,forecast,saleOptions,recommend,investment});
   if (typeof document==='undefined') return;
   const page=document.querySelector('[data-whole-farm]');
   if (!page) return;
@@ -235,8 +283,8 @@
   }
   function sync() {
     form.querySelectorAll('[data-option]').forEach(b=>b.setAttribute('aria-pressed',String(scope(b)[b.parentElement.dataset.choice])===b.dataset.option));
-    form.elements.purchase.disabled=plan.rent;
-    form.elements.lease.disabled=!plan.rent;
+    form.elements.purchase.required=!plan.rent;
+    form.elements.lease.required=plan.rent;
   }
   const short=n=>Intl.NumberFormat(zh?'zh-CN':'en-US',{notation:'compact',maximumFractionDigits:1}).format(n);
   function prices() {
@@ -324,6 +372,69 @@
     q('[data-range]').textContent=t('Low / high ','最低 / 最高 ')+short(Math.min(...values))+' / '+short(Math.max(...values));
     q('[data-annual]').textContent=t('Operating result ','经营净收益 ')+fmt(r.operating)+' · '+t('Storage ','仓储费 ')+fmt(r.storage);
   }
+  let suggestion;
+  function outlook() {
+    suggestion=null;
+    q('[data-options]').hidden=true;
+    const years=forecast(plan,cfg.lines,plan.direction,plan.horizon);
+    const period=plan.horizon+t(plan.horizon===1?' year':' years',' 年');
+    q('[data-period]').textContent=period;
+    const inv=investment(plan);
+    q('[data-invest-results]').hidden=!inv;
+    const note=q('[data-invest-note]');
+    if (!inv) {
+      note.textContent=plan.purchase>0 && plan.resale>plan.purchase?
+        t('Check resale value against the purchase price.','请核对残值是否高于买入价。'):
+        t('Enter a purchase price and a monthly lease quote to compare.','填入买入总价和每月租金即可对比。');
+    } else {
+      const diff=Math.round(inv.advantage*100)/100;
+      note.textContent=diff===0?t('Both options cost the same.','租买成本相同。'):
+        (diff>0?t('Buying saves ','买断节省 '):t('Leasing saves ','租用节省 '))+fmt(Math.abs(diff));
+      const amounts=[fmt(inv.owning),fmt(inv.leasing),fmt(inv.roi)+'%',
+        inv.payback===null?t('No payback','无法回本'):inv.payback+t(' months',' 个月')];
+      page.querySelectorAll('.invest-kpis strong').forEach((el,i)=>el.textContent=amounts[i]);
+    }
+    let cumulative=0;
+    const peak=Math.max(1,...years.map(y=>Math.abs(y.operating)));
+    q('[data-forecast]').innerHTML=years.map((year,i)=>{
+      cumulative+=year.operating;
+      const cells=[year.revenue,year.operating,cumulative,Math.max(0,-year.low),year.balance,year.debt];
+      return '<tr><th scope="row">'+(i+1)+'</th>'+cells.map((n,j)=>
+        '<td class="'+(n<0 || (j===3&&n>0)?'farm-loss':'')+'">'+fmt(n)+
+        (j===1?'<i class="net-bar" style="width:'+Math.abs(n)/peak*100+'%"></i>':'')+'</td>').join('')+'</tr>';
+    }).join('');
+    const gap=Math.max(0,...years.map(y=>-y.low));
+    q('[data-forecast-summary]').textContent=period+t(' net ','累计净收益 ')+fmt(cumulative)+
+      t(' · Peak funding gap ',' · 最大资金缺口 ')+fmt(gap);
+    const ready=Object.keys(plan.fields).length>=2 && Object.values(plan.fields).some(f=>f.area>0);
+    q('[data-suggest]').hidden=!ready;
+    q('[data-recommend-hint]').textContent=ready?
+      t('Same area and machinery. Lowest cash gap first, then highest cumulative net.','总面积和农机不变，优先减少资金缺口，再比较累计净收益。'):
+      t('Add two or more priced crops. A candidate may start at 0 ha.','请添加至少两种作物并填写售价，备选作物可先填 0 公顷。');
+  }
+  function suggest() {
+    const result=recommend(plan,cfg.lines);
+    if(!result) return;
+    const {ranked,current}=result;
+    suggestion=ranked[0];
+    const delta=suggestion.net-current.net;
+    const improvement=suggestion!==current;
+    const reason=!improvement?t('Keep your current areas.','建议保留当前面积分配。'):
+      (suggestion.gap<current.gap?t('Cash gap reduced by ','资金缺口减少 ')+fmt(current.gap-suggestion.gap)+' · ':'')+
+      t('Net change ','净收益变化 ')+(delta>0?'+':'')+fmt(delta);
+    q('[data-reason]').textContent=t('Compared ','已比较 ')+ranked.length+t(' plans. ',' 种方案。')+reason+(suggestion.gap>0?t(' · Still short ',' · 仍缺 ')+fmt(suggestion.gap):'');
+    const shown=[current,...ranked.filter(r=>r!==current).slice(0,3)];
+    q('[data-ranked]').classList.toggle('has-choice',improvement);
+    q('[data-ranked]').innerHTML=shown.map(r=>{
+      const label=r===current?t('Current','当前'):r===suggestion?t('First choice','首选'):t('Alternative','备选');
+      const areas=Object.entries(r.areas).filter(([,n])=>n>0).map(([k,n])=>cfg.fields[k].name+' '+fmt(n)+' ha').join(' / ');
+      return '<tr><th scope="row">'+label+' · '+areas+'</th><td>'+fmt(r.net)+'</td><td>'+fmt(r.gap)+'</td><td>'+fmt(r.stock)+'</td></tr>';
+    }).join('');
+    const headings=page.querySelectorAll('[data-options] thead th');
+    page.querySelectorAll('[data-ranked] td').forEach(td=>td.dataset.label=headings[td.cellIndex].textContent);
+    q('[data-apply]').hidden=!improvement;
+    q('[data-options]').hidden=false;
+  }
   function update() {
     prices();
     const valid=form.matches(':valid');
@@ -334,7 +445,7 @@
     const r=valid?project(plan,cfg.lines):null;
     compare(r);
     if (!valid) return;
-    chart(r);rotationResults();
+    chart(r);rotationResults();outlook();
     const cell=n=>'<td'+(n<0?' class="farm-loss"':'')+'>'+fmt(n)+'</td>';
     q('[data-loans]').hidden=!(plan.debt+plan.draw);
     q('[data-interest]').textContent=t('Interest ','利息 ')+fmt(r.interest)+t(' · Remaining debt ',' · 剩余本金 ')+fmt(r.debt);
@@ -387,6 +498,19 @@
   page.addEventListener('click',async e=>{
     const b=e.target.closest('button');
     if (!b) return;
+    if (b.dataset.columns) {
+      q('[data-annual-table]').dataset.annualTable=b.dataset.columns;
+      page.querySelectorAll('[data-columns]').forEach(el=>el.setAttribute('aria-pressed',el===b));
+      return;
+    }
+    if (b.hasAttribute('data-suggest')) return suggest();
+    if (b.hasAttribute('data-apply') && suggestion && form.reportValidity()) {
+      if(!saveSnapshot(t('Before recommendation','采用推荐前'))) return;
+      for (const [k,n] of Object.entries(suggestion.areas)) plan.fields[k].area=n;
+      render();
+      q('[data-recommend-hint]').textContent=t('Applied. Restore the previous areas from saved plans.','已采用，可从已存方案恢复。');
+      return;
+    }
     if (b.dataset.rotate) {
       const k=b.dataset.rotate;
       plan.order=plan.order.includes(k)?plan.order.filter(id=>id!==k):[...plan.order,k];
@@ -433,7 +557,7 @@
     const {option,add,key:id}=b.dataset;
     if (option!==undefined) {
       const k=b.parentElement.dataset.choice;
-      scope(b)[k]=k==='rent'?option==='true':k==='direction'?Number(option):option;
+      scope(b)[k]=k==='rent'?option==='true':(k==='direction'||k==='horizon')?Number(option):option;
       sync();update();
     } else if (add) {
       const c=cfg[add][id];
@@ -457,7 +581,7 @@
       if ((plan.cash!=='' || Object.keys(plan.fields).length || Object.keys(plan.lines).length || Object.keys(plan.herds).length) &&
           !await ask(t('Replace your plan with example values?','用示例替换当前规划？'))) return;
       plan={...annualPlan(base()),cash:40000,start:3,fixed:13000,bills:350,purchase:24000,lease:1200,
-        fields:{wheat:{opening:0,carry:0,sale:0,storage:0,area:2,yieldRate:cfg.fields.wheat.yieldRate,month:7,cost:800,price:400}},
+        fields:{canola:{opening:0,carry:0,sale:0,storage:0,area:0,yieldRate:cfg.fields.canola.yieldRate,month:7,cost:700,price:850},wheat:{opening:0,carry:0,sale:0,storage:0,area:2,yieldRate:cfg.fields.wheat.yieldRate,month:7,cost:800,price:400}},
         lines:{bread:{limit:10,price:1500,fee:9}},
         herds:{chickens:{heads:50,feed:'wheat',rate:5,price:500,other:30,sales:300}}};
       render();

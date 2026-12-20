@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FS25 全年农场规划 | Farming Simulator 25</title>
-  <meta name="description" content="把收成分给养殖、加工和出售，比较租买方案，查未来十二个月的资金缺口。">
+  <meta name="description" content="按面积和现金流推荐种植组合，比较农机租买回报，预测未来一至十年的收益和欠款。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/farm-planner/">
   <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/farm-planner/">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-trends">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-outlook">
 </head>
 <body>
   <header class="site-header">
@@ -24,10 +24,10 @@
     </nav>
   </header>
 
-  <main data-search-aliases="季节价格|仓储成本|轮作方案|经营收益走势图|农场方案对比|跨季库存|贷款还款模拟|全年农场规划|完整农场规划|现金流|农场规划器"><div class="container section gt-page farm whole" data-whole-farm>
+  <main data-search-aliases="种植方案推荐|农机投资回报|多年经营收益预测|季节价格|仓储成本|轮作方案|经营收益走势图|农场方案对比|跨季库存|贷款还款模拟|全年农场规划|完整农场规划|现金流|农场规划器"><div class="container section gt-page farm whole" data-whole-farm>
     <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a></nav>
     <h1>全年农场规划</h1>
-    <div class="plan-bar"><a hidden href="#cash-flow" data-jump>现金流 ↓</a><button type="button" data-demo>小麦示例</button><button type="button" data-reset>清空规划</button></div>
+    <div class="plan-bar"><a hidden href="#cash-flow" data-jump>现金流 ↓</a><button type="button" data-demo>农场示例</button><button type="button" data-reset>清空规划</button></div>
     <noscript>请启用 JavaScript 计算。</noscript>
     <details data-scenarios class="plan-box">
       <summary>保存与对比方案</summary>
@@ -43,6 +43,7 @@
       <label>土地、设施、牲畜<input name="fixed" type="number" required min="0" inputmode="decimal" step="any"></label><label>每月固定支出<input name="bills" type="number" required min="0" inputmode="decimal" step="any"></label></div>
       <h3>农机</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">买断</button><button type="button" data-option="true">租用</button></div>
       <div class="farm-inputs"><label>买入总价<input name="purchase" type="number" required min="0" inputmode="decimal" step="any"></label><label>每月租金<input name="lease" type="number" required min="0" inputmode="decimal" step="any"></label></div>
+      <div class="farm-inputs"><label>自购每月维护费<input name="maintenance" type="number" required min="0" inputmode="decimal" step="any"></label><label>预测期末残值<input name="resale" type="number" required min="0" inputmode="decimal" step="any"></label></div>
       <p><a href="/zh/games/fs25/machinery/">查看农机搭配</a></p>
       <details data-credit><summary>贷款还款模拟</summary>
       <div class="farm-inputs">
@@ -70,6 +71,12 @@
       <div class="farm-picks" data-modes data-choice="direction"><button type="button" data-option="0">连作</button><button type="button" data-option="1">顺轮</button><button type="button" data-option="-1">逆轮</button></div>
       <p>每年按顺序轮换面积，各作物单产、月价和单位成本不变。</p>
     </details>
+    <section class="plan-box outlook-controls">
+      <h2>经营预测</h2>
+      <div class="farm-picks" data-choice="horizon"><button type="button" data-option="1">1 年</button><button type="button" data-option="3">3 年</button><button type="button" data-option="5">5 年</button><button type="button" data-option="10">10 年</button></div>
+      <div class="farm-inputs"><label>作物售价年变化（%）<input name="priceChange" type="number" required min="-100" inputmode="decimal" max="100" step="any"></label></div>
+      <p>每年仅调整作物直卖价格，单产、成本和其他售价保持不变。</p>
+    </section>
     <button class="btn" type="submit">查看现金流</button>
     </form>
     <p hidden data-save-error>浏览器无法保存规划。</p>
@@ -83,6 +90,30 @@
         <div data-plot></div><div data-months></div>
         <p data-annual></p>
         <small>经营净收益不计一次性购置和借还款本息。种植费首月扣除。</small>
+      </section>
+      <section class="investment" data-invest>
+        <h3>农机投资回报 · <span data-period></span></h3>
+        <p data-invest-note></p>
+        <div data-invest-results>
+          <div class="invest-kpis"><div>买入减残值加维护<strong></strong></div><div>累计租金<strong></strong></div><div>相对租用回报率<strong></strong></div><div>不计残值回本期<strong></strong></div></div>
+          <small>残值仅用于租买对比，未计融资费用。</small>
+        </div>
+      </section>
+      <section class="forecast">
+        <h3>逐年经营预测</h3>
+        <p data-forecast-summary></p>
+        <div class="farm-picks outlook-switch"><button type="button" data-columns="income" aria-pressed="true">经营</button><button type="button" data-columns="cash" aria-pressed="false">现金与欠款</button></div>
+        <div class="plan-scroll" tabindex="0"><table data-annual-table="income"><thead><tr><th scope="col">年份</th><th scope="col">销售额</th><th scope="col">经营净收益</th><th scope="col">累计净收益</th><th scope="col">资金缺口</th><th scope="col">期末现金</th><th scope="col">欠款</th></tr></thead><tbody data-forecast></tbody></table></div>
+        <div class="recommendation">
+          <h3>种植方案推荐</h3>
+          <p data-recommend-hint></p>
+          <button type="button" class="btn" data-suggest>自动推荐种植方案</button>
+          <div data-options hidden>
+            <p data-reason aria-live="polite"></p>
+            <div class="plan-scroll"><table><thead><tr><th scope="col">首年分配</th><th scope="col">累计净收益</th><th scope="col">缺口</th><th scope="col">库存（升）</th></tr></thead><tbody data-ranked></tbody></table></div>
+            <button type="button" data-apply>保存当前方案并采用首选</button>
+          </div>
+        </div>
       </section>
       <section data-years><h3>三年经营净收益</h3><div class="plan-scroll"><table><thead></thead><tbody></tbody></table></div><p data-path></p></section>
       <p data-idle></p><p data-feed-total></p>
@@ -101,6 +132,6 @@
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
-  <script src="/assets/js/fs25-whole.js?v=20261220-trends" defer></script>
+  <script src="/assets/js/fs25-whole.js?v=20261220-outlook" defer></script>
 </body>
 </html>

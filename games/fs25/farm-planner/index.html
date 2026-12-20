@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FS25 Whole farm planner | Farming Simulator 25</title>
-  <meta name="description" content="Allocate harvests across animal feed, production and sales. Compare equipment costs and check cash before each payday.">
+  <meta name="description" content="Compare planting plans and equipment returns. Forecast up to ten years of farm earnings, debt and cash flow.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://theranchersguide.com/games/fs25/farm-planner/">
   <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/farm-planner/">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-trends">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-outlook">
 </head>
 <body>
   <header class="site-header">
@@ -27,7 +27,7 @@
     </nav>
   </header>
 
-  <main data-search-aliases="Seasonal prices|Storage cost|Crop rotation|Income chart|Loan simulator|Crop storage|Compare farms|Whole farm planner|Farm planner|Monthly cash flow"><div class="container section gt-page farm whole" data-whole-farm>
+  <main data-search-aliases="Planting recommendation|Equipment ROI|Farm profit forecast|Seasonal prices|Storage cost|Crop rotation|Income chart|Loan simulator|Crop storage|Compare farms|Whole farm planner|Farm planner|Monthly cash flow"><div class="container section gt-page farm whole" data-whole-farm>
     <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a></nav>
     <h1>Whole farm planner</h1>
     <div class="plan-bar"><a hidden href="#cash-flow" data-jump>Cash flow ↓</a><button type="button" data-demo>Example</button><button type="button" data-reset>Clear plan</button></div>
@@ -46,6 +46,7 @@
       <label>Land, buildings, animals<input name="fixed" type="number" required min="0" inputmode="decimal" step="any"></label><label>Fixed costs / month<input name="bills" type="number" required min="0" inputmode="decimal" step="any"></label></div>
       <h3>Equipment</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">Buy</button><button type="button" data-option="true">Lease</button></div>
       <div class="farm-inputs"><label>Purchase total<input name="purchase" type="number" required min="0" inputmode="decimal" step="any"></label><label>Monthly lease<input name="lease" type="number" required min="0" inputmode="decimal" step="any"></label></div>
+      <div class="farm-inputs"><label>Monthly upkeep if owned<input name="maintenance" type="number" required min="0" inputmode="decimal" step="any"></label><label>End resale estimate<input name="resale" type="number" required min="0" inputmode="decimal" step="any"></label></div>
       <p><a href="/games/fs25/machinery/">Compare equipment</a></p>
       <details data-credit><summary>Loan simulator</summary>
       <div class="farm-inputs">
@@ -73,6 +74,12 @@
       <div class="farm-picks" data-modes data-choice="direction"><button type="button" data-option="0">Repeat</button><button type="button" data-option="1">Forward</button><button type="button" data-option="-1">Reverse</button></div>
       <p>Land moves between crops each year. Prices, costs and yield per hectare stay fixed.</p>
     </details>
+    <section class="plan-box outlook-controls">
+      <h2>Farm outlook</h2>
+      <div class="farm-picks" data-choice="horizon"><button type="button" data-option="1">1 year</button><button type="button" data-option="3">3 years</button><button type="button" data-option="5">5 years</button><button type="button" data-option="10">10 years</button></div>
+      <div class="farm-inputs"><label>Annual change in crop prices (%)<input name="priceChange" type="number" required min="-100" inputmode="decimal" max="100" step="any"></label></div>
+      <p>Only raw crop prices change each year. Costs, yields and other prices stay fixed.</p>
+    </section>
     <button class="btn" type="submit">View cash flow</button>
     </form>
     <p hidden data-save-error>Browser storage unavailable.</p>
@@ -86,6 +93,30 @@
         <div data-plot></div><div data-months></div>
         <p data-annual></p>
         <small>Operating net excludes capital purchases and financing. Field inputs are paid in month one.</small>
+      </section>
+      <section class="investment" data-invest>
+        <h3>Equipment return · <span data-period></span></h3>
+        <p data-invest-note></p>
+        <div data-invest-results>
+          <div class="invest-kpis"><div>Buy less resale + upkeep<strong></strong></div><div>Lease payments<strong></strong></div><div>Return vs leasing<strong></strong></div><div>Payback before resale<strong></strong></div></div>
+          <small>Resale affects this comparison only. Financing is separate.</small>
+        </div>
+      </section>
+      <section class="forecast">
+        <h3>Yearly outlook</h3>
+        <p data-forecast-summary></p>
+        <div class="farm-picks outlook-switch"><button type="button" data-columns="income" aria-pressed="true">Income</button><button type="button" data-columns="cash" aria-pressed="false">Cash and debt</button></div>
+        <div class="plan-scroll" tabindex="0"><table data-annual-table="income"><thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">Operating net</th><th scope="col">Cumulative net</th><th scope="col">Cash gap</th><th scope="col">Closing cash</th><th scope="col">Debt</th></tr></thead><tbody data-forecast></tbody></table></div>
+        <div class="recommendation">
+          <h3>Planting recommendation</h3>
+          <p data-recommend-hint></p>
+          <button type="button" class="btn" data-suggest>Compare planting plans</button>
+          <div data-options hidden>
+            <p data-reason aria-live="polite"></p>
+            <div class="plan-scroll"><table><thead><tr><th scope="col">First-year area</th><th scope="col">Total net</th><th scope="col">Cash gap</th><th scope="col">Stock (L)</th></tr></thead><tbody data-ranked></tbody></table></div>
+            <button type="button" data-apply>Save current plan and apply first choice</button>
+          </div>
+        </div>
       </section>
       <section data-years><h3>Three-year operating net</h3><div class="plan-scroll"><table><thead></thead><tbody></tbody></table></div><p data-path></p></section>
       <p data-idle></p><p data-feed-total></p>
@@ -104,6 +135,6 @@
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
-  <script src="/assets/js/fs25-whole.js?v=20261220-trends" defer></script>
+  <script src="/assets/js/fs25-whole.js?v=20261220-outlook" defer></script>
 </body>
 </html>

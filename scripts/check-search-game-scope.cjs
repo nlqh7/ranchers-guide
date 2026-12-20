@@ -73,8 +73,8 @@ async function pageController(lang) {
   const docs = Array.from({ length: 200 }, (_, i) => ({ title: 'Bread guide', url: '/guides/bread-' + i, type: 'Guide', description: 'bread', sections: [] }));
   const fs25Url = (lang === 'en' ? '' : '/zh') + '/games/fs25/tools/production-planner/';
   docs.push({ title: 'FS25 Bread planner', url: fs25Url, type: 'FS25 tool', description: 'bread', sections: [] });
-  const previousCacheKey = lang === 'en' ? 'ranchers-search-index-v71' : 'ranchers-search-index-zh-v57';
-  const freshCacheKey = lang === 'en' ? 'ranchers-search-index-v72' : 'ranchers-search-index-zh-v58';
+  const previousCacheKey = lang === 'en' ? 'ranchers-search-index-v72' : 'ranchers-search-index-zh-v58';
+  const freshCacheKey = lang === 'en' ? 'ranchers-search-index-v73' : 'ranchers-search-index-zh-v59';
   const staleUrl = (lang === 'en' ? '' : '/zh') + '/games/fs25/tools/stale-planner/';
   const staleIndex = docs.map(doc => ({ ...doc, title: 'STALE CACHED INDEX', url: staleUrl }));
   const cacheStore = { [previousCacheKey]: JSON.stringify(staleIndex) };

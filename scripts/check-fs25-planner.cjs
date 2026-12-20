@@ -277,3 +277,30 @@ assert.equal(rotation.fields.wheat.area,2);
 assert.equal(forward.reduce((n,y)=>n+y.operating,0),68831);
 assert.equal(projectFarm({...seasonal,draw:5000,apr:12},cfg.lines).operating,stored.operating);
 console.log('PASS: seasonal overrides, month-end fees, operating net and three rotation paths.');
+
+const trialFarm={...plan,cash:50000,maintenance:200,resale:6000,horizon:5,
+  fields:{...plan.fields,canola:{area:0,month:7,yieldRate:11600,price:850,cost:700}}};
+assert.deepEqual(projectFarm.investment(trialFarm),{owning:30000,leasing:72000,advantage:42000,roi:175,payback:24});
+assert.equal(projectFarm.investment({...trialFarm,maintenance:1300}).payback,null);
+assert.equal(projectFarm.investment({...trialFarm,resale:30000}),null);
+assert.equal(projectFarm({...trialFarm,rent:true},cfg.lines).balance,projectFarm({...trialFarm,rent:true,maintenance:0},cfg.lines).balance);
+const rec=projectFarm.recommend(trialFarm,cfg.lines);
+assert.equal(rec.current.net,56800);
+assert.equal(rec.ranked[0].net,74800);
+assert.equal(rec.ranked[0].areas.canola,2);
+for(const item of rec.ranked) assert.equal(Object.values(item.areas).reduce((n,a)=>n+a,0),2);
+assert.equal(trialFarm.fields.wheat.area,2);
+assert.equal(projectFarm.recommend(plan,cfg.lines),null);
+const scarce={...trialFarm,cash:3000,purchase:0,fixed:0,bills:0,lines:{},herds:{},fields:{
+  wheat:{area:2,yieldRate:1000,month:6,cost:100,price:300},
+  canola:{area:0,yieldRate:1000,month:6,cost:5000,price:20000}},maintenance:0,horizon:1};
+const risk=projectFarm.recommend(scarce,cfg.lines);
+assert.equal(risk.ranked[0].gap,0);
+assert(risk.ranked.some(r=>r.net>risk.ranked[0].net && r.gap>0));
+const decade=projectFarm.forecast({...trialFarm,priceChange:10},cfg.lines,0,10);
+assert.equal(decade.length,10);
+assert.equal(decade[0].operating,11360);
+assert(Math.abs(decade[1].operating-11984)<1e-6);
+assert(Math.abs(decade[9].operating-(5120+6240*1.1**9))<1e-5);
+assert.equal(trialFarm.fields.wheat.price,400);
+console.log('PASS: bounded planting search, cash-gap priority, equipment ROI and 10-year compounding.');

@@ -26,11 +26,11 @@ module.exports=function wholeFarm(zh) {
       <p>${tip} <a href="${root+url}/">${link}</a></p></section>`;
   const heads=labels=>'<thead><tr>'+labels.split('|').map(l=>'<th scope="col">'+l+'</th>').join('')+'</tr></thead>';
   const heading=t('Whole farm planner','全年农场规划');
-  const desc=t('Allocate harvests across animal feed, production and sales. Compare equipment costs and check cash before each payday.','把收成分给养殖、加工和出售，比较租买方案，查未来十二个月的资金缺口。');
+  const desc=t('Compare planting plans and equipment returns. Forecast up to ten years of farm earnings, debt and cash flow.','按面积和现金流推荐种植组合，比较农机租买回报，预测未来一至十年的收益和欠款。');
   return {title:'FS25 '+heading+' | Farming Simulator 25',desc,main:`  <main><div class="container section gt-page farm whole" data-whole-farm>
     <nav class="breadcrumb"><a href="${root}">Farming Simulator 25</a></nav>
     <h1>${heading}</h1>
-    <div class="plan-bar"><a hidden href="#cash-flow" data-jump>${t("Cash flow ↓","现金流 ↓")}</a><button type="button" data-demo>${t('Example','小麦示例')}</button><button type="button" data-reset>${t('Clear plan','清空规划')}</button></div>
+    <div class="plan-bar"><a hidden href="#cash-flow" data-jump>${t("Cash flow ↓","现金流 ↓")}</a><button type="button" data-demo>${t('Example','农场示例')}</button><button type="button" data-reset>${t('Clear plan','清空规划')}</button></div>
     <noscript>${t('Enable JavaScript for calculations.','请启用 JavaScript 计算。')}</noscript>
     <details data-scenarios class="plan-box">
       <summary>${t('Save and compare farms','保存与对比方案')}</summary>
@@ -46,6 +46,7 @@ module.exports=function wholeFarm(zh) {
       ${field('fixed',t('Land, buildings, animals','土地、设施、牲畜'))}${field('bills',t('Fixed costs / month','每月固定支出'))}</div>
       <h3>${t('Equipment','农机')}</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">${t('Buy','买断')}</button><button type="button" data-option="true">${t('Lease','租用')}</button></div>
       <div class="farm-inputs">${field('purchase',t('Purchase total','买入总价'))}${field('lease',t('Monthly lease','每月租金'))}</div>
+      <div class="farm-inputs">${field('maintenance',t('Monthly upkeep if owned','自购每月维护费'))}${field('resale',t('End resale estimate','预测期末残值'))}</div>
       <p><a href="${root}machinery/">${t('Compare equipment','查看农机搭配')}</a></p>
       <details data-credit><summary>${t('Loan simulator','贷款还款模拟')}</summary>
       <div class="farm-inputs">
@@ -64,6 +65,12 @@ module.exports=function wholeFarm(zh) {
       <div class="farm-picks" data-modes data-choice="direction"><button type="button" data-option="0">${t('Repeat','连作')}</button><button type="button" data-option="1">${t('Forward','顺轮')}</button><button type="button" data-option="-1">${t('Reverse','逆轮')}</button></div>
       <p>${t('Land moves between crops each year. Prices, costs and yield per hectare stay fixed.','每年按顺序轮换面积，各作物单产、月价和单位成本不变。')}</p>
     </details>
+    <section class="plan-box outlook-controls">
+      <h2>${t('Farm outlook','经营预测')}</h2>
+      <div class="farm-picks" data-choice="horizon">${[1,3,5,10].map(n=>`<button type="button" data-option="${n}">${n}${t(n===1?' year':' years',' 年')}</button>`).join('')}</div>
+      <div class="farm-inputs">${field('priceChange',t('Annual change in crop prices (%)','作物售价年变化（%）'),-100,'max="100" step="any"')}</div>
+      <p>${t('Only raw crop prices change each year. Costs, yields and other prices stay fixed.','每年仅调整作物直卖价格，单产、成本和其他售价保持不变。')}</p>
+    </section>
     <button class="btn" type="submit">${t('View cash flow','查看现金流')}</button>
     </form>
     <p hidden data-save-error>${t('Browser storage unavailable.','浏览器无法保存规划。')}</p>
@@ -77,6 +84,30 @@ module.exports=function wholeFarm(zh) {
         <div data-plot></div><div data-months></div>
         <p data-annual></p>
         <small>${t('Operating net excludes capital purchases and financing. Field inputs are paid in month one.','经营净收益不计一次性购置和借还款本息。种植费首月扣除。')}</small>
+      </section>
+      <section class="investment" data-invest>
+        <h3>${t('Equipment return','农机投资回报')} · <span data-period></span></h3>
+        <p data-invest-note></p>
+        <div data-invest-results>
+          <div class="invest-kpis">${t('Buy less resale + upkeep|Lease payments|Return vs leasing|Payback before resale','买入减残值加维护|累计租金|相对租用回报率|不计残值回本期').split('|').map(l=>`<div>${l}<strong></strong></div>`).join('')}</div>
+          <small>${t('Resale affects this comparison only. Financing is separate.','残值仅用于租买对比，未计融资费用。')}</small>
+        </div>
+      </section>
+      <section class="forecast">
+        <h3>${t('Yearly outlook','逐年经营预测')}</h3>
+        <p data-forecast-summary></p>
+        <div class="farm-picks outlook-switch"><button type="button" data-columns="income" aria-pressed="true">${t('Income','经营')}</button><button type="button" data-columns="cash" aria-pressed="false">${t('Cash and debt','现金与欠款')}</button></div>
+        <div class="plan-scroll" tabindex="0"><table data-annual-table="income">${heads(t('Year|Sales|Operating net|Cumulative net|Cash gap|Closing cash|Debt','年份|销售额|经营净收益|累计净收益|资金缺口|期末现金|欠款'))}<tbody data-forecast></tbody></table></div>
+        <div class="recommendation">
+          <h3>${t('Planting recommendation','种植方案推荐')}</h3>
+          <p data-recommend-hint></p>
+          <button type="button" class="btn" data-suggest>${t('Compare planting plans','自动推荐种植方案')}</button>
+          <div data-options hidden>
+            <p data-reason aria-live="polite"></p>
+            <div class="plan-scroll"><table>${heads(t('First-year area|Total net|Cash gap|Stock (L)','首年分配|累计净收益|缺口|库存（升）'))}<tbody data-ranked></tbody></table></div>
+            <button type="button" data-apply>${t('Save current plan and apply first choice','保存当前方案并采用首选')}</button>
+          </div>
+        </div>
       </section>
       <section data-years><h3>${t('Three-year operating net','三年经营净收益')}</h3><div class="plan-scroll"><table><thead></thead><tbody></tbody></table></div><p data-path></p></section>
       <p data-idle></p><p data-feed-total></p>

@@ -459,3 +459,37 @@
 .whole [data-plot] i.picked{width:13px;height:13px;box-shadow:0 0 0 2px ivory,0 0 0 3px #9d9368}
 .whole [data-years] tbody tr:nth-child(4){font-weight:bold;border-top:2px solid #ae996e}
 .whole [data-years] th{white-space:normal}
+
+.whole .investment,.whole .forecast{margin-top:24px;padding-block:14px;border-top:1px solid #dac8a7}
+.whole .investment h3,.whole .forecast h3{font-size:1.3rem;margin:0}
+.whole .invest-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-block:14px;font-size:.88rem}
+.whole .invest-kpis strong{display:block;color:#365b2b;font-size:1.15rem}
+.whole .net-bar{background:currentColor;color:#58814b;border-radius:3px;height:4px;margin-top:4px;display:block}
+.whole .farm-loss .net-bar{color:inherit}
+.whole .recommendation{margin-top:20px;padding:16px;border-radius:12px;background:#f3ecd9}
+.whole .recommendation .btn{margin:0}
+.whole [data-options] button{margin-top:12px}
+.whole [data-ranked] th{white-space:normal;min-width:135px}
+.whole [data-ranked].has-choice tr:nth-child(2) td{font-weight:bold}
+.whole .outlook-controls .farm-picks{display:flex;flex-wrap:wrap}
+@media(max-width:660px){
+ .whole .invest-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .whole .invest-kpis strong{overflow-wrap:anywhere}
+ .whole .recommendation{padding:10px}
+ .whole .outlook-controls .farm-picks button{padding:6px 9px}
+}
+
+.whole .outlook-switch{display:none}
+.whole .investment,.whole .forecast,.whole .recommendation{scroll-margin-top:92px}
+@media(max-width:760px){
+ .whole .outlook-switch{display:flex}
+ .whole [data-annual-table=income] tr > :nth-child(n+5),.whole [data-annual-table=cash] tr > :nth-child(n+2):nth-child(-n+4){display:none}
+ .whole [data-annual-table] th{white-space:normal}
+ .whole [data-options] table,.whole [data-ranked]{display:block}
+ .whole [data-options] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .whole [data-ranked] tr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;border-top:1px solid #dac8a7;padding:10px 4px}
+ .whole [data-ranked] th:first-child,.whole [data-ranked] td{position:static;text-align:left;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;background:none}
+ .whole [data-ranked] th:first-child{grid-column:1/-1}
+ .whole [data-ranked] td::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:400;color:#795739}
+ .whole [data-ranked].has-choice tr:nth-child(2){background:#e3ebd7;color:#33552c}
+}
