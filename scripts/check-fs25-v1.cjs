@@ -91,7 +91,7 @@ if (publicCandidate) {
       }
       assert(search.searchDocuments(docs, zh ? '大豆几月卖' : 'when to sell soybeans', 1)[0]?.url === cropRoute + '#crop-soybeans', 'Soybean deep link');
 
-      for (const [term, slug] of Object.entries(zh ? {'牲畜盈利':'livestock-profit','生产链利润':'production-profit','开局预算':'starting-budget','作物利润':'crop-profit','农机选择':'machinery','畜牧养殖':'livestock','面包':'bread','菜籽油':'oil-mill','温室生菜':'greenhouse-lettuce'} : {'livestock profit':'livestock-profit','production chain profit':'production-profit','starting budget':'starting-budget','crop profit':'crop-profit','machinery':'machinery','livestock':'livestock','bread':'bread','oil mill':'oil-mill','lettuce':'greenhouse-lettuce'})) {
+      for (const [term, slug] of Object.entries(zh ? {'农场规划器':'farm-planner','牲畜盈利':'livestock-profit','生产链利润':'production-profit','开局预算':'starting-budget','作物利润':'crop-profit','农机选择':'machinery','畜牧养殖':'livestock','面包':'bread','菜籽油':'oil-mill','温室生菜':'greenhouse-lettuce'} : {'farm planner':'farm-planner','livestock profit':'livestock-profit','production chain profit':'production-profit','starting budget':'starting-budget','crop profit':'crop-profit','machinery':'machinery','livestock':'livestock','bread':'bread','oil mill':'oil-mill','lettuce':'greenhouse-lettuce'})) {
         const route = (zh ? '/zh' : '') + '/games/fs25/' + slug + '/';
         assert(search.searchDocuments(docs, term, 1)[0]?.url === route, term + ' must open its own guide');
         const html = read(route.slice(1) + 'index.html');

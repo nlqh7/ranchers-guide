@@ -431,6 +431,7 @@ ${rows}
 }
 
 const guides = [
+  ['farm-planner','Farm planner','全年农场规划'],
   ['crop-profit','Crop profit','作物利润'],
   ['machinery','Machinery','农机选择'],
   ['livestock','Livestock','畜牧饲料'],
@@ -504,9 +505,11 @@ function guidePage(zh, slug) {
   const hub = fs.readFileSync(path.join(root, prefix.slice(1), 'games/fs25/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const lettuce = slug === 'greenhouse-lettuce';
   const calendar = slug === 'crop-calendar';
-  const farm = ['crop-profit','machinery','livestock','livestock-profit','production-profit','starting-budget'].includes(slug);
-  const {title, desc, main} = farm ? require('./render-fs25-farm.cjs')(slug,zh) : calendar ? cropCalendar(zh) : lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
+  const whole = slug==='farm-planner';
+  const farm = whole || ['crop-profit','machinery','livestock','livestock-profit','production-profit','starting-budget'].includes(slug);
+  const {title, desc, main} = whole ? require('./render-fs25-whole.cjs')(zh) : farm ? require('./render-fs25-farm.cjs')(slug,zh) : calendar ? cropCalendar(zh) : lettuce ? greenhouseGuide(zh) : millGuide(zh, slug);
   const aliases = {
+    'farm-planner': zh ? '全年农场规划|完整农场规划|现金流|农场规划器' : 'Whole farm planner|Farm planner|Monthly cash flow',
     'livestock-profit': zh ? '牲畜盈利|牲畜盈利对比|养殖收益|养鸡利润' : 'Livestock profit|Animal income|Animal profitability',
     'production-profit': zh ? '生产链利润|加工收益|加工利润' : 'Production chain profit|Processing margin|Production profit',
     'starting-budget': zh ? '农场开局预算|开局资金|开局预算' : 'Starting budget|Starting farm budget|Startup costs',
@@ -518,8 +521,8 @@ function guidePage(zh, slug) {
     'oil-mill': zh ? '油厂|油坊|菜籽油|菜籽油厂' : 'Oil mill|Canola oil|Canola oil mill|Canola vs oil',
     'greenhouse-lettuce': zh ? '温室生菜|生菜|温室生菜产量表' : 'Lettuce|Greenhouse lettuce|Lettuce production chain'
   };
-  const script = farm ? "fs25-farm.js?v=20261219-income" : calendar ? 'fs25-calendar.js?v=20261219' : lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
-  return hub.replace(/game-tools[.]css[?]v=[^"]+/, farm ? 'game-tools.css?v=20261219-income' : calendar ? 'game-tools.css?v=20261219-calendar' : 'game-tools.css?v=20261219-guides')
+  const script = whole ? 'fs25-whole.js?v=20261220' : farm ? "fs25-farm.js?v=20261219-income" : calendar ? 'fs25-calendar.js?v=20261219' : lettuce ? 'fs25-lettuce.js?v=20261218' : 'fs25-mills.js?v=20261219';
+  return hub.replace(/game-tools[.]css[?]v=[^"]+/, whole ? 'game-tools.css?v=20261220-plan' : farm ? 'game-tools.css?v=20261219-income' : calendar ? 'game-tools.css?v=20261219-calendar' : 'game-tools.css?v=20261219-guides')
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
     .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="' + desc + '">')
     .replaceAll('theranchersguide.com/games/fs25/"', 'theranchersguide.com' + route + '"')

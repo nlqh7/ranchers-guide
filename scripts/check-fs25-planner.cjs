@@ -177,3 +177,33 @@ const start = {cash:100000,land:50000,supplies:5000,monthly:1000,wait:5,reserve:
 assert.deepEqual(farm('starting-budget',start),[30000,-15000,22000,78000]);
 assert.deepEqual(farm('starting-budget',{...start,cash:50000}),[0,-65000,-28000,78000]);
 console.log('PASS: herd income, raw opportunity cost and first-sale budget.');
+
+const projectFarm=require('../assets/js/fs25-whole.js');
+const planHTML=require('./render-fs25-whole.cjs')(false).main;
+const cfg=JSON.parse(planHTML.match(/data-catalog>(.*?)<\/script>/)[1]);
+assert.equal(Object.keys(cfg.fields).length,24);
+for(const h of Object.values(cfg.herds)) assert(h.feeds.every(k=>cfg.fields[k]));
+const plan={cash:40000,start:3,fixed:13000,bills:350,purchase:24000,lease:1200,rent:false,
+  fields:{wheat:{area:2,yieldRate:17800,month:7,cost:800,price:400}},
+  lines:{bread:{limit:10,price:1500,fee:9}},
+  herds:{chickens:{heads:50,feed:'wheat',rate:5,price:500,other:30,sales:300}}};
+const year=projectFarm(plan,cfg.lines);
+assert.deepEqual(year.split.wheat,{harvest:35600,feed:2000,used:18000,sold:15600});
+assert.equal(year.months[3].bought,250);
+assert.equal(year.months[4].bought,0);
+assert.equal(year.months[4].processed,1350);
+assert.equal(year.months[11].month,2);
+assert.equal(year.balance,16260);
+assert.equal(projectFarm({...plan,rent:true},cfg.lines).balance,25860);
+const tight=projectFarm({...plan,cash:39000},cfg.lines);
+assert(tight.low<0 && tight.balance>0);
+const mixed=projectFarm({...plan,lines:{...plan.lines,flour:{limit:500,price:1000,fee:1}}},cfg.lines);
+assert.deepEqual(mixed.split.wheat,{harvest:35600,feed:2000,used:33600,sold:0});
+assert.equal(mixed.allocations.flour,3120);
+const small=projectFarm({...plan,fields:{wheat:{...plan.fields.wheat,yieldRate:125}}},cfg.lines);
+assert.equal(small.split.wheat.used,0);
+assert.equal(small.months.reduce((s,r)=>s+r.bought,0),2750);
+for (const result of [year,tight,mixed,small]) {
+  assert.equal(result.months.reduce((s,r)=>s+r.raw+r.processed+r.animals-r.costs,0),result.change);
+}
+console.log('PASS: 12-month allocation, shared crops, feed shortfalls, machinery and cash minima.');

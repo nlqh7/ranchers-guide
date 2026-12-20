@@ -389,3 +389,23 @@
 
 .farm dd.farm-loss{color:#a03421}
 @media(max-width:660px){.farm[data-farm="livestock-profit"] .farm-picks{grid-template-columns:repeat(3,minmax(0,1fr))}.farm[data-farm="livestock-profit"] .farm-picks button{padding-inline:4px}}
+
+.whole.container{max-width:1080px}
+.whole :is(.plan-bar,.plan-heading){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.whole .plan-columns{display:grid;grid-template-columns: 2fr 3fr;gap:16px;align-items:start;margin-top:18px}
+.whole .plan-box{padding:16px;border:1px solid #decdad;background:#f8f0e1;border-radius:12px;margin-bottom:14px}
+.whole .plan-box h2{margin-top:0}
+.whole .plan-box h3{margin:14px 0 10px}
+.whole .plan-box p{font-size:.9rem;margin:8px 0 0}
+.whole .plan-box input:disabled,.whole button:disabled{opacity:.55;cursor:default}
+.whole .plan-box [data-id]{border-top:1px solid #dac8a7;padding-block:8px}
+.whole summary{cursor:pointer;color:#386132;font-weight:700;padding:12px 0;min-height:44px}
+.whole .farm-inputs{margin-top:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.whole .farm-picks{max-height:none}
+.whole [data-report]{scroll-margin-top:100px}
+.whole .plan-scroll{overflow:auto;margin-top:18px}
+.whole caption{text-align:left;font-weight:bold;padding-bottom:8px}
+.whole .plan-scroll :is(td,th){white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.whole .plan-scroll th:first-child{position:sticky;left:0;background:#f5ebd6;text-align:left}
+.whole .farm-loss{color:#a03421;font-weight:bold}
+@media(max-width:850px){.whole .plan-columns{grid-template-columns:1fr;gap:0}}

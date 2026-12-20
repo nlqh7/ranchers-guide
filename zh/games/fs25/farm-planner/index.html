@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS25 全年农场规划 | Farming Simulator 25</title>
+  <meta name="description" content="把收成分给养殖、加工和出售，比较租买方案，查未来十二个月的资金缺口。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://theranchersguide.com/zh/games/fs25/farm-planner/">
+  <link rel="alternate" hreflang="en" href="https://theranchersguide.com/games/fs25/farm-planner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com/zh/games/fs25/farm-planner/">
+  <link rel="alternate" hreflang="x-default" href="https://theranchersguide.com/games/fs25/farm-planner/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-plan">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="主导航">
+      <a class="logo" href="/zh/"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="展开导航">☰</button>
+      <ul class="nav-links"><li><a href="/zh/games/">游戏目录</a></li><li><a href="/zh/games/fs25/">FS25 专区</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li><li><a href="/zh/search?game=fs25">搜索 FS25</a></li></ul>
+    </nav>
+  </header>
+
+  <main data-search-aliases="全年农场规划|完整农场规划|现金流|农场规划器"><div class="container section gt-page farm whole" data-whole-farm>
+    <nav class="breadcrumb"><a href="/zh/games/fs25/">Farming Simulator 25</a></nav>
+    <h1>全年农场规划</h1>
+    <div class="plan-bar"><a hidden href="#cash-flow" data-jump>现金流 ↓</a><button type="button" data-demo>小麦示例</button><button type="button" data-reset>清空规划</button></div>
+    <noscript>请启用 JavaScript 计算。</noscript>
+    <form>
+    <div class="plan-columns">
+      <section class="plan-box"><h2>起始资金</h2><div class="farm-inputs">
+      <label>可用现金<input name="cash" type="number" required min="0" inputmode="decimal" step="any"></label><label>起始月份（1–12）<input name="start" type="number" required min="1" inputmode="decimal" max="12" step="1"></label>
+      <label>土地、设施、牲畜<input name="fixed" type="number" required min="0" inputmode="decimal" step="any"></label><label>每月固定支出<input name="bills" type="number" required min="0" inputmode="decimal" step="any"></label></div>
+      <h3>农机</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">买断</button><button type="button" data-option="true">租用</button></div>
+      <div class="farm-inputs"><label>买入总价<input name="purchase" type="number" required min="0" inputmode="decimal" step="any"></label><label>每月租金<input name="lease" type="number" required min="0" inputmode="decimal" step="any"></label></div>
+      <p><a href="/zh/games/fs25/machinery/">查看农机搭配</a></p></section>
+      <div><section class="plan-box">
+      <h2>种植</h2><div data-group="fields"></div>
+      <details><summary>添加作物</summary><div class="farm-picks"><button type="button" data-add="fields" data-key="wheat">小麦</button><button type="button" data-add="fields" data-key="barley">大麦</button><button type="button" data-add="fields" data-key="canola">油菜籽</button><button type="button" data-add="fields" data-key="oat">燕麦</button><button type="button" data-add="fields" data-key="corn">玉米（籽粒）</button><button type="button" data-add="fields" data-key="sunflowers">向日葵</button><button type="button" data-add="fields" data-key="soybeans">大豆</button><button type="button" data-add="fields" data-key="sorghum">高粱</button><button type="button" data-add="fields" data-key="rice">水稻</button><button type="button" data-add="fields" data-key="long-grain-rice">长粒稻</button><button type="button" data-add="fields" data-key="potatoes">马铃薯</button><button type="button" data-add="fields" data-key="sugar-beet">甜菜</button><button type="button" data-add="fields" data-key="sugarcane">甘蔗</button><button type="button" data-add="fields" data-key="cotton">棉花</button><button type="button" data-add="fields" data-key="carrots">胡萝卜</button><button type="button" data-add="fields" data-key="parsnips">欧防风</button><button type="button" data-add="fields" data-key="red-beet">红甜菜</button><button type="button" data-add="fields" data-key="green-beans">四季豆</button><button type="button" data-add="fields" data-key="peas">豌豆</button><button type="button" data-add="fields" data-key="spinach">菠菜</button><button type="button" data-add="fields" data-key="grapes">葡萄</button><button type="button" data-add="fields" data-key="olives">橄榄</button><button type="button" data-add="fields" data-key="grass">牧草</button><button type="button" data-add="fields" data-key="poplar">杨树</button></div></details>
+      <p>同种作物合计一季，种植费期初扣除。 <a href="/zh/games/fs25/crop-calendar/">种植日历</a></p></section>
+      <section class="plan-box">
+      <h2>养殖</h2><div data-group="herds"></div>
+      <details><summary>添加牲畜</summary><div class="farm-picks"><button type="button" data-add="herds" data-key="chickens">鸡</button><button type="button" data-add="herds" data-key="sheep">绵羊</button><button type="button" data-add="herds" data-key="goats">山羊</button><button type="button" data-add="herds" data-key="cows">奶牛</button><button type="button" data-add="herds" data-key="buffalo">水牛</button><button type="button" data-add="herds" data-key="pigs">猪</button><button type="button" data-add="herds" data-key="horses">马</button></div></details>
+      <p>缺料按月买，补充饲料计入其他支出。 <a href="/zh/games/fs25/livestock/">饲料表</a></p></section>
+      <section class="plan-box">
+      <h2>加工</h2><div data-group="lines"></div>
+      <details><summary>添加产线</summary><div class="farm-picks"><button type="button" data-add="lines" data-key="bread">小麦 → 面包</button><button type="button" data-add="lines" data-key="flour">小麦 → 面粉</button><button type="button" data-add="lines" data-key="oil">油菜籽 → 菜籽油</button></div></details>
+      <p>先留足年内饲料，再按添加顺序分配整批原料，余量当月卖出。 <a href="/zh/games/fs25/production-profit/">加工增收</a></p></section></div>
+    </div>
+    <button class="btn" type="submit">查看现金流</button>
+    </form>
+    <p hidden data-save-error>浏览器无法保存规划。</p>
+    <p data-incomplete>填完空白项，或试算示例。</p>
+    <section data-report hidden id="cash-flow">
+      <h2>未来 12 个月</h2>
+      <dl aria-live="polite"><div><dt>期末现金</dt><dd></dd></div><div><dt>现金净变化</dt><dd></dd></div><div><dt>最大缺口</dt><dd></dd></div><div><dt>外购饲料（升）</dt><dd></dd></div></dl>
+      <p data-idle></p><p data-feed-total></p>
+      <div data-split class="plan-scroll"><table><caption>收成分配（升）</caption><thead><tr><th scope="col">作物</th><th scope="col">收成</th><th scope="col">留饲料</th><th scope="col">加工</th><th scope="col">直卖</th></tr></thead><tbody></tbody></table></div>
+      <div class="plan-scroll" tabindex="0"><table><caption>月度现金流 · 先扣款，后回款</caption><thead><tr><th scope="col">月份</th><th scope="col">支出</th><th scope="col">回款前</th><th scope="col">作物</th><th scope="col">加工</th><th scope="col">养殖</th><th scope="col">月末</th></tr></thead><tbody data-ledger></tbody></table></div>
+    </section>
+    <script type="application/json" data-catalog>{"fields":{"wheat":{"name":"小麦","yieldRate":17800,"sow":[9,10],"harvest":[7,8],"machine":"条播机 → 联合收割机＋谷物割台"},"barley":{"name":"大麦","yieldRate":19200,"sow":[9,10],"harvest":[6,7],"machine":"条播机 → 联合收割机＋谷物割台"},"canola":{"name":"油菜籽","yieldRate":11600,"sow":[8,9],"harvest":[7,8],"machine":"条播机或兼容的精播机 → 联合收割机＋谷物割台"},"oat":{"name":"燕麦","yieldRate":11400,"sow":[3,4],"harvest":[7,8],"machine":"条播机 → 联合收割机＋谷物割台"},"corn":{"name":"玉米（籽粒）","yieldRate":18400,"sow":[4,5],"harvest":[10,11],"machine":"精播机 → 联合收割机＋玉米割台"},"sunflowers":{"name":"向日葵","yieldRate":10400,"sow":[3,4],"harvest":[10,11],"machine":"精播机 → 联合收割机＋玉米割台"},"soybeans":{"name":"大豆","yieldRate":9000,"sow":[4,5],"harvest":[10,11],"machine":"精播机 → 联合收割机＋谷物割台"},"sorghum":{"name":"高粱","yieldRate":16400,"sow":[4,5],"harvest":[8,9],"machine":"精播机 → 联合收割机＋谷物割台"},"rice":{"name":"水稻","yieldRate":13200,"sow":[4,5],"harvest":[8,9],"machine":"插秧机＋秧苗 → 水稻收割机"},"long-grain-rice":{"name":"长粒稻","yieldRate":18000,"sow":[4,4],"harvest":[9,9],"machine":"条播机 → 联合收割机＋谷物割台"},"potatoes":{"name":"马铃薯","yieldRate":82600,"sow":[3,4],"harvest":[8,9],"machine":"马铃薯种植机 → 马铃薯收获机，配内置或独立切秧机"},"sugar-beet":{"name":"甜菜","yieldRate":115600,"sow":[3,4],"harvest":[10,11],"machine":"精播机 → 甜菜收获机，配内置或独立切秧机"},"sugarcane":{"name":"甘蔗","yieldRate":226800,"sow":[3,4],"harvest":[10,11],"machine":"甘蔗种植机 → 甘蔗收获机"},"cotton":{"name":"棉花","yieldRate":9940,"sow":[2,3],"harvest":[10,11],"machine":"精播机 → 棉花收获机"},"carrots":{"name":"胡萝卜","yieldRate":154000,"sow":[4,7],"harvest":[8,11],"machine":"蔬菜种植机 → 对应的蔬菜收获机"},"parsnips":{"name":"欧防风","yieldRate":139000,"sow":[4,6],"harvest":[8,11],"machine":"蔬菜种植机 → 对应的蔬菜收获机"},"red-beet":{"name":"红甜菜","yieldRate":115600,"sow":[4,6],"harvest":[8,11],"machine":"蔬菜种植机 → 对应的蔬菜收获机"},"green-beans":{"name":"四季豆","yieldRate":13950,"sow":[4,6],"harvest":[8,11],"machine":"精播机 → 四季豆收获机"},"peas":{"name":"豌豆","yieldRate":9600,"sow":[3,4],"harvest":[7,9],"machine":"条播机 → 豌豆收获机"},"spinach":{"name":"菠菜","yieldRate":46200,"sow":[3,5],"harvest":[6,11],"machine":"兼容的条播机 → 菠菜收获机"},"grapes":{"name":"葡萄","yieldRate":18400,"sow":[3,5],"harvest":[9,10],"machine":"建造葡萄架 → 葡萄收获机"},"olives":{"name":"橄榄","yieldRate":18400,"sow":[3,6],"harvest":[10,10],"machine":"建造橄榄树行 → 橄榄收获机"},"grass":{"name":"牧草","yieldRate":87400,"sow":[3,11],"harvest":[1,12],"machine":"条播机 → 割草机＋集草车或打捆机"},"poplar":{"name":"杨树","yieldRate":56400,"sow":[3,8],"harvest":[1,12],"machine":"植树机＋杨树苗 → 青贮收获机＋杨树割台"}},"herds":{"chickens":{"name":"鸡","feeds":["wheat","barley","sorghum"]},"sheep":{"name":"绵羊","feeds":["grass"]},"goats":{"name":"山羊","feeds":["grass"]},"cows":{"name":"奶牛","feeds":["grass"]},"buffalo":{"name":"水牛","feeds":["grass"]},"pigs":{"name":"猪","feeds":["corn","sorghum"]},"horses":{"name":"马","feeds":["oat","sorghum"]}},"lines":{"bread":{"name":"小麦 → 面包","crop":"wheat","input":225,"output":90},"flour":{"name":"小麦 → 面粉","crop":"wheat","input":5,"output":4},"oil":{"name":"油菜籽 → 菜籽油","crop":"canola","input":20,"output":10}}}</script>
+  </div><nav class="gt-guide-links" aria-label="农场攻略"><strong>农场攻略</strong><a href="/zh/games/fs25/crop-profit/">作物利润</a><a href="/zh/games/fs25/machinery/">农机选择</a><a href="/zh/games/fs25/livestock/">畜牧饲料</a><a href="/zh/games/fs25/livestock-profit/">牲畜盈利</a><a href="/zh/games/fs25/production-profit/">生产链利润</a><a href="/zh/games/fs25/starting-budget/">开局预算</a><a href="/zh/games/fs25/crop-calendar/">种植日历</a><a href="/zh/games/fs25/bread/">面包与面粉</a><a href="/zh/games/fs25/oil-mill/">菜籽油厂</a><a href="/zh/games/fs25/greenhouse-lettuce/">温室生菜</a></nav></main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>规划原料、设施缺口与送水次数。</p><p class="disclaimer">独立玩家工具 · 社区参考数据。</p></div><nav aria-label="FS25 工具链接"><h4>FS25 工具</h4><ul><li><a href="/zh/games/fs25/">FS25 专区首页</a></li><li><a href="/zh/games/fs25/tools/production-planner/">生产规划器</a></li></ul></nav><nav aria-label="The Ranchers 指南链接"><h4>The Ranchers 指南</h4><ul><li><a href="/zh/games/the-ranchers/">The Ranchers 专区</a></li><li><a href="/zh/guides/beginners-guide">Ranchers 新手指南</a></li><li><a href="/zh/search?game=ranchers">Ranchers 搜索</a></li></ul></nav><nav aria-label="站点链接"><h4>站点</h4><ul><li><a href="/contribute">投稿</a></li><li><a href="/zh/about">关于</a></li><li><a href="/zh/contact">联系</a></li><li><a href="/zh/privacy">隐私政策</a></li><li><a href="/zh/terms">服务条款</a></li><li><a href="/zh/methodology">方法说明</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>农场与经营游戏工具</span></div></div></footer>
+
+  <script src="/assets/js/main.js?v=20261003-r15" defer></script>
+  <script src="/assets/js/fs25-whole.js?v=20261220" defer></script>
+</body>
+</html>

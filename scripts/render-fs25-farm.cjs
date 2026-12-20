@@ -36,12 +36,7 @@ module.exports = function farmGuide(slug, zh) {
     heading=t('Production chain profit','生产链利润');
     desc=t('Compare selling inputs with processing flour, bread, canola oil or lettuce. Find the break-even selling price.','比较原料直卖与加工收入，计算面粉、面包、菜籽油和生菜的保本售价。');
     const data=require('../data/fs25/production.json');
-    const [bakery,mill]=data.chain.steps.map(s=>s.inputPerOutput.evidence);
-    const [oil,lettuce]=data.additionalChains.map(c=>c.steps[0].inputPerOutput.evidence);
-    // Combine whole batches with no intermediate flour left over.
-    const gcd=(a,b)=>b?gcd(b,a%b):a;
-    const divisor=gcd(bakery.inputPerCycle,mill.outputPerCycle);
-    const whole={inputPerCycle:mill.inputPerCycle*bakery.inputPerCycle/divisor,outputPerCycle:bakery.outputPerCycle*mill.outputPerCycle/divisor};
+    const {bakery,mill,oil,lettuce,whole}=module.exports.batches();
     const scenarios=[
       [t('Wheat → bread','小麦 → 面包'),whole],
       [t('Wheat → flour','小麦 → 面粉'),mill],
@@ -130,4 +125,15 @@ module.exports = function farmGuide(slug, zh) {
     main:`  <main><div class="container section gt-page farm" data-farm="${slug}">
       <nav class="breadcrumb">${link(root,'Farming Simulator 25')}</nav>
       <h1>${heading}</h1>${body}${refs ? '<p class="farm-source">'+(slug==='production-profit'?'':'GIANTS · ')+refs+'</p>' : ''}</div></main>` };
+};
+
+module.exports.batches=function batches(){
+    const data=require('../data/fs25/production.json');
+    const [bakery,mill]=data.chain.steps.map(s=>s.inputPerOutput.evidence);
+    const [oil,lettuce]=data.additionalChains.map(c=>c.steps[0].inputPerOutput.evidence);
+    // Combine whole batches with no intermediate flour left over.
+    const gcd=(a,b)=>b?gcd(b,a%b):a;
+    const divisor=gcd(bakery.inputPerCycle,mill.outputPerCycle);
+    const whole={inputPerCycle:mill.inputPerCycle*bakery.inputPerCycle/divisor,outputPerCycle:bakery.outputPerCycle*mill.outputPerCycle/divisor};
+    return {bakery,mill,oil,lettuce,whole};
 };
