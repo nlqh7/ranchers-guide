@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261221-chart">
 </head>
 <body>
   <header class="site-header">
@@ -36,12 +36,29 @@
         <a href="/games/fs25/farm-planner/"><strong>Farm planner</strong><span>Compare planting plans, check machinery payback and spot cash shortages.</span></a>
         <a href="/games/fs25/crop-calendar/"><strong>Crop calendar</strong><span>Look up planting, harvest and selling months.</span></a>
         <a href="/games/fs25/crop-profit/"><strong>Crop profit</strong><span>Compare returns using your field size, yield and selling price.</span></a>
-        <a href="/games/fs25/tools/production-planner/#fs25-planner"><strong>Bread</strong><span>Check wheat and flour needs and how many mills can supply your bakery.</span></a>
-        <a href="/games/fs25/tools/production-planner/#fo-form"><strong>Canola oil</strong><span>Calculate the canola and oil mills needed for your monthly target.</span></a>
-        <a href="/games/fs25/tools/production-planner/#fg-form"><strong>Greenhouse lettuce</strong><span>Find monthly water demand and trips for your tanker size.</span></a>
+        <div id="production-chart" class="gt-output" data-search-entry data-search-title="FS25 production chart" data-search-aliases="FS25 production spreadsheet|lettuce production|flour shortage">
+        <h2>FS25 production chart</h2>
+        <p>Monthly output → input · Standard facilities, large greenhouse · Community sheet v1.4.3</p>
+        <div class="gt-flow">
+          <a href="/games/fs25/bread/"><strong>Bread</strong> 5,400 L</a>
+          <span>10,800 L flour</span>
+          <span>One wheat mill falls short by 720 L of flour.</span>
+          <a href="/games/fs25/tools/production-planner/#fs25-planner" aria-label="Calculate Bread">Calculate</a>
+        </div><div class="gt-flow">
+          <a href="/games/fs25/oil-mill/"><strong>Canola oil</strong> 4,800 L</a>
+          <span>9,600 L canola</span>
+          <span>Running sunflower oil too? Check shared capacity below.</span>
+          <a href="/games/fs25/tools/production-planner/#fo-form" aria-label="Calculate Canola oil">Calculate</a>
+        </div><div class="gt-flow">
+          <a href="/games/fs25/greenhouse-lettuce/"><strong>Lettuce</strong> 4,032 L</a>
+          <span>8,064 L water</span>
+          <span>A 4,000 L tanker needs 3 trips.</span>
+          <a href="/games/fs25/tools/production-planner/#fg-form" aria-label="Calculate Lettuce">Calculate</a>
+        </div>
+      </div>
       </nav>
 
-      <nav class="gt-guide-links" aria-label="Farm guides"><strong>Farm guides</strong><a href="/games/fs25/machinery/">Machinery</a><a href="/games/fs25/livestock/">Livestock</a><a href="/games/fs25/livestock-profit/">Livestock profit</a><a href="/games/fs25/production-profit/">Production profit</a><a href="/games/fs25/starting-budget/">Starting budget</a><a href="/games/fs25/bread/">Bread & flour</a><a href="/games/fs25/oil-mill/">Canola oil mill</a><a href="/games/fs25/greenhouse-lettuce/">Greenhouse lettuce</a></nav>
+      <nav class="gt-guide-links" aria-label="Farm guides"><strong>Farm guides</strong><a href="/games/fs25/machinery/">Machinery</a><a href="/games/fs25/livestock/">Livestock</a><a href="/games/fs25/livestock-profit/">Livestock profit</a><a href="/games/fs25/production-profit/">Production profit</a><a href="/games/fs25/starting-budget/">Starting budget</a></nav>
 
       <section id="shared-capacity" data-search-entry data-search-title="FS25 shared production capacity: why more recipes do not double output" data-search-aliases="shared production capacity|enabled recipes slow down|split production|production not doubling" data-search-status="Official scripting reference">
         <h2>Do more recipes mean more output?</h2>

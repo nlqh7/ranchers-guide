@@ -443,8 +443,41 @@ const guides = [
   ['oil-mill', 'Canola oil mill', '菜籽油厂'],
   ['greenhouse-lettuce', 'Greenhouse lettuce', '温室生菜']
 ];
+function productionChart(zh) {
+  const t = (en, cn) => zh ? cn : en;
+  const base = zh ? '/zh/games/fs25/' : '/games/fs25/';
+  const [bakery, mill] = source.chain.steps;
+  const oil = source.additionalChains.find(c => c.id === 'canola-oil').steps[0];
+  const house = source.additionalChains.find(c => c.id === 'greenhouse-lettuce').variants.find(v => v.id === 'large');
+  const flour = bakery.inputPerOutput.value * bakery.outputCapacityPerMonth.value;
+  const shortage = flour - mill.outputCapacityPerMonth.value;
+  const units = n => n.toLocaleString('en-US') + ' L';
+  const rows = [
+    ['bread','fs25-planner',t('Bread','面包'),bakery.outputCapacityPerMonth.value,
+      t('Flour','面粉'),flour,
+      t('One wheat mill falls short by ','一座小麦磨坊还缺 ') + units(shortage) + t(' of flour.',' 面粉。')],
+    ['oil-mill','fo-form',t('Canola oil','菜籽油'),oil.outputCapacityPerMonth.value,
+      t('Canola','油菜籽'),oil.outputCapacityPerMonth.value * oil.inputPerOutput.value,
+      t('Running sunflower oil too? Check shared capacity below.','同时榨葵花籽油？先看下方的产能分摊。')],
+    ['greenhouse-lettuce','fg-form',t('Lettuce','生菜'),house.outputCapacityPerMonth,
+      t('Water','水'),house.outputCapacityPerMonth * house.inputPerOutput,
+      t('A 4,000 L tanker needs ','用 4,000 L 水车要送 ') + Math.ceil(house.outputCapacityPerMonth * house.inputPerOutput / 4000) + t(' trips.',' 趟。')]
+  ];
+  const title = t('FS25 production chart','FS25 生产链对照表');
+  return `<div id="production-chart" class="gt-output" data-search-entry data-search-title="${title}" data-search-aliases="${t('FS25 production spreadsheet|lettuce production|flour shortage','生菜用水|面粉缺口|生产表')}">
+        <h2>${title}</h2>
+        <p>${t('Monthly output → input · Standard facilities, large greenhouse · Community sheet v1.4.3','单配方月产量 · 普通设施、大型温室 · 社区表 v1.4.3')}</p>
+        ${rows.map(([slug,anchor,label,output,input,amount,note]) => `<div class="gt-flow">
+          <a href="${base}${slug}/"><strong>${label}</strong> ${units(output)}</a>
+          <span>${zh ? '需' + input + ' ' + units(amount) : units(amount) + ' ' + input.toLowerCase()}</span>
+          <span>${note}</span>
+          <a href="${base}tools/production-planner/#${anchor}" aria-label="${t('Calculate ','计算')}${label}">${t('Calculate','换算')}</a>
+        </div>`).join('')}
+      </div>`;
+}
+
 function guideLinks(zh, current) {
-  const links = guides.filter(([slug]) => current ? slug !== current : !['farm-planner', 'crop-profit', 'crop-calendar'].includes(slug)).map(([slug, en, cn]) =>
+  const links = guides.filter(([slug]) => current ? slug !== current : !['farm-planner', 'crop-profit', 'crop-calendar', 'bread', 'oil-mill', 'greenhouse-lettuce'].includes(slug)).map(([slug, en, cn]) =>
     `<a href="/${zh ? 'zh/' : ''}games/fs25/${slug}/">${zh ? cn : en}</a>`);
   return `<nav class="gt-guide-links" aria-label="${zh ? '农场攻略' : 'Farm guides'}"><strong>${zh ? '农场攻略' : 'Farm guides'}</strong>${links.join('')}</nav>`;
 }
@@ -533,7 +566,8 @@ function guidePage(zh, slug) {
 for (const locale of ['', 'zh/']) {
   const hubFile = path.join(root, locale, 'games/fs25/index.html');
   const hub = fs.readFileSync(hubFile, 'utf8');
-  const updated = hub.replace(/<nav class="gt-guide-links"[^]*?<\/nav>/, guideLinks(Boolean(locale)));
+  const updated = hub.replace(/<div id="production-chart"[^]*?(?=\n      <\/nav>)/, productionChart(Boolean(locale)))
+    .replace(/<nav class="gt-guide-links"[^]*?<\/nav>/, guideLinks(Boolean(locale)));
   if (!hub.includes('class="gt-guide-links"')) fail('Missing guide navigation in ' + hubFile);
   if (process.argv.includes('--check')) {
     if (hub !== updated) fail('Rebuild ' + hubFile);

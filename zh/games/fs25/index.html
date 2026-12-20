@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261219-guides">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261221-chart">
 </head>
 <body>
   <header class="site-header">
@@ -33,12 +33,29 @@
         <a href="/zh/games/fs25/farm-planner/"><strong>农场规划</strong><span>比较种植方案，算农机多久回本，找出现金最紧的月份。</span></a>
         <a href="/zh/games/fs25/crop-calendar/"><strong>作物日历</strong><span>查播种、收获和出售月份。</span></a>
         <a href="/zh/games/fs25/crop-profit/"><strong>作物利润</strong><span>按田地面积、单产和售价比较净收益。</span></a>
-        <a href="/zh/games/fs25/tools/production-planner/#fs25-planner"><strong>面包</strong><span>算面粉和小麦用量，看看还缺几座磨坊。</span></a>
-        <a href="/zh/games/fs25/tools/production-planner/#fo-form"><strong>菜籽油</strong><span>按月产量算油菜籽用量和榨油厂数量。</span></a>
-        <a href="/zh/games/fs25/tools/production-planner/#fg-form"><strong>温室生菜</strong><span>按水车容量算每月用水量和送水趟数。</span></a>
+        <div id="production-chart" class="gt-output" data-search-entry data-search-title="FS25 生产链对照表" data-search-aliases="生菜用水|面粉缺口|生产表">
+        <h2>FS25 生产链对照表</h2>
+        <p>单配方月产量 · 普通设施、大型温室 · 社区表 v1.4.3</p>
+        <div class="gt-flow">
+          <a href="/zh/games/fs25/bread/"><strong>面包</strong> 5,400 L</a>
+          <span>需面粉 10,800 L</span>
+          <span>一座小麦磨坊还缺 720 L 面粉。</span>
+          <a href="/zh/games/fs25/tools/production-planner/#fs25-planner" aria-label="计算面包">换算</a>
+        </div><div class="gt-flow">
+          <a href="/zh/games/fs25/oil-mill/"><strong>菜籽油</strong> 4,800 L</a>
+          <span>需油菜籽 9,600 L</span>
+          <span>同时榨葵花籽油？先看下方的产能分摊。</span>
+          <a href="/zh/games/fs25/tools/production-planner/#fo-form" aria-label="计算菜籽油">换算</a>
+        </div><div class="gt-flow">
+          <a href="/zh/games/fs25/greenhouse-lettuce/"><strong>生菜</strong> 4,032 L</a>
+          <span>需水 8,064 L</span>
+          <span>用 4,000 L 水车要送 3 趟。</span>
+          <a href="/zh/games/fs25/tools/production-planner/#fg-form" aria-label="计算生菜">换算</a>
+        </div>
+      </div>
       </nav>
 
-      <nav class="gt-guide-links" aria-label="农场攻略"><strong>农场攻略</strong><a href="/zh/games/fs25/machinery/">农机选择</a><a href="/zh/games/fs25/livestock/">畜牧饲料</a><a href="/zh/games/fs25/livestock-profit/">牲畜盈利</a><a href="/zh/games/fs25/production-profit/">生产链利润</a><a href="/zh/games/fs25/starting-budget/">开局预算</a><a href="/zh/games/fs25/bread/">面包与面粉</a><a href="/zh/games/fs25/oil-mill/">菜籽油厂</a><a href="/zh/games/fs25/greenhouse-lettuce/">温室生菜</a></nav>
+      <nav class="gt-guide-links" aria-label="农场攻略"><strong>农场攻略</strong><a href="/zh/games/fs25/machinery/">农机选择</a><a href="/zh/games/fs25/livestock/">畜牧饲料</a><a href="/zh/games/fs25/livestock-profit/">牲畜盈利</a><a href="/zh/games/fs25/production-profit/">生产链利润</a><a href="/zh/games/fs25/starting-budget/">开局预算</a></nav>
 
       <section id="shared-capacity" data-search-entry data-search-title="FS25 多开配方产量不增加：共享产能怎么设置" data-search-aliases="多开配方产量不增加|共享产能怎么设置|产线减速|配方平分产能" data-search-status="官方脚本说明">
         <h2>多开配方，产量就会翻倍吗？</h2>

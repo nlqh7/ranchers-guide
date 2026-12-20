@@ -254,6 +254,13 @@ function questPage(locale, record) {
   const prefix = prefixFor(locale);
   const guide = record.buildGuide;
   const name = zh ? guide.zhName : guide.name;
+  const issue = config.questHelp?.[record.id];
+  const help = issue?.[zh ? 'zh' : 'en'];
+  const heading = help?.title || name;
+  const back = help ? '' : `<a class="database-back" href="${prefix}/database/quests">${zh ? '返回任务目录' : 'Back to quest database'}</a>
+<h2>${zh ? '快速答案' : 'Quick answer'}</h2>`;
+  const actions = help ? `<ul class="evidence-list">${help.checks.map(([state,action]) => `<li><strong>${esc(state)}</strong> · ${esc(action)}</li>`).join('')}</ul>
+<p>${esc(help.fallback)} <a href="${esc(issue.report)}">${zh ? '玩家原帖' : 'Player report'}</a> · <a href="${prefix}/contact">${zh ? '反馈' : 'Report an issue'}</a></p>` : '';
   const stepRecords = guide.steps.length ? guide.steps : guide.notes.slice(0, 1);
   const noteRecords = guide.steps.length ? guide.notes : guide.notes.slice(1);
   const steps = stepRecords.map(step => `<li>${esc(zh ? step.zhText : step.text)}</li>`).join('');
@@ -275,12 +282,11 @@ function questPage(locale, record) {
   const questVehicle = miscItems.questItems?.find(item => item.relatedQuestId === record.id);
   const questVehicleHtml = questVehicle ? `<aside class="recipe-note" id="quest-vehicle-victor-old-car" data-quest-vehicle-id="${esc(questVehicle.id)}"><strong>${zh ? '任务车辆：' : 'Quest vehicle: '}${esc(zh ? questVehicle.zhName : questVehicle.name)}</strong><p>${zh ? '该名称来自独立 Misc 构建定义，不属于通用车辆目录。I2 说明栏为空，物品标志也不证明当前可驾驶、性能、修理价格或任务奖励。' : 'This name comes from a separate Misc build definition and is not one of the general vehicle catalogue records. Its I2 description slot is empty, and its item flags do not establish current drivability, performance, a repair price or a quest reward.'}</p><a href="${prefix}/guides/vehicles-transport#quest-vehicle-victor-old-car">${zh ? '在车辆指南中查看' : 'Open the vehicle guide'} →</a></aside>` : '';
   const body = `<nav class="breadcrumb" aria-label="${zh ? '面包屑' : 'Breadcrumb'}"><a href="${prefix}/">${zh ? '首页' : 'Home'}</a> / <a href="${prefix}/database">${zh ? '资料库' : 'Database'}</a> / <a href="${prefix}/database/quests">${zh ? '任务' : 'Quests'}</a> / ${esc(name)}</nav>
-<h1>${esc(name)}</h1><section class="evidence-ledger entity-profile" id="${record.id}" data-search-entry data-search-title="${esc(name)}" data-search-aliases="${esc(`${record.name}|${record.zhName}`)}" data-search-status="${zh ? '任务独立词条' : 'Standalone quest entry'}" data-search-tags="${esc(`${record.searchTags} ${record.zhSearchTags}`)}"><a class="database-back" href="${prefix}/database/quests">${zh ? '返回任务目录' : 'Back to quest database'}</a>
-<h2>${zh ? '快速答案' : 'Quick answer'}</h2><p class="lead">${esc(zh ? record.zhSummary : record.summary)}</p><div class="database-config"><p><strong>${zh ? '已记录版本' : 'Recorded build reference'}</strong> · ${esc(guide.build)} · ${zh ? '配置记录，未逐项实测' : 'configuration record, not individually play-tested'}</p></div>
+<h1>${esc(heading)}</h1><section class="evidence-ledger entity-profile" id="${record.id}" data-search-entry data-search-title="${esc(heading)}" data-search-aliases="${esc(`${record.name}|${record.zhName}`)}" data-search-status="${zh ? '任务独立词条' : 'Standalone quest entry'}" data-search-tags="${esc(`${record.searchTags} ${record.zhSearchTags}`)}">${back}<p class="lead">${esc(help?.intro || (zh ? record.zhSummary : record.summary))}</p>${actions}<div class="database-config">${help ? `<p>${zh ? "游戏内任务" : "In game"} · ${esc(name)}</p>` : ""}<p><strong>${zh ? '已记录版本' : 'Recorded build reference'}</strong> · ${esc(guide.build)} · ${zh ? '配置记录，未逐项实测' : 'configuration record, not individually play-tested'}</p></div>
 <h2>${zh ? '目标与可执行步骤' : 'Objectives and actionable steps'}</h2><ol class="evidence-list">${steps}</ol>${notes ? `<h2>${zh ? '容易卡住的检查' : 'Checks that can cause a stop'}</h2><ul class="evidence-list">${notes}</ul>` : ''}${questFlowHtml(record, locale)}${rewardHtml}
 ${questVehicleHtml}${questRelationsHtml(record, locale)}${questMaterialLinks(record, locale)}${routePositionHtml(record, locale)}<details class="quest-evidence-ledger"><summary>${zh ? '配置记录、来源与证据边界' : 'Configuration records, sources and evidence boundary'}</summary><p class="database-browse-note">${zh ? '配置记录不等于逐项实测；以下来源保留原始证据等级与版本。' : 'Configuration records are not individual runtime tests; the sources below retain their original evidence levels and builds.'}</p><ul class="evidence-list">${facts}</ul><p class="database-browse-note">${zh ? '这些步骤来自已记录的游戏构建和公开来源；缺失的奖励、前置条件和解锁时机不会在此补写。' : 'These steps come from the recorded game build and public sources; missing rewards, prerequisites and unlock timing are not filled in.'}</p></details>
 <div class="entity-related"><strong>${zh ? '相关攻略与下一步' : 'Related guides and next steps'}</strong><div>${relatedLinks(record.relatedRoutes || [], locale)}<a class="btn btn-outline btn-compact" href="${prefix}/database/quests#${record.id}">${zh ? '任务目录简要记录' : 'Compact quest directory record'}</a></div></div></section>`;
-  return shell(locale, `${prefix}/database/quests/${record.id}`, `The Ranchers ${name}`, copy(locale, `${name}: quick answer, steps & recovery`, `${name}：快速答案、步骤与恢复`), body);
+  return shell(locale, `${prefix}/database/quests/${record.id}`, `The Ranchers ${heading}`, help?.description || copy(locale, `${name}: quick answer, steps & recovery`, `${name}：快速答案、步骤与恢复`), body);
 }
 
 function materialObjectiveLinks(material, locale) {

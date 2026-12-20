@@ -1,5 +1,50 @@
 {
   "schemaVersion": 1,
+  "questHelp": {
+    "a-new-beginning": {
+      "report": "https://steamcommunity.com/app/1501310/discussions/0/592942488539582543/",
+      "en": {
+        "title": "A New Beginning – Stuck talking to Meriam?",
+        "description": "Drive Meriam home, get both characters out of the car and check the three inventory items if the ranch conversation keeps repeating.",
+        "intro": "If the objective still says “Talk to Meriam”, check the car first, then your inventory.",
+        "checks": [
+          [
+            "Still at the airport",
+            "As the farm owner, take the driver’s seat in Meriam’s car. Wait for her to get in before driving to the ranch."
+          ],
+          [
+            "At the ranch",
+            "Stop inside the ranch area. Get out and check that Meriam has also left the car before you speak to her."
+          ],
+          [
+            "Already got the tent",
+            "Look for a Bronze hammer, a Red Tent and a strawberry. A second tent cannot replace a missing hammer or strawberry."
+          ]
+        ],
+        "fallback": "If all three are present and the conversation repeats, note the exact objective and whether you are hosting. The reported loop has no confirmed fix."
+      },
+      "zh": {
+        "title": "新的开始！和玛丽阿姆对话后卡住怎么办？",
+        "description": "从机场接玛丽阿姆回牧场后，如果任务仍提示对话，依次检查下车状态和背包里的三件物品。",
+        "intro": "任务还在提示“与玛丽阿姆交谈”？先看谁还在车上，再查背包。",
+        "checks": [
+          [
+            "还在机场",
+            "由牧场主坐上玛丽阿姆那辆车的驾驶位，等她上车再开回牧场。"
+          ],
+          [
+            "已经到牧场",
+            "把车停进牧场区域。自己下车后，等玛丽阿姆也下车再交谈。"
+          ],
+          [
+            "已经拿到帐篷",
+            "检查背包里的铜级锤子、红色帐篷和草莓，每样至少一件。多一顶帐篷不能抵掉缺少的锤子或草莓。"
+          ]
+        ],
+        "fallback": "三件都在还反复触发对话？记下任务原文和自己是否为房主，方便反馈。目前没有确定的修复办法。"
+      }
+    }
+  },
   "quests": [
     "meet-meriem",
     "a-new-beginning",

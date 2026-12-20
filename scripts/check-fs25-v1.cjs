@@ -98,7 +98,10 @@ if (publicCandidate) {
         assert(html.includes('rel="canonical" href="https://theranchersguide.com' + route + '"'), route);
         assert(read((zh ? 'zh/' : '') + 'games/fs25/index.html').includes('href="' + route + '"'), 'Missing hub link to ' + route);
       }
-      for (const term of zh ? ['温室生菜产量表'] : ['fs25 lettuce production chain', 'fs25 production chart']) {
+      for (const term of zh ? ['FS25 生产链对照表'] : ['fs25 production chart', 'fs25 production spreadsheet']) {
+        assert(search.searchDocuments(docs, term, 1)[0]?.url === (zh ? '/zh' : '') + '/games/fs25/#production-chart', term);
+      }
+      for (const term of zh ? ['温室生菜产量表'] : ['fs25 lettuce production chain', 'fs25 lettuce production']) {
         assert(search.searchDocuments(docs, term, 1)[0]?.url === (zh ? '/zh' : '') + '/games/fs25/greenhouse-lettuce/', term);
       }
     }
