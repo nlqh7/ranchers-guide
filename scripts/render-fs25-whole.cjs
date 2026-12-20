@@ -32,6 +32,13 @@ module.exports=function wholeFarm(zh) {
     <h1>${heading}</h1>
     <div class="plan-bar"><a hidden href="#cash-flow" data-jump>${t("Cash flow ↓","现金流 ↓")}</a><button type="button" data-demo>${t('Example','小麦示例')}</button><button type="button" data-reset>${t('Clear plan','清空规划')}</button></div>
     <noscript>${t('Enable JavaScript for calculations.','请启用 JavaScript 计算。')}</noscript>
+    <details data-scenarios class="plan-box">
+      <summary>${t('Save and compare farms','保存与对比方案')}</summary>
+      <div class="plan-bar"><label>${t('Plan name','方案名')}<input data-plan-name maxlength="42" placeholder="${t('e.g. Leased machinery','例如：租机养鸡')}"></label>
+      <button type="button" data-save-plan>${t('Save copy','另存方案')}</button></div>
+      <div data-compare class="plan-scroll" hidden><table>${heads(t('Plan|Cash|Debt|Cash less debt|Interest|Gap|Stock (L)|Actions','方案|期末现金|欠款|现金减欠款|利息|缺口|库存（升）|操作'))}<tbody></tbody></table></div>
+    </details>
+    <dialog data-confirm><p></p><button type="button" data-cancel>${t('Cancel','取消')}</button> <button type="button" class="btn" data-accept>${t('Confirm','确认')}</button></dialog>
     <form>
     <div class="plan-columns">
       <section class="plan-box"><h2>${t('Starting funds','起始资金')}</h2><div class="farm-inputs">
@@ -39,10 +46,17 @@ module.exports=function wholeFarm(zh) {
       ${field('fixed',t('Land, buildings, animals','土地、设施、牲畜'))}${field('bills',t('Fixed costs / month','每月固定支出'))}</div>
       <h3>${t('Equipment','农机')}</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">${t('Buy','买断')}</button><button type="button" data-option="true">${t('Lease','租用')}</button></div>
       <div class="farm-inputs">${field('purchase',t('Purchase total','买入总价'))}${field('lease',t('Monthly lease','每月租金'))}</div>
-      <p><a href="${root}machinery/">${t('Compare equipment','查看农机搭配')}</a></p></section>
+      <p><a href="${root}machinery/">${t('Compare equipment','查看农机搭配')}</a></p>
+      <details data-credit><summary>${t('Loan simulator','贷款还款模拟')}</summary>
+      <div class="farm-inputs">
+        ${field('debt',t('Existing debt','已有欠款'))}${field('draw',t('New borrowing','本期新借'))}
+        ${field('apr',t('Annual rate (%)','年利率（%）'))}${field('term',t('Term (months)','还款月数'),1,'step="1"')}
+        ${field('extra',t('Extra principal / month','每月额外还本'))}
+      </div>
+      <p>${t('Equal monthly principal on combined debt. Interest on the opening balance.','合并欠款按等额本金模拟，利息按月初余额算。')}</p></details></section>
       <div>${block('fields',t('Fields','种植'),t('Add crop','添加作物'),t('One harvest per crop. Field costs paid up front.','同种作物合计一季，种植费期初扣除。'),'crop-calendar',t('Calendar','种植日历'))}
       ${block('herds',t('Livestock','养殖'),t('Add animals','添加牲畜'),t('Buy shortfalls monthly. Include supplements in other costs.','缺料按月买，补充饲料计入其他支出。'),'livestock',t('Feed guide','饲料表'))}
-      ${block('lines',t('Processing','加工'),t('Add production','添加产线'),t('After feed, allocate whole batches in listed order. Sell the rest at harvest.','先留足年内饲料，再按添加顺序分配整批原料，余量当月卖出。'),'production-profit',t('Batch margins','加工增收'))}</div>
+      ${block('lines',t('Processing','加工'),t('Add production','添加产线'),t('After feed, allocate whole batches in listed order. Store surplus until the sale month.','先留足年内饲料，再按添加顺序分配整批原料，余量留到出售月。'),'production-profit',t('Batch margins','加工增收'))}</div>
     </div>
     <button class="btn" type="submit">${t('View cash flow','查看现金流')}</button>
     </form>
@@ -52,8 +66,14 @@ module.exports=function wholeFarm(zh) {
       <h2>${t('12-month outlook','未来 12 个月')}</h2>
       <dl aria-live="polite">${t('Closing cash|Cash change|Funding gap|Feed bought (L)','期末现金|现金净变化|最大缺口|外购饲料（升）').split('|').map(l=>'<div><dt>'+l+'</dt><dd></dd></div>').join('')}</dl>
       <p data-idle></p><p data-feed-total></p>
-      <div data-split class="plan-scroll"><table><caption>${t('Harvest allocation (L)','收成分配（升）')}</caption>${heads(t('Crop|Harvest|Feed|Process|Sell','作物|收成|留饲料|加工|直卖'))}<tbody></tbody></table></div>
+      <div data-split class="plan-scroll"><table><caption>${t('Crop balance (L)','作物收支（升）')}</caption>${heads(t('Crop|Opening|Harvest|Feed|Process|Sell|Closing','作物|期初|收成|饲料|加工|直卖|期末'))}<tbody></tbody></table></div>
+      <details data-warehouse><summary>${t('Month-end stock (L)','月末库存（升）')}</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
+      <details data-loans><summary data-interest></summary>
+        <div class="plan-scroll"><table>${heads(t('Month|Draw|Principal|Interest|Payment|Debt','月份|借入|本金|利息|还款|剩余欠款'))}<tbody data-payments></tbody></table></div>
+      </details>
       <div class="plan-scroll" tabindex="0"><table><caption>${t('Monthly cash flow · costs before sales','月度现金流 · 先扣款，后回款')}</caption>${heads(t('Month|Paid|Before sales|Crops|Products|Livestock|Closing','月份|支出|回款前|作物|加工|养殖|月末'))}<tbody data-ledger></tbody></table></div>
+      <button type="button" data-next>${t('Save and start next year','保存并结转下一年')}</button>
+      <p hidden data-deficit>${t('Cover the closing deficit before carrying forward.','请先补足期末现金缺口。')}</p>
     </section>
     <script type="application/json" data-catalog>${JSON.stringify(catalog)}</script>
   </div></main>`};

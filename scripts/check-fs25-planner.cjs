@@ -207,3 +207,49 @@ for (const result of [year,tight,mixed,small]) {
   assert.equal(result.months.reduce((s,r)=>s+r.raw+r.processed+r.animals-r.costs,0),result.change);
 }
 console.log('PASS: 12-month allocation, shared crops, feed shortfalls, machinery and cash minima.');
+
+const carryFarm={...plan,draw:12000,term:24,apr:12,fields:{wheat:{...plan.fields.wheat,sale:1,carry:3000}}};
+const first=projectFarm(carryFarm,cfg.lines);
+assert.equal(first.debt,6000);
+assert.equal(first.interest,1110);
+assert.equal(first.balance,19950);
+assert.equal(first.months[0].payment,620);
+assert.equal(first.months[10].raw,5040);
+assert.equal(first.months[9].raw,0);
+assert.equal(first.closing.wheat,3000);
+const secondPlan=projectFarm.roll(carryFarm,first);
+assert.equal(secondPlan.purchase+secondPlan.fixed+secondPlan.draw,0);
+assert.equal(secondPlan.fields.wheat.opening,3000);
+assert.equal(secondPlan.cash,19950);
+assert.equal(secondPlan.debt,6000);
+const second=projectFarm(secondPlan,cfg.lines);
+assert.equal(second.debt,0);
+assert.equal(second.interest,390);
+assert.equal(second.months[0].bought,0);
+assert.equal(second.months[0].draw,0);
+assert.equal(second.months[0].inventory.wheat.left,2750);
+const deferred=projectFarm({...plan,fields:{wheat:{...plan.fields.wheat,sale:4}}},cfg.lines);
+assert.equal(deferred.closing.wheat,15600);
+const prepaid=projectFarm({...carryFarm,extra:12000},cfg.lines);
+assert.equal(prepaid.months[0].payment,12120);
+assert.equal(prepaid.months[1].payment,0);
+assert.equal(prepaid.interest,120);
+const interestFree=projectFarm({...plan,debt:6000,term:6},cfg.lines);
+assert.equal(interestFree.balance,year.balance-6000);
+assert.equal(interestFree.interest,0);
+assert.equal(interestFree.months[6].payment,0);
+assert.throws(()=>projectFarm.roll(plan,{balance:-1}));
+for(const result of [first,second,prepaid,deferred]) {
+  const initial=result.balance-result.change;
+  let liters=0, cash=initial;
+  for(const m of result.months) {
+    const item=m.inventory.wheat;
+    liters+=item.incoming-item.feed-item.processed-item.sold;
+    assert.equal(item.left,liters);
+    assert(liters>=0);
+    cash+=m.draw+m.raw+m.animals+m.processed-m.costs;
+    assert.equal(m.balance,cash);
+  }
+  assert.equal(liters,result.closing.wheat);
+}
+console.log('PASS: stock conservation, deferred sale, loan draws, payoff and annual carry.');

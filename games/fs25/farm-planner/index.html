@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15">
-<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-plan">
+<link rel="stylesheet" href="/assets/css/game-tools.css?v=20261220-budget">
 </head>
 <body>
   <header class="site-header">
@@ -27,11 +27,18 @@
     </nav>
   </header>
 
-  <main data-search-aliases="Whole farm planner|Farm planner|Monthly cash flow"><div class="container section gt-page farm whole" data-whole-farm>
+  <main data-search-aliases="Loan simulator|Crop storage|Compare farms|Whole farm planner|Farm planner|Monthly cash flow"><div class="container section gt-page farm whole" data-whole-farm>
     <nav class="breadcrumb"><a href="/games/fs25/">Farming Simulator 25</a></nav>
     <h1>Whole farm planner</h1>
     <div class="plan-bar"><a hidden href="#cash-flow" data-jump>Cash flow ↓</a><button type="button" data-demo>Example</button><button type="button" data-reset>Clear plan</button></div>
     <noscript>Enable JavaScript for calculations.</noscript>
+    <details data-scenarios class="plan-box">
+      <summary>Save and compare farms</summary>
+      <div class="plan-bar"><label>Plan name<input data-plan-name maxlength="42" placeholder="e.g. Leased machinery"></label>
+      <button type="button" data-save-plan>Save copy</button></div>
+      <div data-compare class="plan-scroll" hidden><table><thead><tr><th scope="col">Plan</th><th scope="col">Cash</th><th scope="col">Debt</th><th scope="col">Cash less debt</th><th scope="col">Interest</th><th scope="col">Gap</th><th scope="col">Stock (L)</th><th scope="col">Actions</th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <dialog data-confirm><p></p><button type="button" data-cancel>Cancel</button> <button type="button" class="btn" data-accept>Confirm</button></dialog>
     <form>
     <div class="plan-columns">
       <section class="plan-box"><h2>Starting funds</h2><div class="farm-inputs">
@@ -39,7 +46,14 @@
       <label>Land, buildings, animals<input name="fixed" type="number" required min="0" inputmode="decimal" step="any"></label><label>Fixed costs / month<input name="bills" type="number" required min="0" inputmode="decimal" step="any"></label></div>
       <h3>Equipment</h3><div class="farm-picks" data-choice="rent"><button type="button" data-option="false">Buy</button><button type="button" data-option="true">Lease</button></div>
       <div class="farm-inputs"><label>Purchase total<input name="purchase" type="number" required min="0" inputmode="decimal" step="any"></label><label>Monthly lease<input name="lease" type="number" required min="0" inputmode="decimal" step="any"></label></div>
-      <p><a href="/games/fs25/machinery/">Compare equipment</a></p></section>
+      <p><a href="/games/fs25/machinery/">Compare equipment</a></p>
+      <details data-credit><summary>Loan simulator</summary>
+      <div class="farm-inputs">
+        <label>Existing debt<input name="debt" type="number" required min="0" inputmode="decimal" step="any"></label><label>New borrowing<input name="draw" type="number" required min="0" inputmode="decimal" step="any"></label>
+        <label>Annual rate (%)<input name="apr" type="number" required min="0" inputmode="decimal" step="any"></label><label>Term (months)<input name="term" type="number" required min="1" inputmode="decimal" step="1"></label>
+        <label>Extra principal / month<input name="extra" type="number" required min="0" inputmode="decimal" step="any"></label>
+      </div>
+      <p>Equal monthly principal on combined debt. Interest on the opening balance.</p></details></section>
       <div><section class="plan-box">
       <h2>Fields</h2><div data-group="fields"></div>
       <details><summary>Add crop</summary><div class="farm-picks"><button type="button" data-add="fields" data-key="wheat">Wheat</button><button type="button" data-add="fields" data-key="barley">Barley</button><button type="button" data-add="fields" data-key="canola">Canola</button><button type="button" data-add="fields" data-key="oat">Oat</button><button type="button" data-add="fields" data-key="corn">Corn</button><button type="button" data-add="fields" data-key="sunflowers">Sunflowers</button><button type="button" data-add="fields" data-key="soybeans">Soybeans</button><button type="button" data-add="fields" data-key="sorghum">Sorghum</button><button type="button" data-add="fields" data-key="rice">Rice</button><button type="button" data-add="fields" data-key="long-grain-rice">Long grain rice</button><button type="button" data-add="fields" data-key="potatoes">Potatoes</button><button type="button" data-add="fields" data-key="sugar-beet">Sugar beet</button><button type="button" data-add="fields" data-key="sugarcane">Sugarcane</button><button type="button" data-add="fields" data-key="cotton">Cotton</button><button type="button" data-add="fields" data-key="carrots">Carrots</button><button type="button" data-add="fields" data-key="parsnips">Parsnips</button><button type="button" data-add="fields" data-key="red-beet">Red beet</button><button type="button" data-add="fields" data-key="green-beans">Green beans</button><button type="button" data-add="fields" data-key="peas">Peas</button><button type="button" data-add="fields" data-key="spinach">Spinach</button><button type="button" data-add="fields" data-key="grapes">Grapes</button><button type="button" data-add="fields" data-key="olives">Olives</button><button type="button" data-add="fields" data-key="grass">Grass</button><button type="button" data-add="fields" data-key="poplar">Poplar</button></div></details>
@@ -51,7 +65,7 @@
       <section class="plan-box">
       <h2>Processing</h2><div data-group="lines"></div>
       <details><summary>Add production</summary><div class="farm-picks"><button type="button" data-add="lines" data-key="bread">Wheat → bread</button><button type="button" data-add="lines" data-key="flour">Wheat → flour</button><button type="button" data-add="lines" data-key="oil">Canola → oil</button></div></details>
-      <p>After feed, allocate whole batches in listed order. Sell the rest at harvest. <a href="/games/fs25/production-profit/">Batch margins</a></p></section></div>
+      <p>After feed, allocate whole batches in listed order. Store surplus until the sale month. <a href="/games/fs25/production-profit/">Batch margins</a></p></section></div>
     </div>
     <button class="btn" type="submit">View cash flow</button>
     </form>
@@ -61,8 +75,14 @@
       <h2>12-month outlook</h2>
       <dl aria-live="polite"><div><dt>Closing cash</dt><dd></dd></div><div><dt>Cash change</dt><dd></dd></div><div><dt>Funding gap</dt><dd></dd></div><div><dt>Feed bought (L)</dt><dd></dd></div></dl>
       <p data-idle></p><p data-feed-total></p>
-      <div data-split class="plan-scroll"><table><caption>Harvest allocation (L)</caption><thead><tr><th scope="col">Crop</th><th scope="col">Harvest</th><th scope="col">Feed</th><th scope="col">Process</th><th scope="col">Sell</th></tr></thead><tbody></tbody></table></div>
+      <div data-split class="plan-scroll"><table><caption>Crop balance (L)</caption><thead><tr><th scope="col">Crop</th><th scope="col">Opening</th><th scope="col">Harvest</th><th scope="col">Feed</th><th scope="col">Process</th><th scope="col">Sell</th><th scope="col">Closing</th></tr></thead><tbody></tbody></table></div>
+      <details data-warehouse><summary>Month-end stock (L)</summary><div class="plan-scroll"><table><thead><tr data-periods></tr></thead><tbody data-inventory></tbody></table></div></details>
+      <details data-loans><summary data-interest></summary>
+        <div class="plan-scroll"><table><thead><tr><th scope="col">Month</th><th scope="col">Draw</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Payment</th><th scope="col">Debt</th></tr></thead><tbody data-payments></tbody></table></div>
+      </details>
       <div class="plan-scroll" tabindex="0"><table><caption>Monthly cash flow · costs before sales</caption><thead><tr><th scope="col">Month</th><th scope="col">Paid</th><th scope="col">Before sales</th><th scope="col">Crops</th><th scope="col">Products</th><th scope="col">Livestock</th><th scope="col">Closing</th></tr></thead><tbody data-ledger></tbody></table></div>
+      <button type="button" data-next>Save and start next year</button>
+      <p hidden data-deficit>Cover the closing deficit before carrying forward.</p>
     </section>
     <script type="application/json" data-catalog>{"fields":{"wheat":{"name":"Wheat","yieldRate":17800,"sow":[9,10],"harvest":[7,8],"machine":"Seeder → Combine + grain header"},"barley":{"name":"Barley","yieldRate":19200,"sow":[9,10],"harvest":[6,7],"machine":"Seeder → Combine + grain header"},"canola":{"name":"Canola","yieldRate":11600,"sow":[8,9],"harvest":[7,8],"machine":"Seeder or compatible planter → Combine + grain header"},"oat":{"name":"Oat","yieldRate":11400,"sow":[3,4],"harvest":[7,8],"machine":"Seeder → Combine + grain header"},"corn":{"name":"Corn","yieldRate":18400,"sow":[4,5],"harvest":[10,11],"machine":"Planter → Combine + corn header"},"sunflowers":{"name":"Sunflowers","yieldRate":10400,"sow":[3,4],"harvest":[10,11],"machine":"Planter → Combine + corn header"},"soybeans":{"name":"Soybeans","yieldRate":9000,"sow":[4,5],"harvest":[10,11],"machine":"Planter → Combine + grain header"},"sorghum":{"name":"Sorghum","yieldRate":16400,"sow":[4,5],"harvest":[8,9],"machine":"Planter → Combine + grain header"},"rice":{"name":"Rice","yieldRate":13200,"sow":[4,5],"harvest":[8,9],"machine":"Rice planter + seedlings → Rice harvester"},"long-grain-rice":{"name":"Long grain rice","yieldRate":18000,"sow":[4,4],"harvest":[9,9],"machine":"Seeder → Combine + grain header"},"potatoes":{"name":"Potatoes","yieldRate":82600,"sow":[3,4],"harvest":[8,9],"machine":"Potato planter → Potato harvester with integrated or separate topper"},"sugar-beet":{"name":"Sugar beet","yieldRate":115600,"sow":[3,4],"harvest":[10,11],"machine":"Planter → Beet harvester with integrated or separate topper"},"sugarcane":{"name":"Sugarcane","yieldRate":226800,"sow":[3,4],"harvest":[10,11],"machine":"Sugarcane planter → Sugarcane harvester"},"cotton":{"name":"Cotton","yieldRate":9940,"sow":[2,3],"harvest":[10,11],"machine":"Planter → Cotton harvester"},"carrots":{"name":"Carrots","yieldRate":154000,"sow":[4,7],"harvest":[8,11],"machine":"Vegetable planter → Compatible vegetable harvester"},"parsnips":{"name":"Parsnips","yieldRate":139000,"sow":[4,6],"harvest":[8,11],"machine":"Vegetable planter → Compatible vegetable harvester"},"red-beet":{"name":"Red beet","yieldRate":115600,"sow":[4,6],"harvest":[8,11],"machine":"Vegetable planter → Compatible vegetable harvester"},"green-beans":{"name":"Green beans","yieldRate":13950,"sow":[4,6],"harvest":[8,11],"machine":"Planter → Green bean harvester"},"peas":{"name":"Peas","yieldRate":9600,"sow":[3,4],"harvest":[7,9],"machine":"Seeder → Pea harvester"},"spinach":{"name":"Spinach","yieldRate":46200,"sow":[3,5],"harvest":[6,11],"machine":"Compatible seeder → Spinach harvester"},"grapes":{"name":"Grapes","yieldRate":18400,"sow":[3,5],"harvest":[9,10],"machine":"Build vine rows → Grape harvester"},"olives":{"name":"Olives","yieldRate":18400,"sow":[3,6],"harvest":[10,10],"machine":"Build olive rows → Olive harvester"},"grass":{"name":"Grass","yieldRate":87400,"sow":[3,11],"harvest":[1,12],"machine":"Seeder → Mower + forage wagon or baler"},"poplar":{"name":"Poplar","yieldRate":56400,"sow":[3,8],"harvest":[1,12],"machine":"Tree planter + poplar saplings → Forage harvester + poplar header"}},"herds":{"chickens":{"name":"Chickens","feeds":["wheat","barley","sorghum"]},"sheep":{"name":"Sheep","feeds":["grass"]},"goats":{"name":"Goats","feeds":["grass"]},"cows":{"name":"Dairy cows","feeds":["grass"]},"buffalo":{"name":"Water buffalo","feeds":["grass"]},"pigs":{"name":"Pigs","feeds":["corn","sorghum"]},"horses":{"name":"Horses","feeds":["oat","sorghum"]}},"lines":{"bread":{"name":"Wheat → bread","crop":"wheat","input":225,"output":90},"flour":{"name":"Wheat → flour","crop":"wheat","input":5,"output":4},"oil":{"name":"Canola → oil","crop":"canola","input":20,"output":10}}}</script>
   </div><nav class="gt-guide-links" aria-label="Farm guides"><strong>Farm guides</strong><a href="/games/fs25/crop-profit/">Crop profit</a><a href="/games/fs25/machinery/">Machinery</a><a href="/games/fs25/livestock/">Livestock</a><a href="/games/fs25/livestock-profit/">Livestock profit</a><a href="/games/fs25/production-profit/">Production profit</a><a href="/games/fs25/starting-budget/">Starting budget</a><a href="/games/fs25/crop-calendar/">Crop calendar</a><a href="/games/fs25/bread/">Bread & flour</a><a href="/games/fs25/oil-mill/">Canola oil mill</a><a href="/games/fs25/greenhouse-lettuce/">Greenhouse lettuce</a></nav></main>
@@ -70,6 +90,6 @@
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h4>Farming Simulator 25</h4><p>Plan materials, facility gaps and water deliveries.</p><p class="disclaimer">Independent fan tools · community reference data.</p></div><nav aria-label="FS25 tool links"><h4>FS25 tools</h4><ul><li><a href="/games/fs25/">FS25 tools home</a></li><li><a href="/games/fs25/tools/production-planner/">Production Planner</a></li></ul></nav><nav aria-label="The Ranchers Guide links"><h4>The Ranchers Guide</h4><ul><li><a href="/games/the-ranchers/">The Ranchers hub</a></li><li><a href="/guides/beginners-guide">Ranchers guides</a></li><li><a href="/search?game=ranchers">Ranchers search</a></li></ul></nav><nav aria-label="Site links"><h4>Site</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/methodology">Methodology</a></li></ul></nav></div><div class="footer-bottom"><span>&copy; <span data-year></span> The Ranchers Guide</span><span>Tools for farming games</span></div></div></footer>
 
   <script src="/assets/js/main.js?v=20261003-r15" defer></script>
-  <script src="/assets/js/fs25-whole.js?v=20261220" defer></script>
+  <script src="/assets/js/fs25-whole.js?v=20261220-budget" defer></script>
 </body>
 </html>
