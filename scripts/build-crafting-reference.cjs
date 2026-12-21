@@ -183,7 +183,7 @@ for (const locale of ['en', 'zh']) {
     if (checklist) {
       if (!after.includes('<!-- BEGIN RECIPE PLAN -->')) throw new Error('Missing recipe plan marker: ' + file);
       after = after.replace(/<!-- BEGIN RECIPE PLAN -->[\s\S]*?<!-- END RECIPE PLAN -->/, renderRecipePlan(locale));
-      after = after.replace(/recipe-plan\.(css|js)\?v=[^"']+/g, 'recipe-plan.$1?v=20261025-picker1');
+      after = after.replace(/recipe-plan\.(css|js)\?v=[^"']+/g, (_, ext) => ext === 'js' ? 'recipe-plan.js?v=20261221-buildings' : 'recipe-plan.css?v=20261025-picker1');
     }
     if (before !== after) {
       if (process.argv.includes('--check')) { console.error(`STALE: ${file}`); stale = true; }
