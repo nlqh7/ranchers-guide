@@ -54,7 +54,7 @@ function shell(locale, canonical, title, description, body) {
   <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="https://theranchersguide.com${canonical.endsWith('/coop') ? '/database/buildings/coop' : '/database/buildings'}"><link rel="alternate" hreflang="zh-CN" href="https://theranchersguide.com${canonical.endsWith('/coop') ? '/zh/database/buildings/coop' : '/zh/database/buildings'}"><link rel="alternate" hreflang="x-default" href="https://theranchersguide.com${canonical.endsWith('/coop') ? '/database/buildings/coop' : '/database/buildings'}">
   <meta property="og:type" content="website"><meta property="og:site_name" content="The Ranchers Guide"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${url}">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15"><link rel="stylesheet" href="/assets/css/database-browser.css?v=20260926-wrap1"><link rel="stylesheet" href="/assets/css/recipe-plan.css?v=20260913-use1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4804883741146501" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/css/style.css?v=20261003-r15"><link rel="stylesheet" href="/assets/css/database-browser.css?v=20261221-buildings"><link rel="stylesheet" href="/assets/css/recipe-plan.css?v=20260913-use1"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4804883741146501" crossorigin="anonymous"></script>
 </head><body class="database-surface">
   <header class="site-header"><nav class="nav-inner" aria-label="${zh ? '主导航' : 'Main navigation'}"><a class="logo" href="${zh ? '/zh/' : '/'}"><span class="logo-mark"><img src="/assets/img/logo.png" alt="" width="34" height="34"></span><span>The Ranchers Guide</span></a><button class="nav-toggle" aria-expanded="false" aria-label="${zh ? '打开导航' : 'Toggle navigation'}">☰</button><ul class="nav-links"><li><a href="${prefixFor(locale)}/guides/beginners-guide">${zh ? '攻略' : 'Guides'}</a></li><li><a class="active" href="${prefixFor(locale)}/database">${zh ? '资料库' : 'Database'}</a></li><li><a href="${prefixFor(locale)}/map">${zh ? '地图' : 'Map'}</a></li><li><a href="${prefixFor(locale)}/problems">${zh ? '问题' : 'Problems'}</a></li><li><a href="${prefixFor(locale)}/research">${zh ? '研究' : 'Research'}</a></li><li><a href="${prefixFor(locale)}/search">${zh ? '搜索' : 'Search'}</a></li><li><a href="${prefixFor(locale)}/contribute">${zh ? '投稿' : 'Contribute'}</a></li></ul></nav></header>
   <main><article class="article database-page database-buildings" style="max-width: 980px">${body}</article></main>
@@ -66,47 +66,65 @@ ${renderSiteFooter(locale)}
 function renderDirectory(locale, entries) {
   const zh = locale === 'zh';
   const prefix = prefixFor(locale);
-  const cards = entries.map(entry => {
-    const name = zh ? `${entry.item.zhName} · ${entry.item.name}` : entry.item.name;
-    return `<a href="${prefix}/database/buildings/${entry.id}"><strong>${escapeHtml(name)}</strong><span>${escapeHtml(text(locale, 'View material conditions and prepare materials', '查看材料条件并进入备料'))}</span></a>`;
+  const t = (en, cn) => text(locale, en, cn);
+  const offers = shops.offers.filter(o => o.shopId === 'building-store' && o.materials.length);
+  const columns = Object.entries(materialRoutes).filter(([id]) =>
+    offers.some(offer => offer.materials.some(line => line.id === id)));
+  const labels = new Map();
+  const headings = columns.map(([id,route]) => {
+    const profile = materials.find(m => m.id === route);
+    const label = zh ? profile.zhName.replace(' ' + profile.name, '') : profile.name;
+    labels.set(id, label);
+    return `<th scope="col"><a href="${prefix}/database/materials/${route}">${escapeHtml(label)}</a></th>`;
   }).join('');
-  const body = `<nav class="breadcrumb" aria-label="${zh ? '面包屑' : 'Breadcrumb'}"><a href="${prefix}/">${zh ? '首页' : 'Home'}</a> / <a href="${prefix}/database">${zh ? '资料库' : 'Database'}</a> / ${zh ? '建筑' : 'Buildings'}</nav>
-    <h1>${zh ? '建筑资料' : 'Buildings'}</h1>${renderTabs(locale, 'buildings')}
-    <section class="database-browser" id="browse-entries" aria-labelledby="browse-entries-title"><h2 id="browse-entries-title">${zh ? '按建筑查找' : 'Choose a building'}</h2><p class="lead database-direct-answer">${text(locale, 'Start with a building name to see its recorded shop material conditions, source notes and the existing preparation checklist.', '从建筑名称开始，查看已记录的商店材料条件、来源说明和现有备料器。')}</p><div class="database-entry-links" data-search-entry data-search-title="${zh ? '建筑资料' : 'Buildings'}" data-search-aliases="Coop|鸡舍|building|建筑" data-search-status="${zh ? '已记录建筑商店条件参考' : 'Recorded building-store reference'}" data-search-tags="Coop Chicken Coop 鸡舍 building store materials 材料">${cards}</div></section>
-    <p class="database-browse-note">${text(locale, 'Only offers with a recorded source mapping are listed. Quantities are kept in the shop data and are not duplicated here.', '这里只列出有已记录来源映射的商品。数量仍以商店数据为唯一来源，不在目录里重复维护。')}</p><p class="database-browse-note">${text(locale, `Recorded local data build ${entriesData.build}; official live patch ${entriesData.liveBuild}.`, `已记录的本地数据版本 ${entriesData.build}；官方最新补丁 ${entriesData.liveBuild}。`)}</p>`;
-  return shell(locale, `${prefix}/database/buildings`, text(locale, 'The Ranchers Buildings Database — Coop Materials', '建筑资料库 — 鸡舍材料'), text(locale, 'Browse recorded building material conditions and preparation links.', '查看已记录建筑材料条件与备料入口。'), body);
+  const rows = offers.map(offer => {
+    const item = shops.items.find(i => i.id === offer.itemId);
+    const name = escapeHtml(zh ? item.zhName : item.name);
+    const cells = columns.map(([id]) => `<td>${offer.materials.find(m => m.id === id)?.quantity ?? '–'}</td>`).join('');
+    const href = `${prefix}/tools/ranch-checklist?building=${encodeURIComponent(offer.id)}&amp;return=${encodeURIComponent(prefix + '/database/buildings#' + offer.itemId)}#recipe-material-plan`;
+    const supplies = offer.materials.map(m => {
+      if (!labels.has(m.id)) throw new Error('Unmapped material: ' + m.id);
+      return labels.get(m.id) + ' × ' + m.quantity;
+    }).join(' · ');
+    const title = t(item.name + ' materials', item.zhName + '材料');
+    return `<tr id="${escapeHtml(offer.itemId)}" data-search-entry data-search-title="${escapeHtml(title)}" data-search-text="${escapeHtml(supplies)}" data-search-aliases="${escapeHtml(item.name + '|' + item.zhName)}" data-search-status="${t('Building store','建筑商店')}"><th scope="row">${name}</th>${cells}<td><a href="${href}" aria-label="${t('Prepare materials for ','备料 · ')}${name}">${t('Plan','备料')}</a></td></tr>`;
+  }).join('');
+  const routes = entries.map(e => `<a href="${prefix}/database/buildings/${e.id}">${t('Build your first coop','首个鸡舍怎么建')} →</a>`).join(' ');
+  const body = `<nav class="breadcrumb"><a href="${prefix}/">${t('Home','首页')}</a> / <a href="${prefix}/database">${t('Database','资料库')}</a> / ${t('Buildings','建筑')}</nav>
+    <h1>${t('Building materials','建筑材料')}</h1>${renderTabs(locale, 'buildings')}
+    <section id="browse-entries" class="store-compare"><p>${routes}</p>
+    <table><caption>${t('Building store · materials per building','建筑商店 · 每栋用量')}</caption><thead><tr><th scope="col">${t('Building','建筑')}</th>${headings}<th scope="col">${t('List','清单')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <p>${t('Quest for coops and barns','鸡舍和谷仓关联任务')} <a href="${prefix}/database/quests/chicken-coop-mission">${t('Coop Dreams','鸡舍梦想计划')}</a></p>
+    <details><summary>${t('Version and sources','版本与来源')}</summary><p>${t(`Recorded local data build ${entriesData.build}; official live patch ${entriesData.liveBuild}.`, `已记录的本地数据版本 ${entriesData.build}；官方最新补丁 ${entriesData.liveBuild}。`)}</p></details></section>`;
+  return shell(locale, prefix + '/database/buildings', t('The Ranchers Building Materials – Coops, Barns, Silos & More','The Ranchers 建筑材料表｜鸡舍、谷仓、筒仓和温室'), t('Compare stone, wood logs and hay for each building. Choose a building to subtract your stock and see what to gather.','查每种建筑需要多少石头、原木和干草，点备料扣掉库存，看还缺多少。'), body);
 }
 
-function renderCoopRoute(locale, entry, planner) {
+function renderCoopRoute(locale, entry, planner, materialTable) {
   if (entry.id !== 'coop' || !entry.quest?.buildGuide?.steps?.length) return '';
   const zh = locale === 'zh';
   const prefix = prefixFor(locale);
   const steps = entry.quest.buildGuide.steps;
   if (steps.length < 9) throw new Error('Coop Dreams route requires its nine recorded objective steps');
   const stepText = step => escapeHtml(text(locale, step.text, step.zhText));
-  const preparation = steps.slice(0, 4).map(step => `<li>${stepText(step)}</li>`).join('');
+
   const build = steps.slice(4, 6).map(step => `<li>${stepText(step)}</li>`).join('');
   const hens = steps.slice(6, 9).map(step => `<li>${stepText(step)}</li>`).join('');
   const chickenDelivery = entry.quest.facts?.find(fact => fact.sourceIds?.includes('chicken-coop-thread'));
-  const materialLinks = materialRowsForRoute(entry, prefix, zh);
-  return `<section class="answer-box tutorial-reference" id="first-coop-route" aria-labelledby="first-coop-route-title">
-        <h2 id="first-coop-route-title">${text(locale, 'Your first Coop: task to daily care', '首个鸡舍：从任务到日常照料')}</h2>
-        <p>${text(locale, 'When the Coop Dreams objective is active, this is the recorded route: prepare the listed materials and funds, buy and build the Coop, then place two hens inside. The objective order is from local 0.8.10.842 task data and has not been rechecked in live 0.8.10.871 gameplay.', '如果当前任务是 Coop Dreams（鸡舍梦想计划），已记录的流程是：准备材料和资金、购买并建造鸡舍，再把两只母鸡放入鸡舍。步骤顺序来自本地 0.8.10.842 任务数据，尚未在当前 0.8.10.871 游戏中复核。')}</p>
-        <h3>${text(locale, '1. Prepare the task requirements', '1. 准备任务所需物品')}</h3><ol>${preparation}</ol>
-        <p class="recipe-boundary">${text(locale, 'The 5,760 C figure is a task funds threshold, not the confirmed blueprint price; check Meriam’s displayed price before buying.', '5,760 C 是任务资金判定，不是已确认的蓝图售价；购买前查看 Meriam 当前显示的价格。')}</p>
-        <p>${text(locale, 'Open a material entry if you are short:', '缺材料时直接查看获取说明：')} ${materialLinks}</p>
+
+  return `<section class="coop-route" id="first-coop-route" aria-labelledby="first-coop-route-title">
+        <p id="first-coop-route-title"><a href="${prefix}/database/quests/chicken-coop-mission">${text(locale, 'Coop Dreams', '鸡舍梦想计划')}</a> · ${text(locale, 'Build a coop and move in two hens.', '建好鸡舍，安置两只母鸡。')}</p>
+        <h2>${text(locale, '1. Gather materials', '1. 备料')}</h2><div class="data-table-wrap building-material-conditions" tabindex="0" role="region" aria-label="${text(locale, 'Coop material conditions', '鸡舍材料条件')}"><table class="data-table"><thead><tr><th scope="col">${text(locale, 'Material', '材料')}</th><th scope="col">${text(locale, 'Qty', '数量')}</th><th scope="col">${text(locale, 'Where to get it', '获取方法')}</th></tr></thead><tbody>${materialTable}</tbody></table></div>
+        <p class="recipe-boundary">${text(locale, 'Keep 5,760 C for the quest. Check the blueprint price with Meriam.', '任务要求至少持有 5,760 C，蓝图价格看玛丽阿姆的报价。')}</p>
+
         <p><a class="btn btn-primary" href="${planner}">${text(locale, 'Check what is missing', '核对还缺什么')}</a></p>
-        <p class="database-browse-note"><a href="${prefix}/database/quests#chicken-coop-mission">${text(locale, 'Open the related recorded quest entry', '查看对应的任务记录')}</a></p>
-        <h3>${text(locale, '2. Buy the blueprint and finish the build', '2. 购买蓝图并完成施工')}</h3><ol>${build}</ol><p>${text(locale, 'The generic build sequence is to place and confirm the blueprint, equip a hammer, then repeat the build control until every step is done.', '通用施工顺序是放置并确认蓝图、装备锤子，再反复按建造键直到步骤完成。')} <a href="${prefix}/guides/building-construction#blueprint-building">${text(locale, 'See blueprint controls', '查看蓝图施工说明')}</a></p>
-        <h3>${text(locale, '3. Bring two hens home and place them', '3. 把两只母鸡带回并放入鸡舍')}</h3><ol>${hens}</ol>
+
+        <h2>${text(locale, '2. Buy the blueprint and finish the build', '2. 购买蓝图并完成施工')}</h2><ol>${build}</ol><p>${text(locale, 'The generic build sequence is to place and confirm the blueprint, equip a hammer, then repeat the build control until every step is done.', '通用施工顺序是放置并确认蓝图、装备锤子，再反复按建造键直到步骤完成。')} <a href="${prefix}/guides/building-construction#blueprint-building">${text(locale, 'See blueprint controls', '查看蓝图施工说明')}</a></p>
+        <h2>${text(locale, '3. Bring two hens home and place them', '3. 把两只母鸡带回并放入鸡舍')}</h2><ol>${hens}</ol>
         ${chickenDelivery ? `<p>${escapeHtml(text(locale, chickenDelivery.text, chickenDelivery.zhText))} <a href="${prefix}/guides/animal-guide#getting">${text(locale, 'Chicken transport steps', '查看买鸡后的运送步骤')}</a></p>` : ''}
-        <h3>${text(locale, '4. Start daily care', '4. 开始日常照料')}</h3><p>${text(locale, 'Fill the trough inside the Coop with hay. Chickens eat and drink automatically each morning; follow the feeding guide for water and the conditions for eggs.', '在鸡舍里面的食槽放入干草。鸡每天早晨会自动吃喝；饮水和产蛋条件见喂养指南。')} <a href="${prefix}/guides/animal-guide#feeding">${text(locale, 'Chicken feeding guide', '查看喂鸡指南')}</a></p>
+        <h2>${text(locale, '4. Start daily care', '4. 开始日常照料')}</h2><p>${text(locale, 'Fill the trough inside the Coop with hay. Chickens eat and drink automatically each morning; follow the feeding guide for water and the conditions for eggs.', '在鸡舍里面的食槽放入干草。鸡每天早晨会自动吃喝；饮水和产蛋条件见喂养指南。')} <a href="${prefix}/guides/animal-guide#feeding">${text(locale, 'Chicken feeding guide', '查看喂鸡指南')}</a></p>
       </section>`;
 }
 
-function materialRowsForRoute(entry, prefix, zh) {
-  return entry.materialRows.map(row => `<a href="${prefix}/database/materials/${row.route}">${escapeHtml(zh ? row.profile.zhName.replace(` ${row.profile.name}`, '') : row.profile.name)}</a>`).join(' · ');
-}
 
 function renderDetail(locale, entry) {
   const zh = locale === 'zh';
@@ -114,21 +132,16 @@ function renderDetail(locale, entry) {
   const { offer, item, materialRows, quest } = entry;
   const name = zh ? `${item.zhName} · ${item.name}` : item.name;
   const planner = `${prefix}/tools/ranch-checklist?building=${encodeURIComponent(offer.id)}&amp;return=${encodeURIComponent(`${prefix}/database/buildings/${entry.id}`)}#recipe-material-plan`;
-  const materialTable = materialRows.map(row => `<tr><th scope="row"><a href="${prefix}/database/materials/${row.route}">${escapeHtml(zh ? row.profile.zhName.replace(` ${row.profile.name}`, '') : row.profile.name)}</a></th><td>${row.quantity}</td><td>${escapeHtml(zh ? row.profile.zhSummary : row.profile.summary)}</td></tr>`).join('');
-  const questLink = quest ? `<a href="${prefix}/database/quests#${quest.id}">${escapeHtml(zh ? (quest.buildGuide?.zhName || quest.zhName) : (quest.buildGuide?.name || quest.name))}</a>` : '';
+  const materialTable = materialRows.map(row => `<tr><th scope="row"><a href="${prefix}/database/materials/${row.route}">${escapeHtml(zh ? row.profile.zhName.replace(` ${row.profile.name}`, '') : row.profile.name)}</a></th><td>${row.quantity}</td><td>${escapeHtml(zh ? row.profile.playerGuide.acquisition[0].zhText : row.profile.playerGuide.acquisition[0].text)}</td></tr>`).join('');
+
   const body = `<nav class="breadcrumb" aria-label="${zh ? '面包屑' : 'Breadcrumb'}"><a href="${prefix}/">${zh ? '首页' : 'Home'}</a> / <a href="${prefix}/database">${zh ? '资料库' : 'Database'}</a> / <a href="${prefix}/database/buildings">${zh ? '建筑' : 'Buildings'}</a> / ${escapeHtml(name)}</nav>
     <h1>${escapeHtml(name)}</h1>${renderTabs(locale, 'buildings')}
-    <section class="evidence-ledger entity-profile" id="${entry.id}" data-search-entry data-search-title="${escapeHtml(zh ? item.zhName : item.name)}" data-search-aliases="Coop|Chicken Coop|鸡舍|${escapeHtml(item.name)}|${escapeHtml(item.zhName)}" data-search-status="${escapeHtml(text(locale, entry.status, entry.statusZh))}" data-search-tags="${escapeHtml('building store materials Architect-004ad708f5 coop chicken coop 鸡舍 建筑 材料')}"><a class="database-back" href="${prefix}/database/buildings">${text(locale, 'Back to buildings', '返回建筑目录')}</a>
-      ${renderCoopRoute(locale, entry, planner)}
-      <p class="lead">${escapeHtml(text(locale, entry.summary, entry.summaryZh))}</p>
-      <div class="database-config"><p><strong>${text(locale, 'Recorded shop offer', '已记录的商店商品')}</strong> · ${escapeHtml(text(locale, 'Building store', '建筑商店'))}</p><dl class="database-facts"><div><dt>${text(locale, 'Offer item', '商品')}</dt><dd>${escapeHtml(name)}</dd></div><div><dt>${text(locale, 'Material lines', '材料种类')}</dt><dd>${materialRows.length}</dd></div></dl></div>
-      <h2>${text(locale, 'Material conditions', '材料条件')}</h2><div class="data-table-wrap building-material-conditions" tabindex="0" role="region" aria-label="${text(locale, 'Coop material conditions', '鸡舍材料条件')}"><table class="data-table"><thead><tr><th scope="col">${text(locale, 'Material', '材料')}</th><th scope="col">${text(locale, 'Quantity', '数量')}</th><th scope="col">${text(locale, 'Source note', '来源说明')}</th></tr></thead><tbody>${materialTable}</tbody></table></div>
-      <p class="database-browse-note">${text(locale, 'Open a material name for its existing source notes and reverse uses. The source notes may include leads that still need a current-build recheck.', '点击材料名称查看已有获取说明和反向用途。来源说明中可能包含仍需按当前构建复测的线索。')}</p>
-      <p><a class="btn btn-primary" href="${planner}">${text(locale, 'Prepare materials', '准备材料')}</a></p>
-      <details class="database-reference-notes"><summary>${text(locale, 'Related task', '关联任务')}</summary><p>${questLink || text(locale, 'No related task is mapped.', '暂无已映射的关联任务。')}</p><ul class="evidence-list"><li>${text(locale, 'The shop record does not establish actual construction consumption, full price, capacity, or live unlock order.', '商店记录不能证明实际建造消耗、完整价格、容量或当前解锁顺序。')}</li></ul></details>
-      <details class="database-reference-notes"><summary>${text(locale, 'Source and scope', '来源与范围')}</summary><p class="fact-source"><strong>${text(locale, 'Source boundary:', '来源边界：')}</strong> ${escapeHtml(text(locale, `Native building-store offer ${entry.offerId}; source ${entry.sourceId}; recorded local data build ${entriesData.build}; official live patch ${entriesData.liveBuild}.`, `原生建筑商店商品 ${entry.offerId}；来源 ${entry.sourceId}；已记录的本地数据版本 ${entriesData.build}；官方最新补丁 ${entriesData.liveBuild}。`))} <a href="${prefix}/methodology">${text(locale, 'Methodology', '验证方法')}</a></p></details>
+    <section class="evidence-ledger entity-profile" id="${entry.id}" data-search-entry data-search-title="${escapeHtml(zh ? item.zhName : item.name)}" data-search-aliases="Coop|Chicken Coop|鸡舍|${escapeHtml(item.name)}|${escapeHtml(item.zhName)}" data-search-status="${escapeHtml(text(locale, entry.status, entry.statusZh))}" data-search-tags="${escapeHtml('building store materials Architect-004ad708f5 coop chicken coop 鸡舍 建筑 材料')}">
+      ${renderCoopRoute(locale, entry, planner, materialTable)}
+      <a class="database-back" href="${prefix}/database/buildings">${text(locale, 'Compare building costs', '对比其他建筑用料')}</a>
+      <details class="database-reference-notes"><summary>${text(locale, 'Version and sources', '版本与来源')}</summary><p class="fact-source">${escapeHtml(text(locale, `Building store · recorded local data build ${entriesData.build}; official live patch ${entriesData.liveBuild}.`, `建筑商店 · 已记录的本地数据版本 ${entriesData.build}；官方最新补丁 ${entriesData.liveBuild}。`))} <a href="${prefix}/methodology">${text(locale, 'Methodology', '验证方法')}</a></p></details>
     </section>`;
-  return shell(locale, `${prefix}/database/buildings/${entry.id}`, text(locale, `The Ranchers ${item.name} — Materials & Planner`, `The Ranchers ${item.zhName} — 材料与备料`), text(locale, `Recorded ${item.name} material conditions with source links and the preparation checklist.`, `已记录版本${item.zhName}材料条件、来源链接与备料入口。`), body);
+  return shell(locale, `${prefix}/database/buildings/${entry.id}`, text(locale, `The Ranchers ${item.name} — Materials & Planner`, `The Ranchers ${item.zhName} — 材料与备料`), text(locale, `Gather stone, logs and hay, check your stock and bring two hens home for Coop Dreams.`, `查鸡舍用料，扣除已有库存，买蓝图施工，再把两只母鸡接回牧场。`), body);
 }
 
 const entries = entriesData.entries.map(getEntry);

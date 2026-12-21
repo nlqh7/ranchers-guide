@@ -19,7 +19,7 @@ function render(locale) {
     animals: ['Breeds, care & products', '品种、照料与产物'],
     crops: ['Seasons & growing times', '种植季节与生长时间'],
     materials: ['Sources & building uses', '获取途径与建造用途'],
-    buildings: ['Material conditions & preparation', '材料条件与备料'],
+    buildings: ['Compare building materials', '建筑用料对照'],
     quests: ['Objectives & preparation', '任务步骤与准备事项'],
     npcs: ['Shops, services & quests', '商店、服务与相关任务'],
     vehicles: ['Driving, travel & vehicle recovery', '驾驶、出行与车辆找回'],
@@ -37,7 +37,7 @@ function render(locale) {
     const entries = kind === 'customization'
       ? `<div class="database-entry-links">${customization.categories.map(category => `<a href="${route}#browse-entries"><span>${escapeHtml(zh ? category.zhName : category.name)}</span></a>`).join('')}</div>`
       : kind === 'buildings'
-        ? `<div class="database-entry-links">${buildings.entries.map(entry => `<a href="${route}/${entry.id}"><span>${escapeHtml(zh ? '鸡舍 · Coop' : 'Coop · 鸡舍')}</span></a>`).join('')}</div>`
+        ? `<div class="database-entry-links"><a href="${route}#browse-entries"><span>${zh ? '查用量与备料' : 'Materials & checklist'}</span></a>${buildings.entries.map(entry => `<a href="${route}/${entry.id}"><span>${escapeHtml(zh ? '鸡舍 · Coop' : 'Coop · 鸡舍')}</span></a>`).join('')}</div>`
       : renderEntries(kind === 'animals' ? animals : kind === 'crops' ? crops : kind === 'vehicles' ? vehicles : read(kind), kind, locale, route);
     const guides = (guideLinks[kind] || []).map(([id, en, cn]) => `<a href="${prefix}/guides/${id}">${zh ? cn : en}</a>`).join('');
     return `<section class="database-hub-card database-hub-${kind}"><div class="database-hub-heading"><h2><a href="${route}">${labels[kind][zh ? 1 : 0]} <span aria-hidden="true">›</span></a></h2><p>${descriptions[kind][zh ? 1 : 0]}</p></div><div class="database-hub-content">${entries}${guides ? `<div class="database-guide-links">${guides}</div>` : ''}</div></section>`;
@@ -46,7 +46,7 @@ function render(locale) {
 <!-- DATABASE BROWSER START -->
   <div class="container database-hub">
     <nav class="breadcrumb" aria-label="${zh ? '面包屑' : 'Breadcrumb'}"><a href="${prefix}/">${zh ? '首页' : 'Home'}</a> / ${zh ? '知识库' : 'Database'}</nav>
-    <div class="database-hub-intro"><div><h1>${zh ? '游戏资料库' : 'Game database'}</h1><p>${zh ? '从一个名称开始，找到你需要的资料。' : 'Find a name. Get the details.'}</p></div>
+    <div class="database-hub-intro"><div><h1>${zh ? '游戏资料库' : 'Game database'}</h1></div>
     <form class="knowledge-search" action="${prefix}/search" method="get" role="search">
       <label class="visually-hidden" for="knowledge-query">${zh ? '搜索知识库' : 'Search the database'}</label>
       <div class="knowledge-search-control"><input id="knowledge-query" name="q" type="search" placeholder="${zh ? '搜索动物、作物、物品、车辆或任务' : 'Search animals, crops, items, vehicles or quests'}"><button type="submit">${zh ? '搜索' : 'Search'}</button></div>

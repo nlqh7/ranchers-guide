@@ -55,5 +55,27 @@ for (const relative of files) {
     }
   }
 }
+const assert = require('node:assert/strict');
+const offers = require('../data/build-shops.json').offers.filter(o => o.shopId === 'building-store' && o.materials.length);
+const ids = ['ressource_wood', 'ressource_rock_simple', 'ressource_straw'];
+for (const prefix of ['', 'zh/']) {
+  const read = file => fs.readFileSync(path.join(root, prefix, file), 'utf8');
+  const page = read('database/buildings.html');
+  const plan = JSON.parse(read('tools/ranch-checklist.html').match(/<script type="application\/json" data-plan-data>([\s\S]*?)<\/script>/)[1]);
+  assert.ok(offers.length);
+  for (const offer of offers) {
+    const row = page.split('<tr id="' + offer.itemId + '"')[1]?.split('</tr>')[0];
+    assert.ok(row, prefix + offer.id);
+    const link = new URL(row.match(/href="([^"]+\?building=[^"]+)"/)[1].replaceAll('&amp;', '&'), 'https://theranchersguide.com');
+    assert.equal(link.pathname, '/' + prefix + 'tools/ranch-checklist');
+    assert.equal(link.hash, '#recipe-material-plan');
+    assert.equal(link.searchParams.get('return'), '/' + prefix + 'database/buildings#' + offer.itemId);
+    assert.equal(link.searchParams.get('building'), offer.id);
+    assert.deepEqual(plan.buildings.find(b => b.id === offer.id)?.materials, offer.materials);
+    assert.ok(offer.materials.every(m => ids.includes(m.id)));
+    assert.deepEqual([...row.matchAll(/<td>([^<]+)<\/td>/g)].map(m => m[1]),
+      ids.map(id => String(offer.materials.find(m => m.id === id)?.quantity ?? '–')), offer.id);
+  }
+}
 if (failed) process.exit(1);
 console.log('PASS: bilingual building routes contain directory, material and planner links.');

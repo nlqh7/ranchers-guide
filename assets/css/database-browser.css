@@ -223,3 +223,41 @@ html:lang(zh) :is(.database-page, .database-hub) :is(h1, h2, h3) { font-family: 
   .crop-detail-page .harvest-window table { font-size: .88rem; }
   .crop-detail-page .harvest-window :is(td,th) { padding: 10px 3px; }
 }
+
+/* Keep a building and its three stock requirements on the same line. */
+.database-page .store-compare table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.database-page .store-compare caption { text-align: left; font-size: 1.1rem; font-weight: 700; padding-bottom: 10px; }
+.database-page .store-compare :is(td,th) { padding: 0 10px; height: 48px; text-align: center; border-bottom: 1px solid var(--db-line); }
+.database-page .store-compare th:first-child { text-align: left; }
+.database-page .store-compare thead a { color: inherit; text-decoration: underline; }
+.database-page .store-compare tbody th { color: inherit; }
+.database-page .store-compare tbody tr:nth-child(even) > * { background: #faf5ea; }
+.database-page .store-compare tbody tr:nth-child(odd) > * { background: white; }
+.database-page .store-compare tbody tr:is(:hover,:focus-within,:target) > * { background: #e7efd9; }
+.database-page .store-compare tr { scroll-margin-top: 100px; }
+.database-page .store-compare td a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; font-weight: 700; }
+@media (max-width: 560px) {
+  .database-page .store-compare :is(th,td) { padding: 0 4px; font-size: .87rem; white-space: normal; }
+  .database-page .store-compare th:first-child { width: 32%; }
+}
+
+.database-page .store-compare table th { text-transform: none; letter-spacing: normal; line-height: 1.3; }
+.database-page .store-compare thead a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 650px) {
+  .database-buildings.database-page { display: flex; flex-direction: column; }
+  .database-buildings.database-page > .database-tabs { order: 1; margin-top: 20px; border-top: 1px solid var(--db-line); }
+  .database-buildings.database-page > * { min-width: 0; }
+  .database-buildings.database-page > h1 { font-size: 1.72rem; margin-bottom: 8px; }
+}
+.database-page #coop.entity-profile { margin-top: 12px; }
+.database-page .coop-route > h2 { margin: 1.25rem 0 .6rem; font-size: 1.2rem; }
+@media (max-width: 600px) {
+  .coop-route .building-material-conditions .data-table :is(th, td) {
+    padding: 8px 5px;
+    font-size: .9rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .database-page .coop-route .data-table th:nth-child(2) { width: 18%; }
+  .database-page .coop-route .data-table th:nth-child(3) { width: 58%; }
+}

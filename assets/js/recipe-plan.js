@@ -113,9 +113,9 @@
     const linkedBuilding = params.get('building');
     const linkedRecipe = params.get('recipe');
     const returnTarget = params.get('return');
-    if (returnNote && returnLink && returnTarget && /^\/(?:zh\/)?database\/buildings\/[a-z0-9-]+$/i.test(returnTarget)) {
+    if (returnNote && returnLink && returnTarget && /^\/(?:zh\/)?database\/buildings(?:\/[a-z0-9-]+|#[a-z0-9_-]+)?$/i.test(returnTarget)) {
       returnLink.href = returnTarget;
-      returnLink.textContent = zh ? '返回建筑词条' : 'Return to building entry';
+      returnLink.textContent = returnTarget.includes('#') ? (zh ? '返回建筑材料表' : 'Back to building materials') : (zh ? '返回建筑词条' : 'Return to building entry');
       returnNote.hidden = false;
     }
     let invalidBuildingLink = false;
